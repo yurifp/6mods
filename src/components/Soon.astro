@@ -1,0 +1,21 @@
+---
+import { urls } from "@6mods/core";
+import { m } from "@6mods/i18n";
+import Layout from "../layouts/Layout.astro";
+import { alternates } from "../lib/request.ts";
+
+interface Props {
+  page: string;
+}
+// Contas, envios e pedidos dependem do servidor, que não faz parte deste repositório.
+const { page } = Astro.props;
+const { locale } = Astro.locals;
+const options = { locale };
+---
+<Layout title={m.soon_title({}, options)} description={m.soon_body({}, options)} paths={alternates((l) => urls.page(l, page))} noindex>
+  <div class="wrap message">
+    <h1>{m.soon_title({}, options)}</h1>
+    <p>{m.soon_body({}, options)}</p>
+    <p class="actions"><a class="btn quiet" href={urls.home(locale)}>{m.go_home({}, options)}</a></p>
+  </div>
+</Layout>

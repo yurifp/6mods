@@ -1,0 +1,21 @@
+---
+import { format } from "@6mods/i18n";
+import type { News } from "../lib/content.ts";
+
+interface Props {
+  items: News[];
+  level: 2 | 3;
+}
+const { items, level } = Astro.props;
+const { locale } = Astro.locals;
+const Title = `h${level}` as "h2" | "h3";
+---
+<ul class="news">
+  {items.map(({ entry, language, paths }) => (
+    <li>
+      <Title><a href={paths[locale]} lang={language}>{entry.data.title}</a></Title>
+      <p lang={language}>{entry.data.description}</p>
+      <p class="when"><time datetime={entry.data.date.toISOString().slice(0, 10)}>{format.date(locale, entry.data.date.getTime())}</time></p>
+    </li>
+  ))}
+</ul>

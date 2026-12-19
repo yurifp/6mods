@@ -1,0 +1,10 @@
+---
+import type { CompatLabel } from "@6mods/core";
+import { compatText } from "@6mods/i18n";
+
+interface Props {
+  label: CompatLabel;
+}
+const { label } = Astro.props;
+---
+<p class:list={["compat", { warn: label === "unofficial_pc" }]}>{compatText[label]({}, { locale: Astro.locals.locale })}</p>

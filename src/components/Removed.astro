@@ -1,0 +1,18 @@
+---
+import { type Reason, urls } from "@6mods/core";
+import { format, m, reasonText } from "@6mods/i18n";
+import Message from "./Message.astro";
+
+// Aviso de remoção: motivo e data, sem título, imagem nem nome de ninguém.
+interface Props {
+  reason: Reason | null;
+  at: number | null;
+}
+const { reason, at } = Astro.props;
+const { locale } = Astro.locals;
+const options = { locale };
+---
+<Message title={m.removed_title({}, options)} body={at ? m.removed_body({ date: format.date(locale, at) }, options) : m.removed_title({}, options)}>
+  {reason && <p><b>{reasonText[reason]({}, options)}</b></p>}
+  <p><a href={urls.page(locale, "transparency")}>{m.transparency_title({}, options)}</a></p>
+</Message>

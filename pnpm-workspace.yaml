@@ -1,0 +1,14 @@
+packages:
+  - packages/*
+
+# Exact versions, and only packages published at least three days ago.
+savePrefix: ""
+minimumReleaseAge: 4320
+
+# The only package allowed to run an install script.
+allowBuilds:
+  esbuild: true
+
+# Fixes three moderate advisories in a build dependency (svgo). Remove once Astro updates it.
+overrides:
+  css-what: ">=8.1.0"

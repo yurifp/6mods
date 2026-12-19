@@ -1,0 +1,24 @@
+---
+import { urls } from "@6mods/core";
+import { m } from "@6mods/i18n";
+import Layout from "../layouts/Layout.astro";
+import { alternates } from "../lib/request.ts";
+import SearchForm from "./SearchForm.astro";
+
+interface Props {
+  title: string;
+  body: string;
+  search?: boolean;
+}
+const { title, body, search = false } = Astro.props;
+const { locale } = Astro.locals;
+---
+<Layout title={title} description={body} paths={alternates(urls.home)} noindex showSearch={!search}>
+  <div class="wrap message">
+    <h1>{title}</h1>
+    <p>{body}</p>
+    <slot />
+    {search && <SearchForm />}
+    <p class="actions"><a class="btn quiet" href={urls.home(locale)}>{m.go_home({}, { locale })}</a></p>
+  </div>
+</Layout>

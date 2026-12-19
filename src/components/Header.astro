@@ -1,0 +1,70 @@
+---
+import { LOCALES, urls } from "@6mods/core";
+import { m } from "@6mods/i18n";
+import { hasSampleData } from "../lib/env.ts";
+import { signInPath } from "../lib/gate.ts";
+import { shield } from "../lib/icons.ts";
+import { menu } from "../lib/menu.ts";
+import type { Alternates } from "../lib/request.ts";
+import AccountMenu from "./AccountMenu.astro";
+
+interface Props {
+  paths: Alternates;
+  game?: string | undefined;
+  showSearch: boolean;
+}
+const { paths, game, showSearch } = Astro.props;
+const { locale, mature, user } = Astro.locals;
+// Página estática é igual para todo mundo: não sabe quem entrou nem se o filtro adulto está ligado.
+const isStatic = Astro.isPrerendered;
+const back = isStatic ? paths[locale] : Astro.url.pathname + Astro.url.search;
+const language = LOCALES.find((item) => item.code === locale);
+---
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href={urls.home(locale)}><Fragment set:html={shield} /><span aria-hidden="true">MODS</span><span class="sr">{m.home_link({}, { locale })}</span></a>
+    <nav aria-label={m.nav_main({}, { locale })}>
+      {menu(locale).map(({ key, slug, name }) => (
+        <a href={urls.game(locale, slug)} aria-current={key === game ? "true" : undefined}>{name}</a>
+      ))}
+    </nav>
+    <div class="tools">
+      {showSearch && (
+        <a class="find" href={urls.search(locale)}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+          <span>{m.search({}, { locale })}</span>
+        </a>
+      )}
+      <div class="more" id="more">
+        {(mature || isStatic) && (
+          <form method="post" action="/api/preferences/mature" hidden={isStatic} data-mature>
+            <input type="hidden" name="return" value={back}>
+            <button class="switch" role="switch" aria-checked="true" name="value" value="0">{m.mature_switch({}, { locale })}</button>
+          </form>
+        )}
+        {!mature && (
+          <button class="switch" type="button" role="switch" aria-checked="false" command="show-modal" commandfor="mature-dialog" data-mature>{m.mature_switch({}, { locale })}</button>
+        )}
+        <details class="lang">
+          <summary><span class="sr">{m.language({}, { locale })}: </span>{language?.name}</summary>
+          <ul>
+            {LOCALES.filter((item) => item.code !== locale).map((item) => (
+              <li><a href={paths[item.code]} hreflang={item.code} lang={item.code} data-locale={item.code}>{item.name}</a></li>
+            ))}
+          </ul>
+        </details>
+        <AccountMenu />
+      </div>
+      {user || isStatic ? (
+        <a class="btn join" href={urls.page(locale, "submit")}>{m.submit_mod({}, { locale })}</a>
+      ) : (
+        <a class="btn join" href={signInPath(locale, back)}>{m.sign_up({}, { locale })}</a>
+      )}
+      <button class="burger" type="button" aria-expanded="false" aria-controls="more">
+        <span class="sr">{m.menu({}, { locale })}</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17"/></svg>
+      </button>
+    </div>
+  </div>
+  {hasSampleData && <p class="notice">{m.sample_notice({}, { locale })}</p>}
+</header>

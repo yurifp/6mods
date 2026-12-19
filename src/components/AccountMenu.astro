@@ -1,0 +1,7 @@
+---
+import { m } from "@6mods/i18n";
+import { signInPath } from "../lib/gate.ts";
+
+const { locale } = Astro.locals;
+---
+<a href={signInPath(locale, "")}>{m.sign_in({}, { locale })}</a>

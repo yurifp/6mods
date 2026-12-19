@@ -1,0 +1,44 @@
+---
+import { DEFAULT_LOCALE, LOCALES, negotiateLocale, urls } from "@6mods/core";
+import { m } from "@6mods/i18n";
+import { shield } from "../lib/icons.ts";
+import { cookieNames, localeFromCookie } from "../lib/request.ts";
+import { SITE } from "../site.ts";
+import "../styles/global.css";
+
+// Cookie primeiro, depois o navegador. Robô de busca não manda nenhum dos dois e recebe esta página.
+const { cookies, request, response, locals } = Astro;
+const chosen =
+  localeFromCookie(cookies.get(cookieNames.locale)?.value) ?? negotiateLocale(request.headers.get("accept-language"));
+response.headers.set("Vary", "Accept-Language, Cookie");
+if (chosen) {
+  return new Response(null, {
+    status: 302,
+    headers: { Location: urls.home(chosen), Vary: "Accept-Language, Cookie", "Cache-Control": "private, no-store" },
+  });
+}
+const { origin } = locals;
+---
+<!doctype html>
+<html lang={DEFAULT_LOCALE}>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{SITE.name}</title>
+    <meta name="description" content={m.home_description({}, { locale: DEFAULT_LOCALE })}>
+    <link rel="canonical" href={`${origin}/`}>
+    {LOCALES.map(({ code }) => <link rel="alternate" hreflang={code} href={origin + urls.home(code)}>)}
+    <link rel="alternate" hreflang="x-default" href={`${origin}/`}>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  </head>
+  <body class="chooser">
+    <main class="wrap">
+      <h1 class="logo"><Fragment set:html={shield} /><span aria-hidden="true">MODS</span><span class="sr">{SITE.name}</span></h1>
+      <ul>
+        {LOCALES.map(({ code, name }) => (
+          <li lang={code}><a href={urls.home(code)} hreflang={code}><b>{name}</b> {m.home_title({}, { locale: code })}</a></li>
+        ))}
+      </ul>
+    </main>
+  </body>
+</html>

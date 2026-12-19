@@ -1,0 +1,22 @@
+---
+import { m } from "@6mods/i18n";
+
+interface Props {
+  /** Para onde voltar depois de ligar o filtro. */
+  back: string;
+}
+const { back } = Astro.props;
+const { locale, mature } = Astro.locals;
+---
+{!mature && (
+  <dialog id="mature-dialog" aria-labelledby="mature-title" closedby="any">
+    <h2 id="mature-title">{m.mature_title({}, { locale })}</h2>
+    <p>{m.mature_body({}, { locale })}</p>
+    <p class="terms">{m.mature_rule({}, { locale })}</p>
+    <form class="choices" method="post" action="/api/preferences/mature">
+      <input type="hidden" name="return" value={back}>
+      <button class="btn" name="value" value="1">{m.mature_yes({}, { locale })}</button>
+      <button class="btn quiet" type="button" command="close" commandfor="mature-dialog">{m.mature_no({}, { locale })}</button>
+    </form>
+  </dialog>
+)}

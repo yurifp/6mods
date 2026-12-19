@@ -1,0 +1,32 @@
+---
+import { localeFromPath, urls } from "@6mods/core";
+import { m } from "@6mods/i18n";
+import Crumbs from "../../../components/Crumbs.astro";
+import Hotbar from "../../../components/Hotbar.astro";
+import Listing from "../../../components/Listing.astro";
+import Layout from "../../../layouts/Layout.astro";
+import { countMature, countMods, findBySlug, getGames } from "../../../lib/catalog.ts";
+import { loadListing } from "../../../lib/listing.ts";
+import { alternates, notFound } from "../../../lib/request.ts";
+
+if (!localeFromPath(Astro.params.locale)) return notFound();
+const { locale, mature, db } = Astro.locals;
+const games = await getGames(db);
+const found = findBySlug(games, locale, Astro.params.game);
+if (!found) return notFound();
+const game = found.item;
+const { slug, name } = game.labels[locale];
+const path = urls.game(locale, slug);
+if (found.moved) return Astro.redirect(path + Astro.url.search, 301);
+
+const data = await loadListing(Astro.locals, Astro.url, { gameId: game.id });
+const title = m.game_title({ game: name }, { locale });
+---
+<Layout title={title} description={m.game_description({ game: name }, { locale })} game={game.key}
+  paths={alternates((l) => urls.game(l, game.labels[l].slug))} noindex={data.noindex} query={data.query}>
+  <div class="wrap">
+    <Hotbar game={game} slim />
+    <Crumbs items={[{ name: "6MODS", href: urls.home(locale) }]} current={title} />
+    <Listing title={title} count={countMods(game.categories, mature)} hidden={countMature(game.categories)} games={games} data={data} path={path} />
+  </div>
+</Layout>

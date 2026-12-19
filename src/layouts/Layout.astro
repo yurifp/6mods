@@ -1,0 +1,69 @@
+---
+import { DEFAULT_LOCALE, LOCALES } from "@6mods/core";
+import { m } from "@6mods/i18n";
+import latin from "@fontsource-variable/overpass/files/overpass-latin-wght-normal.woff2?url";
+import Dialogs from "../components/Dialogs.astro";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import { publicOrigin } from "../lib/env.ts";
+import type { Alternates } from "../lib/request.ts";
+import { SITE } from "../site.ts";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  /** Esta página em cada idioma. Define canonical, hreflang e o seletor de idioma. */
+  paths: Alternates;
+  game?: string;
+  /** Fora dos buscadores: busca, filtros, conteúdo adulto e erros. */
+  noindex?: boolean;
+  /** Parte da URL que faz diferença para buscadores, como a paginação. */
+  query?: string;
+  /** Endereço sem idioma, usado como x-default. Só a página inicial tem. */
+  defaultPath?: string;
+  showSearch?: boolean;
+}
+const { title, description, paths, game, query = "", defaultPath, showSearch = true } = Astro.props;
+const { locale, origin } = Astro.locals;
+// Sem endereço público, o servidor pede "noindex" em um cabeçalho. Página estática leva o pedido nela mesma.
+const noindex = Astro.props.noindex || (Astro.isPrerendered && !publicOrigin);
+const url = (path: string) => origin + path + query;
+const fullTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{fullTitle}</title>
+    <meta name="description" content={description}>
+    {noindex ? <meta name="robots" content="noindex"> : (
+      <Fragment>
+        <link rel="canonical" href={url(paths[locale])}>
+        {LOCALES.map(({ code }) => <link rel="alternate" hreflang={code} href={url(paths[code])}>)}
+        <link rel="alternate" hreflang="x-default" href={url(defaultPath ?? paths[DEFAULT_LOCALE])}>
+      </Fragment>
+    )}
+    <meta property="og:site_name" content={SITE.name}>
+    <meta property="og:type" content="website">
+    <meta property="og:title" content={title}>
+    <meta property="og:description" content={description}>
+    <meta property="og:url" content={url(paths[locale])}>
+    <meta property="og:locale" content={locale.replace("-", "_")}>
+    <meta property="og:image" content={`${origin}/og.png`}>
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#07363d">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href={latin} as="font" type="font/woff2" crossorigin>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">{m.skip_to_content({}, { locale })}</a>
+    <Header paths={paths} game={game} showSearch={showSearch} />
+    <main id="main"><slot /></main>
+    <Footer paths={paths} />
+    <Dialogs back={Astro.isPrerendered ? paths[locale] : Astro.url.pathname + Astro.url.search} />
+    <script>import "../scripts/ui.ts";</script>
+  </body>
+</html>

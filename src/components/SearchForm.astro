@@ -1,0 +1,15 @@
+---
+import { MAX_QUERY_LENGTH, urls } from "@6mods/core";
+import { m } from "@6mods/i18n";
+
+interface Props {
+  value?: string;
+}
+const { value } = Astro.props;
+const { locale } = Astro.locals;
+---
+<form class="search" role="search" action={urls.search(locale)}>
+  <label class="sr" for="q">{m.search_label({}, { locale })}</label>
+  <input id="q" name="q" type="search" value={value} maxlength={MAX_QUERY_LENGTH} placeholder={m.search_placeholder({}, { locale })} required>
+  <button class="btn">{m.search({}, { locale })}</button>
+</form>

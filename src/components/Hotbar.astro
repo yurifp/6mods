@@ -1,0 +1,27 @@
+---
+import type { Game } from "@6mods/catalog";
+import { urls } from "@6mods/core";
+import { m } from "@6mods/i18n";
+import { categoryIcon } from "../lib/icons.ts";
+
+interface Props {
+  game: Game;
+  current?: string;
+  slim?: boolean;
+}
+const { game, current, slim = false } = Astro.props;
+const { locale } = Astro.locals;
+const { name, slug } = game.labels[locale];
+---
+<nav class:list={["hotbar", { slim, wrap: !slim }]} aria-label={m.categories_of({ game: name }, { locale })}>
+  <ul>
+    {game.categories.map(({ key, labels }) => (
+      <li>
+        <a href={urls.category(locale, slug, labels[locale].slug)} aria-current={key === current ? "page" : undefined}>
+          <svg viewBox="0 0 48 48" aria-hidden="true" set:html={categoryIcon(key)} />
+          {labels[locale].name}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

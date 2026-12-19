@@ -1,0 +1,179 @@
+---
+import type { Game, ModPage } from "@6mods/catalog";
+import { safeExternalUrl, urls } from "@6mods/core";
+import { around, format, m, permissionText } from "@6mods/i18n";
+import { getTags } from "../lib/catalog.ts";
+import { mediaUrl } from "../lib/request.ts";
+import Compat from "./Compat.astro";
+import Creator from "./Creator.astro";
+import NoCover from "./NoCover.astro";
+
+interface Props {
+  page: ModPage;
+  game: Game;
+  /** Prévia para quem enviou e para a moderação, dentro de outra página. */
+  preview?: boolean;
+}
+const { page, game, preview = false } = Astro.props;
+const { mod, creator, images, credits, requirements, versions, links, tagIds } = page;
+const { locale, db } = Astro.locals;
+const options = { locale };
+const Title = preview ? "h2" : "h1";
+const isMature = mod.contentRating === "mature";
+const category = game.categories.find((item) => item.id === mod.categoryId);
+const tags = (await getTags(db)).filter((tag) => tagIds.includes(tag.id));
+const gameLabels = game.labels[locale];
+const lang = mod.originalLocale;
+const [cover] = images;
+const latest = versions[0];
+const file = latest?.file;
+
+const linkOf = (kind: (typeof links)[number]["kind"]) => {
+  const link = links.find((item) => item.kind === kind);
+  const url = link && safeExternalUrl(link.url);
+  return link && url ? { ...link, url, label: url.host + url.pathname } : null;
+};
+const main = linkOf("creator") ?? linkOf("download") ?? linkOf("repository");
+const code = linkOf("repository");
+// Duas falhas seguidas do verificador semanal (ADR 0005).
+const isDown = (main?.failCount ?? 0) >= 2;
+const [goesBefore, goesAfter] = around((url) => m.goes_to({ url }, options));
+
+const facts = [
+  [m.fact_version({}, options), latest?.version.version],
+  [m.fact_updated({}, options), format.date(locale, mod.updatedAt)],
+  [m.fact_published({}, options), mod.publishedAt && format.date(locale, mod.publishedAt)],
+  [
+    m.fact_rating({}, options),
+    mod.ratingCount
+      ? m.rating_long(
+          {
+            count: mod.ratingCount,
+            n: format.number(locale, mod.ratingCount),
+            average: format.rating(locale, mod.ratingAvg),
+          },
+          options,
+        )
+      : m.rating_none({}, options),
+  ],
+  [
+    game.hostingMode === "hosted" ? m.fact_downloads({}, options) : m.fact_clicks({}, options),
+    format.number(locale, mod.downloadsTotal),
+  ],
+  [m.fact_game_version({}, options), mod.gameVersion],
+  [m.fact_language({}, options), format.language(locale, lang)],
+  [m.fact_permission({}, options), permissionText[mod.permission]({}, options)],
+].filter(([, value]) => value);
+const sections = [
+  ["description", m.description({}, options)],
+  ...(mod.installHtml ? [["installation", m.installation({}, options)]] : []),
+  ["versions", m.versions({}, options)],
+];
+---
+<div class="title">
+  <Title lang={lang}>{mod.title}{isMature && <b class="r18">18+</b>}</Title>
+  <Creator slug={creator.slug} name={creator.name} verified={creator.verifiedAt !== null} />
+</div>
+<div class="modpage">
+  <section class="media" aria-label={m.images({}, options)}>
+    {cover ? (
+      <img src={mediaUrl(cover.bucketKey)} width={cover.width} height={cover.height} alt={cover.alt} lang={lang} fetchpriority="high">
+    ) : <NoCover category={category?.key} />}
+    {images.length > 1 && (
+      <div class="thumbs">
+        {images.map((image, index) => (
+          <a href={mediaUrl(image.bucketKey)} data-alt={image.alt} aria-current={index === 0 ? "true" : undefined}>
+            <img src={mediaUrl(image.bucketKey)} width="128" height="72" alt={m.image_open({ n: String(index + 1) }, options)}>
+          </a>
+        ))}
+      </div>
+    )}
+  </section>
+
+  <aside class="act">
+    {main && (
+      <div class="primary">
+        {isDown ? (
+          <p class="down"><b>{m.link_down({}, options)}</b> {m.link_down_body({ date: format.date(locale, main.lastCheckedAt ?? mod.updatedAt) }, options)}</p>
+        ) : (
+          <Fragment>
+            <a class="btn big" href={main.url.href} rel="nofollow ugc noopener">{m.open_creator_page({}, options)}</a>
+            <p class="dest">{goesBefore}<b>{main.label}</b>{goesAfter}</p>
+          </Fragment>
+        )}
+      </div>
+    )}
+    {mod.compatLabel === "unofficial_pc" ? (
+      <div class="warning">
+        <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="10" y="10" width="36" height="36" rx="5" transform="rotate(45 28 28)" fill="#ffc61a" stroke="#05282e" stroke-width="3"/><path d="M28 16v15" stroke="#05282e" stroke-width="5" stroke-linecap="round"/><circle cx="28" cy="39" r="3.2" fill="#05282e"/></svg>
+        <div><b>{m.compat_unofficial_pc({}, options)}</b><p>{m.warning_body({}, options)}</p></div>
+      </div>
+    ) : <Compat label={mod.compatLabel} />}
+    {file && (
+      <div class="scan">
+        <b>{m.file_title({}, options)}</b>
+        <p>{m.file_body({}, options)}</p>
+        <p><b>{file.name}</b> {format.size(locale, file.size)}</p>
+        <code>SHA-256 {file.sha256}</code>
+        {file.scanStatus === "clean" && file.scannedAt && <p>{m.scan_clean({ date: format.date(locale, file.scannedAt) }, options)}</p>}
+      </div>
+    )}
+    {requirements.length > 0 && (
+      <div>
+        <h2>{m.before_install({}, options)}</h2>
+        <ul class="needs" lang={lang}>
+          {requirements.map(({ name, optional, requiredModId, url }) => {
+            const text = optional ? m.requirement_optional({ name }, options) : name;
+            const external = url ? safeExternalUrl(url) : null;
+            const href = requiredModId ? urls.search(locale, name) : external?.href;
+            return <li>{href ? <a href={href} rel={external ? "nofollow ugc noopener" : undefined}>{text}</a> : text}</li>;
+          })}
+        </ul>
+      </div>
+    )}
+    <dl class="facts">
+      {facts.map(([name, value]) => <Fragment><dt>{name}</dt><dd>{value}</dd></Fragment>)}
+      {code && <Fragment><dt>{m.fact_code({}, options)}</dt><dd><a href={code.url.href} rel="nofollow ugc noopener">{m.see_code({}, options)}</a></dd></Fragment>}
+    </dl>
+    {mod.usesAi && <p>{m.uses_ai({}, options)}</p>}
+    {!preview && <p><a href={`${urls.page(locale, "report")}?mod=${mod.id}`} rel="nofollow">{m.report_link({}, options)}</a></p>}
+  </aside>
+
+  <div class="body">
+    <nav class="tabs" aria-label={m.mod_sections({}, options)}>{sections.map(([id, name]) => <a href={`#${id}`}>{name}</a>)}</nav>
+    <section id="description">
+      <h2 class="sr">{m.description({}, options)}</h2>
+      <div class="prose" lang={lang}>
+        <p class="lead">{mod.summary}</p>
+        <Fragment set:html={mod.descriptionHtml} />
+      </div>
+    </section>
+    {mod.installHtml && (
+      <section id="installation">
+        <h2>{m.installation({}, options)}</h2>
+        <div class="prose" lang={lang} set:html={mod.installHtml} />
+      </section>
+    )}
+    <section id="versions">
+      <h2>{m.versions({}, options)}</h2>
+      <ol class="versions">
+        {versions.map(({ version }) => (
+          <li><h3>{version.version}</h3><time datetime={new Date(version.createdAt).toISOString()}>{format.date(locale, version.createdAt)}</time>{version.changelog && <p lang={lang}>{version.changelog}</p>}</li>
+        ))}
+      </ol>
+    </section>
+    {credits.length > 0 && (
+      <section>
+        <h2>{m.credits({}, options)}</h2>
+        <ul lang={lang}>{credits.map(({ name, role }) => <li>{role ? m.credit_line({ name, role }, options) : name}</li>)}</ul>
+      </section>
+    )}
+    {tags.length > 0 && (
+      <section>
+        <h2>{m.tags({}, options)}</h2>
+        <ul class="tags">{tags.map(({ labels }) => <li><a href={urls.tag(locale, gameLabels.slug, labels[locale].slug)}>{labels[locale].name}</a></li>)}</ul>
+      </section>
+    )}
+  </div>
+</div>
+{main && !isDown && !preview && <div class="sticky"><a class="btn big" href={main.url.href} rel="nofollow ugc noopener">{m.open_creator_page({}, options)}</a></div>}

@@ -1,0 +1,8 @@
+---
+import { categoryIcon } from "../lib/icons.ts";
+
+interface Props {
+  category?: string | undefined;
+}
+---
+<span class="blank" aria-hidden="true"><svg viewBox="0 0 48 48" set:html={categoryIcon(Astro.props.category ?? "misc")} /></span>

@@ -1,0 +1,27 @@
+---
+import { jsonLd } from "@6mods/core";
+import { m } from "@6mods/i18n";
+
+interface Props {
+  items: { name: string; href: string }[];
+  /** A página atual entra nos dados para buscadores; na tela, ela já é o título. */
+  current: string;
+  /** Endereço da página atual. Página estática precisa informar o seu. */
+  path?: string;
+}
+const { items, current, path = Astro.url.pathname } = Astro.props;
+const data = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [...items, { name: current, href: path }].map((item, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: item.name,
+    item: new URL(item.href, Astro.locals.origin).href,
+  })),
+};
+---
+<nav class="crumbs" aria-label={m.breadcrumbs({}, { locale: Astro.locals.locale })}>
+  <ol>{items.map((item) => <li><a href={item.href}>{item.name}</a></li>)}</ol>
+</nav>
+<script is:inline type="application/ld+json" set:html={jsonLd(data)} />

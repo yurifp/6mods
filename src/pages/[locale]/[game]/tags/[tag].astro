@@ -1,0 +1,35 @@
+---
+import { localeFromPath, urls } from "@6mods/core";
+import { m } from "@6mods/i18n";
+import Crumbs from "../../../../components/Crumbs.astro";
+import Hotbar from "../../../../components/Hotbar.astro";
+import Listing from "../../../../components/Listing.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { findBySlug, getGames, getTags } from "../../../../lib/catalog.ts";
+import { loadListing } from "../../../../lib/listing.ts";
+import { alternates, notFound } from "../../../../lib/request.ts";
+
+if (!localeFromPath(Astro.params.locale)) return notFound();
+const { locale, db } = Astro.locals;
+const [games, tags] = await Promise.all([getGames(db), getTags(db)]);
+const foundGame = findBySlug(games, locale, Astro.params.game);
+const found = findBySlug(tags, locale, Astro.params.tag);
+if (!foundGame || !found) return notFound();
+const game = foundGame.item;
+const tag = found.item;
+const path = urls.tag(locale, game.labels[locale].slug, tag.labels[locale].slug);
+if (foundGame.moved || found.moved) return Astro.redirect(path + Astro.url.search, 301);
+
+const data = await loadListing(Astro.locals, Astro.url, { gameId: game.id, tagId: tag.id });
+const gameName = game.labels[locale].name;
+const names = { tag: tag.labels[locale].name, game: gameName };
+const title = m.tag_title(names, { locale });
+---
+<Layout title={title} description={m.tag_description(names, { locale })} game={game.key}
+  paths={alternates((l) => urls.tag(l, game.labels[l].slug, tag.labels[l].slug))} noindex={data.noindex || data.items.length === 0} query={data.query}>
+  <div class="wrap">
+    <Hotbar game={game} slim />
+    <Crumbs items={[{ name: gameName, href: urls.game(locale, game.labels[locale].slug) }]} current={names.tag} />
+    <Listing title={title} games={games} data={data} path={path} tagFilter={false} />
+  </div>
+</Layout>

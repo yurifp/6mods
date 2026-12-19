@@ -1,0 +1,39 @@
+---
+import { LOG_SIZE, listPublicLog } from "@6mods/catalog";
+import { localeFromPath, type Reason, urls } from "@6mods/core";
+import { format, logText, m, reasonText } from "@6mods/i18n";
+import Layout from "../../layouts/Layout.astro";
+import { getGames } from "../../lib/catalog.ts";
+import { alternates, notFound } from "../../lib/request.ts";
+import "../../styles/forms.css";
+
+if (!localeFromPath(Astro.params.locale)) return notFound();
+const { locale, db } = Astro.locals;
+const options = { locale };
+const before = Number(Astro.url.searchParams.get("before"));
+const isPaged = Number.isSafeInteger(before) && before > 0;
+const [entries, games] = await Promise.all([listPublicLog(db, isPaged ? before : undefined), getGames(db)]);
+const last = entries.length === LOG_SIZE ? entries.at(-1)?.id : undefined;
+const title = m.transparency_title({}, options);
+---
+<Layout title={title} description={m.transparency_body({}, options)} paths={alternates((l) => urls.page(l, "transparency"))} noindex={isPaged}>
+  <div class="wrap narrow">
+    <h1>{title}</h1>
+    <p>{m.transparency_body({}, options)}</p>
+    {entries.length === 0 ? <p>{m.transparency_none({}, options)}</p> : (
+      <ul class="lines">
+        {entries.map((entry) => (
+          <li>
+            <div>
+              <p><b>{logText[entry.action]?.({}, options)}</b></p>
+              {entry.reason && <p>{reasonText[entry.reason as Reason]?.({}, options)}</p>}
+            </div>
+            <p class="hint">{[games.find((game) => game.id === entry.gameId)?.labels[locale].name, format.date(locale, entry.createdAt)].filter(Boolean).join(", ")}</p>
+          </li>
+        ))}
+      </ul>
+    )}
+    {last && <p><a class="btn quiet" href={`${Astro.url.pathname}?before=${last}`}>{m.mod_older({}, options)}</a></p>}
+    <p>{m.transparency_contest({}, options)} <a href={urls.page(locale, "content-policy")}>{m.content_policy({}, options)}</a></p>
+  </div>
+</Layout>

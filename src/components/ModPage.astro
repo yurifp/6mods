@@ -1,0 +1,74 @@
+---
+import type { Game, ModPage } from "@6mods/catalog";
+import { jsonLd, type Locale, urls } from "@6mods/core";
+import { m } from "@6mods/i18n";
+import Layout from "../layouts/Layout.astro";
+import { alternates, mediaUrl } from "../lib/request.ts";
+import Crumbs from "./Crumbs.astro";
+import MatureAsk from "./MatureAsk.astro";
+import ModView from "./ModView.astro";
+
+interface Props {
+  page: ModPage;
+  game: Game;
+}
+const { page, game } = Astro.props;
+const { locale, mature, origin } = Astro.locals;
+const options = { locale };
+const { mod, creator, images, versions } = page;
+const path = (l: Locale) => urls.mod(l, game.labels[l].slug, mod.slug);
+
+const isMature = mod.contentRating === "mature";
+// Com o filtro desligado, nada do mod sai do servidor (ADR 0008).
+const gated = isMature && !mature;
+const category = game.categories.find((item) => item.id === mod.categoryId);
+const gameLabels = game.labels[locale];
+const lang = mod.originalLocale;
+const latest = versions[0];
+
+const title = gated
+  ? m.mature_gate_title({}, options)
+  : m.mod_meta_title({ title: mod.title, game: gameLabels.name, creator: creator.name }, options);
+const description = gated ? m.mature_gate_body({}, options) : mod.summary;
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: mod.title,
+  description: mod.summary,
+  url: origin + path(locale),
+  applicationCategory: "GameApplication",
+  inLanguage: lang,
+  softwareVersion: latest?.version.version,
+  datePublished: mod.publishedAt && new Date(mod.publishedAt).toISOString(),
+  dateModified: new Date(mod.updatedAt).toISOString(),
+  author: { "@type": "Person", name: creator.name, url: origin + urls.creator(locale, creator.slug) },
+  image: images.map((image) => origin + mediaUrl(image.bucketKey)),
+  isAccessibleForFree: true,
+  ...(mod.ratingCount && {
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: mod.ratingAvg,
+      ratingCount: mod.ratingCount,
+      bestRating: 5,
+    },
+  }),
+};
+---
+<Layout title={title} description={description} game={game.key} paths={alternates(path)} noindex={isMature}>
+  {gated ? (
+    <div class="wrap message">
+      <h1>{m.mature_gate_title({}, options)}</h1>
+      <p>{m.mature_gate_body({}, options)}</p>
+      <p class="actions"><MatureAsk class="btn" /><a class="btn quiet" href={urls.game(locale, gameLabels.slug)}>{m.game_title({ game: gameLabels.name }, options)}</a></p>
+    </div>
+  ) : (
+    <div class="wrap">
+      <Crumbs current={mod.title} items={[
+        { name: gameLabels.name, href: urls.game(locale, gameLabels.slug) },
+        ...(category ? [{ name: category.labels[locale].name, href: urls.category(locale, gameLabels.slug, category.labels[locale].slug) }] : []),
+      ]} />
+      <ModView page={page} game={game} />
+      <script is:inline type="application/ld+json" set:html={jsonLd(schema)} />
+    </div>
+  )}
+</Layout>

@@ -1,0 +1,3895 @@
+{
+  "games": [
+    {
+      "id": 1,
+      "key": "gta-6",
+      "hostingMode": "link_only",
+      "labels": {
+        "en": {
+          "slug": "gta-6",
+          "name": "GTA 6",
+          "description": null
+        },
+        "es": {
+          "slug": "gta-6",
+          "name": "GTA 6",
+          "description": null
+        },
+        "pt-BR": {
+          "slug": "gta-6",
+          "name": "GTA 6",
+          "description": null
+        }
+      },
+      "categories": [
+        {
+          "id": 1,
+          "key": "vehicles",
+          "modsCount": 3,
+          "matureCount": 0,
+          "labels": {
+            "en": {
+              "slug": "vehicles",
+              "name": "Vehicles",
+              "description": "Cars, boats, bikes and anything else you can drive."
+            },
+            "es": {
+              "slug": "vehiculos",
+              "name": "Vehículos",
+              "description": "Autos, lanchas, motos y todo lo que se pueda conducir."
+            },
+            "pt-BR": {
+              "slug": "veiculos",
+              "name": "Veículos",
+              "description": "Carros, barcos, motos e tudo que dá para dirigir."
+            }
+          }
+        },
+        {
+          "id": 2,
+          "key": "scripts",
+          "modsCount": 6,
+          "matureCount": 1,
+          "labels": {
+            "en": {
+              "slug": "scripts",
+              "name": "Scripts",
+              "description": "They change rules, missions and how the game behaves."
+            },
+            "es": {
+              "slug": "scripts",
+              "name": "Scripts",
+              "description": "Cambian reglas, misiones y el comportamiento del juego."
+            },
+            "pt-BR": {
+              "slug": "scripts",
+              "name": "Scripts",
+              "description": "Mudam regras, missões e comportamento do jogo."
+            }
+          }
+        },
+        {
+          "id": 3,
+          "key": "maps",
+          "modsCount": 4,
+          "matureCount": 1,
+          "labels": {
+            "en": {
+              "slug": "maps",
+              "name": "Maps",
+              "description": "New places, interiors and changes to the existing map."
+            },
+            "es": {
+              "slug": "mapas",
+              "name": "Mapas",
+              "description": "Lugares nuevos, interiores y cambios en el mapa."
+            },
+            "pt-BR": {
+              "slug": "mapas",
+              "name": "Mapas",
+              "description": "Lugares novos, interiores e mudanças no mapa."
+            }
+          }
+        },
+        {
+          "id": 4,
+          "key": "graphics",
+          "modsCount": 2,
+          "matureCount": 0,
+          "labels": {
+            "en": {
+              "slug": "graphics",
+              "name": "Graphics",
+              "description": "Light, weather, color and visual effects."
+            },
+            "es": {
+              "slug": "graficos",
+              "name": "Gráficos",
+              "description": "Luz, clima, color y efectos visuales."
+            },
+            "pt-BR": {
+              "slug": "graficos",
+              "name": "Gráficos",
+              "description": "Luz, clima, cor e efeitos visuais."
+            }
+          }
+        },
+        {
+          "id": 5,
+          "key": "characters",
+          "modsCount": 2,
+          "matureCount": 0,
+          "labels": {
+            "en": {
+              "slug": "characters",
+              "name": "Characters",
+              "description": "Clothes, hair, accessories and new faces."
+            },
+            "es": {
+              "slug": "personajes",
+              "name": "Personajes",
+              "description": "Ropa, peinados, accesorios y caras nuevas."
+            },
+            "pt-BR": {
+              "slug": "personagens",
+              "name": "Personagens",
+              "description": "Roupas, cabelos, acessórios e rostos novos."
+            }
+          }
+        },
+        {
+          "id": 6,
+          "key": "weapons",
+          "modsCount": 2,
+          "matureCount": 0,
+          "labels": {
+            "en": {
+              "slug": "weapons",
+              "name": "Weapons",
+              "description": "New weapons, sights and handling changes."
+            },
+            "es": {
+              "slug": "armas",
+              "name": "Armas",
+              "description": "Armas nuevas, miras y cambios de manejo."
+            },
+            "pt-BR": {
+              "slug": "armas",
+              "name": "Armas",
+              "description": "Armas novas, miras e ajustes de manuseio."
+            }
+          }
+        },
+        {
+          "id": 7,
+          "key": "paint",
+          "modsCount": 2,
+          "matureCount": 0,
+          "labels": {
+            "en": {
+              "slug": "paint-jobs",
+              "name": "Paint jobs",
+              "description": "Liveries, stickers and textures for what already exists."
+            },
+            "es": {
+              "slug": "pinturas",
+              "name": "Pinturas",
+              "description": "Diseños, calcomanías y texturas para lo que ya existe."
+            },
+            "pt-BR": {
+              "slug": "pinturas",
+              "name": "Pinturas",
+              "description": "Pinturas, adesivos e texturas para o que já existe."
+            }
+          }
+        },
+        {
+          "id": 8,
+          "key": "sounds",
+          "modsCount": 3,
+          "matureCount": 0,
+          "labels": {
+            "en": {
+              "slug": "sounds",
+              "name": "Sounds",
+              "description": "Radio stations, engines, voices and ambience."
+            },
+            "es": {
+              "slug": "sonidos",
+              "name": "Sonidos",
+              "description": "Radios, motores, voces y ambiente."
+            },
+            "pt-BR": {
+              "slug": "sons",
+              "name": "Sons",
+              "description": "Rádios, motores, vozes e ambiente."
+            }
+          }
+        },
+        {
+          "id": 9,
+          "key": "tools",
+          "modsCount": 2,
+          "matureCount": 0,
+          "labels": {
+            "en": {
+              "slug": "tools",
+              "name": "Tools",
+              "description": "Programs for making, installing and organizing mods."
+            },
+            "es": {
+              "slug": "herramientas",
+              "name": "Herramientas",
+              "description": "Programas para crear, instalar y organizar mods."
+            },
+            "pt-BR": {
+              "slug": "ferramentas",
+              "name": "Ferramentas",
+              "description": "Programas para criar, instalar e organizar mods."
+            }
+          }
+        },
+        {
+          "id": 10,
+          "key": "misc",
+          "modsCount": 3,
+          "matureCount": 0,
+          "labels": {
+            "en": {
+              "slug": "misc",
+              "name": "Misc",
+              "description": "Everything that does not fit elsewhere."
+            },
+            "es": {
+              "slug": "varios",
+              "name": "Varios",
+              "description": "Todo lo que no encaja en otro lugar."
+            },
+            "pt-BR": {
+              "slug": "diversos",
+              "name": "Diversos",
+              "description": "Tudo que não cabe nas outras categorias."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "key": "gta-5",
+      "hostingMode": "hosted",
+      "labels": {
+        "en": {
+          "slug": "gta-5",
+          "name": "GTA 5",
+          "description": null
+        },
+        "es": {
+          "slug": "gta-5",
+          "name": "GTA 5",
+          "description": null
+        },
+        "pt-BR": {
+          "slug": "gta-5",
+          "name": "GTA 5",
+          "description": null
+        }
+      },
+      "categories": [
+        {
+          "id": 11,
+          "key": "vehicles",
+          "modsCount": 1,
+          "matureCount": 0,
+          "labels": {
+            "en": {
+              "slug": "vehicles",
+              "name": "Vehicles",
+              "description": "Cars, boats, bikes and anything else you can drive."
+            },
+            "es": {
+              "slug": "vehiculos",
+              "name": "Vehículos",
+              "description": "Autos, lanchas, motos y todo lo que se pueda conducir."
+            },
+            "pt-BR": {
+              "slug": "veiculos",
+              "name": "Veículos",
+              "description": "Carros, barcos, motos e tudo que dá para dirigir."
+            }
+          }
+        },
+        {
+          "id": 12,
+          "key": "scripts",
+          "modsCount": 1,
+          "matureCount": 0,
+          "labels": {
+            "en": {
+              "slug": "scripts",
+              "name": "Scripts",
+              "description": "They change rules, missions and how the game behaves."
+            },
+            "es": {
+              "slug": "scripts",
+              "name": "Scripts",
+              "description": "Cambian reglas, misiones y el comportamiento del juego."
+            },
+            "pt-BR": {
+              "slug": "scripts",
+              "name": "Scripts",
+              "description": "Mudam regras, missões e comportamento do jogo."
+            }
+          }
+        },
+        {
+          "id": 13,
+          "key": "maps",
+          "modsCount": 1,
+          "matureCount": 0,
+          "labels": {
+            "en": {
+              "slug": "maps",
+              "name": "Maps",
+              "description": "New places, interiors and changes to the existing map."
+            },
+            "es": {
+              "slug": "mapas",
+              "name": "Mapas",
+              "description": "Lugares nuevos, interiores y cambios en el mapa."
+            },
+            "pt-BR": {
+              "slug": "mapas",
+              "name": "Mapas",
+              "description": "Lugares novos, interiores e mudanças no mapa."
+            }
+          }
+        },
+        {
+          "id": 14,
+          "key": "graphics",
+          "modsCount": 1,
+          "matureCount": 0,
+          "labels": {
+            "en": {
+              "slug": "graphics",
+              "name": "Graphics",
+              "description": "Light, weather, color and visual effects."
+            },
+            "es": {
+              "slug": "graficos",
+              "name": "Gráficos",
+              "description": "Luz, clima, color y efectos visuales."
+            },
+            "pt-BR": {
+              "slug": "graficos",
+              "name": "Gráficos",
+              "description": "Luz, clima, cor e efeitos visuais."
+            }
+          }
+        },
+        {
+          "id": 15,
+          "key": "characters",
+          "modsCount": 1,
+          "matureCount": 0,
+          "labels": {
+            "en": {
+              "slug": "characters",
+              "name": "Characters",
+              "description": "Clothes, hair, accessories and new faces."
+            },
+            "es": {
+              "slug": "personajes",
+              "name": "Personajes",
+              "description": "Ropa, peinados, accesorios y caras nuevas."
+            },
+            "pt-BR": {
+              "slug": "personagens",
+              "name": "Personagens",
+              "description": "Roupas, cabelos, acessórios e rostos novos."
+            }
+          }
+        },
+        {
+          "id": 16,
+          "key": "weapons",
+          "modsCount": 1,
+          "matureCount": 0,
+          "labels": {
+            "en": {
+              "slug": "weapons",
+              "name": "Weapons",
+              "description": "New weapons, sights and handling changes."
+            },
+            "es": {
+              "slug": "armas",
+              "name": "Armas",
+              "description": "Armas nuevas, miras y cambios de manejo."
+            },
+            "pt-BR": {
+              "slug": "armas",
+              "name": "Armas",
+              "description": "Armas novas, miras e ajustes de manuseio."
+            }
+          }
+        },
+        {
+          "id": 17,
+          "key": "paint",
+          "modsCount": 1,
+          "matureCount": 0,
+          "labels": {
+            "en": {
+              "slug": "paint-jobs",
+              "name": "Paint jobs",
+              "description": "Liveries, stickers and textures for what already exists."
+            },
+            "es": {
+              "slug": "pinturas",
+              "name": "Pinturas",
+              "description": "Diseños, calcomanías y texturas para lo que ya existe."
+            },
+            "pt-BR": {
+              "slug": "pinturas",
+              "name": "Pinturas",
+              "description": "Pinturas, adesivos e texturas para o que já existe."
+            }
+          }
+        },
+        {
+          "id": 18,
+          "key": "sounds",
+          "modsCount": 1,
+          "matureCount": 0,
+          "labels": {
+            "en": {
+              "slug": "sounds",
+              "name": "Sounds",
+              "description": "Radio stations, engines, voices and ambience."
+            },
+            "es": {
+              "slug": "sonidos",
+              "name": "Sonidos",
+              "description": "Radios, motores, voces y ambiente."
+            },
+            "pt-BR": {
+              "slug": "sons",
+              "name": "Sons",
+              "description": "Rádios, motores, vozes e ambiente."
+            }
+          }
+        },
+        {
+          "id": 19,
+          "key": "tools",
+          "modsCount": 0,
+          "matureCount": 0,
+          "labels": {
+            "en": {
+              "slug": "tools",
+              "name": "Tools",
+              "description": "Programs for making, installing and organizing mods."
+            },
+            "es": {
+              "slug": "herramientas",
+              "name": "Herramientas",
+              "description": "Programas para crear, instalar y organizar mods."
+            },
+            "pt-BR": {
+              "slug": "ferramentas",
+              "name": "Ferramentas",
+              "description": "Programas para criar, instalar e organizar mods."
+            }
+          }
+        },
+        {
+          "id": 20,
+          "key": "misc",
+          "modsCount": 1,
+          "matureCount": 0,
+          "labels": {
+            "en": {
+              "slug": "misc",
+              "name": "Misc",
+              "description": "Everything that does not fit elsewhere."
+            },
+            "es": {
+              "slug": "varios",
+              "name": "Varios",
+              "description": "Todo lo que no encaja en otro lugar."
+            },
+            "pt-BR": {
+              "slug": "diversos",
+              "name": "Diversos",
+              "description": "Tudo que não cabe nas outras categorias."
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "tags": [
+    {
+      "id": 1,
+      "key": "gameplay",
+      "labels": {
+        "en": {
+          "slug": "gameplay",
+          "name": "Gameplay",
+          "description": null
+        },
+        "es": {
+          "slug": "jugabilidad",
+          "name": "Jugabilidad",
+          "description": null
+        },
+        "pt-BR": {
+          "slug": "jogabilidade",
+          "name": "Jogabilidade",
+          "description": null
+        }
+      }
+    },
+    {
+      "id": 2,
+      "key": "missions",
+      "labels": {
+        "en": {
+          "slug": "missions",
+          "name": "Missions",
+          "description": null
+        },
+        "es": {
+          "slug": "misiones",
+          "name": "Misiones",
+          "description": null
+        },
+        "pt-BR": {
+          "slug": "missoes",
+          "name": "Missões",
+          "description": null
+        }
+      }
+    },
+    {
+      "id": 3,
+      "key": "pedestrians",
+      "labels": {
+        "en": {
+          "slug": "pedestrians",
+          "name": "Pedestrians",
+          "description": null
+        },
+        "es": {
+          "slug": "peatones",
+          "name": "Peatones",
+          "description": null
+        },
+        "pt-BR": {
+          "slug": "pedestres",
+          "name": "Pedestres",
+          "description": null
+        }
+      }
+    },
+    {
+      "id": 4,
+      "key": "interface",
+      "labels": {
+        "en": {
+          "slug": "interface",
+          "name": "Interface",
+          "description": null
+        },
+        "es": {
+          "slug": "interfaz",
+          "name": "Interfaz",
+          "description": null
+        },
+        "pt-BR": {
+          "slug": "interface",
+          "name": "Interface",
+          "description": null
+        }
+      }
+    },
+    {
+      "id": 5,
+      "key": "weather",
+      "labels": {
+        "en": {
+          "slug": "weather",
+          "name": "Weather",
+          "description": null
+        },
+        "es": {
+          "slug": "clima",
+          "name": "Clima",
+          "description": null
+        },
+        "pt-BR": {
+          "slug": "clima",
+          "name": "Clima",
+          "description": null
+        }
+      }
+    },
+    {
+      "id": 6,
+      "key": "lighting",
+      "labels": {
+        "en": {
+          "slug": "lighting",
+          "name": "Lighting",
+          "description": null
+        },
+        "es": {
+          "slug": "iluminacion",
+          "name": "Iluminación",
+          "description": null
+        },
+        "pt-BR": {
+          "slug": "iluminacao",
+          "name": "Iluminação",
+          "description": null
+        }
+      }
+    },
+    {
+      "id": 7,
+      "key": "water",
+      "labels": {
+        "en": {
+          "slug": "water",
+          "name": "Water",
+          "description": null
+        },
+        "es": {
+          "slug": "agua",
+          "name": "Agua",
+          "description": null
+        },
+        "pt-BR": {
+          "slug": "agua",
+          "name": "Água",
+          "description": null
+        }
+      }
+    },
+    {
+      "id": 8,
+      "key": "night",
+      "labels": {
+        "en": {
+          "slug": "night",
+          "name": "Night",
+          "description": null
+        },
+        "es": {
+          "slug": "noche",
+          "name": "Noche",
+          "description": null
+        },
+        "pt-BR": {
+          "slug": "noite",
+          "name": "Noite",
+          "description": null
+        }
+      }
+    },
+    {
+      "id": 9,
+      "key": "photo",
+      "labels": {
+        "en": {
+          "slug": "photography",
+          "name": "Photography",
+          "description": null
+        },
+        "es": {
+          "slug": "fotografia",
+          "name": "Fotografía",
+          "description": null
+        },
+        "pt-BR": {
+          "slug": "fotografia",
+          "name": "Fotografia",
+          "description": null
+        }
+      }
+    },
+    {
+      "id": 10,
+      "key": "accessibility",
+      "labels": {
+        "en": {
+          "slug": "accessibility",
+          "name": "Accessibility",
+          "description": null
+        },
+        "es": {
+          "slug": "accesibilidad",
+          "name": "Accesibilidad",
+          "description": null
+        },
+        "pt-BR": {
+          "slug": "acessibilidade",
+          "name": "Acessibilidade",
+          "description": null
+        }
+      }
+    },
+    {
+      "id": 11,
+      "key": "retro",
+      "labels": {
+        "en": {
+          "slug": "retro",
+          "name": "Retro",
+          "description": null
+        },
+        "es": {
+          "slug": "retro",
+          "name": "Retro",
+          "description": null
+        },
+        "pt-BR": {
+          "slug": "retro",
+          "name": "Retrô",
+          "description": null
+        }
+      }
+    },
+    {
+      "id": 12,
+      "key": "clothing",
+      "labels": {
+        "en": {
+          "slug": "clothing",
+          "name": "Clothing",
+          "description": null
+        },
+        "es": {
+          "slug": "ropa",
+          "name": "Ropa",
+          "description": null
+        },
+        "pt-BR": {
+          "slug": "roupas",
+          "name": "Roupas",
+          "description": null
+        }
+      }
+    },
+    {
+      "id": 13,
+      "key": "radio",
+      "labels": {
+        "en": {
+          "slug": "radio",
+          "name": "Radio",
+          "description": null
+        },
+        "es": {
+          "slug": "radio",
+          "name": "Radio",
+          "description": null
+        },
+        "pt-BR": {
+          "slug": "radio",
+          "name": "Rádio",
+          "description": null
+        }
+      }
+    },
+    {
+      "id": 14,
+      "key": "traffic",
+      "labels": {
+        "en": {
+          "slug": "traffic",
+          "name": "Traffic",
+          "description": null
+        },
+        "es": {
+          "slug": "trafico",
+          "name": "Tráfico",
+          "description": null
+        },
+        "pt-BR": {
+          "slug": "transito",
+          "name": "Trânsito",
+          "description": null
+        }
+      }
+    }
+  ],
+  "mods": [
+    {
+      "mod": {
+        "id": 39,
+        "gameId": 1,
+        "categoryId": 1,
+        "slug": "aerobarco-71",
+        "title": "Aerobarco 71",
+        "summary": "Aerobarco de casco baixo, com hélice exposta e motor barulhento, para atravessar o pântano.",
+        "descriptionHtml": "<p>Modelo original, inspirado nos barcos de passeio dos anos 70. Plana em água rasa e sobe na grama molhada por alguns metros.</p>\n<ul>\n<li>Quatro cores de fábrica</li>\n<li>Farol de busca que gira com a câmera</li>\n<li>Lona que balança com o vento da hélice</li>\n</ul>",
+        "installHtml": null,
+        "originalLocale": "pt-BR",
+        "compatLabel": "unofficial_pc",
+        "contentRating": "general",
+        "permission": "ask",
+        "gameVersion": null,
+        "usesAi": false,
+        "openSource": false,
+        "downloadsTotal": 1418,
+        "downloadsWeek": 266,
+        "ratingAvg": 4.3,
+        "ratingCount": 29,
+        "ratingScore": 4127,
+        "featuredAt": null,
+        "publishedAt": 1797346800000,
+        "updatedAt": 1797346800000
+      },
+      "creator": {
+        "id": 4,
+        "slug": "baroja",
+        "name": "baroja",
+        "url": "https://example.org/baroja",
+        "verifiedAt": null
+      },
+      "images": [
+        {
+          "bucketKey": "samples/airboat.svg",
+          "alt": "Aerobarco no pântano",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "bucketKey": "samples/pier.svg",
+          "alt": "Píer iluminado à noite",
+          "width": 640,
+          "height": 360
+        }
+      ],
+      "credits": [
+        {
+          "name": "baroja",
+          "role": "Modelo e textura"
+        },
+        {
+          "name": "Lia Bastos",
+          "role": "Som do motor"
+        }
+      ],
+      "requirements": [],
+      "versions": [
+        {
+          "version": {
+            "id": 62,
+            "version": "1.0",
+            "changelog": null,
+            "createdAt": 1797346800000
+          }
+        }
+      ],
+      "links": [
+        {
+          "kind": "creator",
+          "url": "https://example.org/baroja/aerobarco-71",
+          "lastCheckedAt": 1797606000000,
+          "failCount": 0
+        }
+      ],
+      "tagIds": [7, 11]
+    },
+    {
+      "mod": {
+        "id": 38,
+        "gameId": 1,
+        "categoryId": 3,
+        "slug": "pier-noturno",
+        "title": "Píer Noturno",
+        "summary": "Proposta de um píer com feira, roda-gigante e barracas abertas só depois das 20h.",
+        "descriptionHtml": "<p>Ainda não há arquivo para baixar. A página do projeto tem plantas, paleta de luz e a lista do que falta modelar.</p>\n<p>Procuro quem ajude com as barracas e com a iluminação.</p>",
+        "installHtml": null,
+        "originalLocale": "pt-BR",
+        "compatLabel": "concept",
+        "contentRating": "general",
+        "permission": "ask",
+        "gameVersion": null,
+        "usesAi": false,
+        "openSource": false,
+        "downloadsTotal": 322,
+        "downloadsWeek": 141,
+        "ratingAvg": 0,
+        "ratingCount": 0,
+        "ratingScore": 0,
+        "featuredAt": null,
+        "publishedAt": 1797260400000,
+        "updatedAt": 1797260400000
+      },
+      "creator": {
+        "id": 3,
+        "slug": "vektra",
+        "name": "vektra",
+        "url": "https://example.org/vektra",
+        "verifiedAt": null
+      },
+      "images": [
+        {
+          "bucketKey": "samples/pier.svg",
+          "alt": "Píer iluminado à noite",
+          "width": 640,
+          "height": 360
+        }
+      ],
+      "credits": [],
+      "requirements": [],
+      "versions": [
+        {
+          "version": {
+            "id": 61,
+            "version": "0.3",
+            "changelog": null,
+            "createdAt": 1797260400000
+          }
+        }
+      ],
+      "links": [
+        {
+          "kind": "creator",
+          "url": "https://example.org/vektra/pier-noturno",
+          "lastCheckedAt": 1797606000000,
+          "failCount": 0
+        }
+      ],
+      "tagIds": [6, 8]
+    },
+    {
+      "mod": {
+        "id": 37,
+        "gameId": 1,
+        "categoryId": 2,
+        "slug": "harbor-clerk",
+        "title": "Harbor Clerk",
+        "summary": "Take a desk job at the docks: check manifests, stamp papers and decide which crate to look away from.",
+        "descriptionHtml": "<p>Report for work at any dock office before 9 am. Each shift brings a stack of manifests, and some of them do not add up.</p>\n<h3>Features</h3>\n<ul>\n<li>30 handwritten cases</li>\n<li>Your choices change who shows up next week</li>\n<li>Skip any shift without losing progress</li>\n</ul>",
+        "installHtml": null,
+        "originalLocale": "en",
+        "compatLabel": "unofficial_pc",
+        "contentRating": "general",
+        "permission": "ask",
+        "gameVersion": null,
+        "usesAi": false,
+        "openSource": false,
+        "downloadsTotal": 2478,
+        "downloadsWeek": 455,
+        "ratingAvg": 4.8,
+        "ratingCount": 69,
+        "ratingScore": 4665,
+        "featuredAt": 1797519600000,
+        "publishedAt": 1797001200000,
+        "updatedAt": 1797606000000
+      },
+      "creator": {
+        "id": 10,
+        "slug": "june-okoro",
+        "name": "June Okoro",
+        "url": "https://example.org/june-okoro",
+        "verifiedAt": null
+      },
+      "images": [
+        {
+          "bucketKey": "samples/pier.svg",
+          "alt": "Pier lit up at night",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "bucketKey": "samples/mapa.svg",
+          "alt": "Map with roads, islands and a pin",
+          "width": 640,
+          "height": 360
+        }
+      ],
+      "credits": [],
+      "requirements": [
+        {
+          "name": "A compatible script loader",
+          "optional": false,
+          "requiredModId": null,
+          "url": null
+        }
+      ],
+      "versions": [
+        {
+          "version": {
+            "id": 59,
+            "version": "1.5",
+            "changelog": "Six new cases.",
+            "createdAt": 1797606000000
+          }
+        },
+        {
+          "version": {
+            "id": 60,
+            "version": "1.4",
+            "changelog": null,
+            "createdAt": 1797001200000
+          }
+        }
+      ],
+      "links": [
+        {
+          "kind": "creator",
+          "url": "https://example.org/june-okoro/harbor-clerk",
+          "lastCheckedAt": 1797606000000,
+          "failCount": 0
+        }
+      ],
+      "tagIds": [1, 2]
+    },
+    {
+      "mod": {
+        "id": 35,
+        "gameId": 1,
+        "categoryId": 4,
+        "slug": "chuva-de-verao",
+        "title": "Chuva de Verão",
+        "summary": "Tempestades curtas no fim da tarde, com ruas que alagam e secam aos poucos.",
+        "descriptionHtml": "<p>Entre 16h e 18h do jogo, o céu fecha rápido. A água sobe no meio-fio, reflete os letreiros e leva uns dez minutos para secar.</p>\n<h3>Detalhes</h3>\n<ul>\n<li>Vento dobra as palmeiras antes da chuva</li>\n<li>Poças mudam a aderência dos pneus</li>\n<li>Nível de alagamento em três opções</li>\n</ul>",
+        "installHtml": null,
+        "originalLocale": "pt-BR",
+        "compatLabel": "unofficial_pc",
+        "contentRating": "general",
+        "permission": "ask",
+        "gameVersion": null,
+        "usesAi": false,
+        "openSource": false,
+        "downloadsTotal": 860,
+        "downloadsWeek": 301,
+        "ratingAvg": 4.5,
+        "ratingCount": 21,
+        "ratingScore": 4224,
+        "featuredAt": null,
+        "publishedAt": 1796914800000,
+        "updatedAt": 1797519600000
+      },
+      "creator": {
+        "id": 5,
+        "slug": "nilo-prado",
+        "name": "Nilo Prado",
+        "url": "https://example.org/nilo-prado",
+        "verifiedAt": null
+      },
+      "images": [
+        {
+          "bucketKey": "samples/chuva.svg",
+          "alt": "Palmeiras curvadas pelo vento em rua alagada",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "bucketKey": "samples/pier.svg",
+          "alt": "Píer iluminado à noite",
+          "width": 640,
+          "height": 360
+        }
+      ],
+      "credits": [],
+      "requirements": [
+        {
+          "name": "Um carregador de scripts compatível",
+          "optional": false,
+          "requiredModId": null,
+          "url": null
+        }
+      ],
+      "versions": [
+        {
+          "version": {
+            "id": 56,
+            "version": "0.9",
+            "changelog": "Poças secam mais rápido sob o sol.",
+            "createdAt": 1797519600000
+          }
+        },
+        {
+          "version": {
+            "id": 57,
+            "version": "0.8",
+            "changelog": null,
+            "createdAt": 1796914800000
+          }
+        }
+      ],
+      "links": [
+        {
+          "kind": "creator",
+          "url": "https://example.org/nilo-prado/chuva-de-verao",
+          "lastCheckedAt": 1797606000000,
+          "failCount": 0
+        }
+      ],
+      "tagIds": [5, 7]
+    },
+    {
+      "mod": {
+        "id": 34,
+        "gameId": 1,
+        "categoryId": 3,
+        "slug": "marea-alta",
+        "title": "Marea Alta",
+        "summary": "El mar sube y baja durante el día: aparecen bancos de arena, cuevas y muelles inundados.",
+        "descriptionHtml": "<p>La marea cambia cada seis horas del juego. Con marea baja se puede caminar hasta tres islotes nuevos.</p>\n<h3>Incluye</h3>\n<ul>\n<li>Tres islotes y una cueva</li>\n<li>Muelles con marcas de agua</li>\n<li>Tabla de mareas en los puestos de pesca</li>\n</ul>",
+        "installHtml": null,
+        "originalLocale": "es",
+        "compatLabel": "unofficial_pc",
+        "contentRating": "general",
+        "permission": "ask",
+        "gameVersion": null,
+        "usesAi": false,
+        "openSource": false,
+        "downloadsTotal": 1352,
+        "downloadsWeek": 318,
+        "ratingAvg": 4.7,
+        "ratingCount": 43,
+        "ratingScore": 4512,
+        "featuredAt": 1796914800000,
+        "publishedAt": 1796742000000,
+        "updatedAt": 1797519600000
+      },
+      "creator": {
+        "id": 7,
+        "slug": "marisma",
+        "name": "marisma",
+        "url": "https://example.org/marisma",
+        "verifiedAt": null
+      },
+      "images": [
+        {
+          "bucketKey": "samples/pier.svg",
+          "alt": "Muelle iluminado de noche",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "bucketKey": "samples/mapa.svg",
+          "alt": "Mapa con carreteras, islas y un marcador",
+          "width": 640,
+          "height": 360
+        }
+      ],
+      "credits": [],
+      "requirements": [
+        {
+          "name": "Un cargador de scripts compatible",
+          "optional": false,
+          "requiredModId": null,
+          "url": null
+        }
+      ],
+      "versions": [
+        {
+          "version": {
+            "id": 54,
+            "version": "1.1",
+            "changelog": "La cueva ya no se cierra con el jugador dentro.",
+            "createdAt": 1797519600000
+          }
+        },
+        {
+          "version": {
+            "id": 55,
+            "version": "1.0",
+            "changelog": null,
+            "createdAt": 1796742000000
+          }
+        }
+      ],
+      "links": [
+        {
+          "kind": "creator",
+          "url": "https://example.org/marisma/marea-alta",
+          "lastCheckedAt": 1797606000000,
+          "failCount": 0
+        }
+      ],
+      "tagIds": [5, 7]
+    },
+    {
+      "mod": {
+        "id": 33,
+        "gameId": 1,
+        "categoryId": 5,
+        "slug": "ropa-de-lluvia",
+        "title": "Ropa de Lluvia",
+        "summary": "Impermeables, botas y paraguas que los peatones usan solo cuando llueve.",
+        "descriptionHtml": "<p>Los peatones sacan el paraguas cuando empieza a llover y lo cierran al entrar en una tienda.</p>\n<ul>\n<li>Seis impermeables</li>\n<li>Paraguas que se voltean con el viento</li>\n</ul>",
+        "installHtml": null,
+        "originalLocale": "es",
+        "compatLabel": "unofficial_pc",
+        "contentRating": "general",
+        "permission": "ask",
+        "gameVersion": null,
+        "usesAi": false,
+        "openSource": false,
+        "downloadsTotal": 947,
+        "downloadsWeek": 128,
+        "ratingAvg": 4.6,
+        "ratingCount": 30,
+        "ratingScore": 4368,
+        "featuredAt": null,
+        "publishedAt": 1796569200000,
+        "updatedAt": 1796569200000
+      },
+      "creator": {
+        "id": 8,
+        "slug": "carmin-taller",
+        "name": "Carmín Taller",
+        "url": "https://example.org/carmin-taller",
+        "verifiedAt": 1796137200000
+      },
+      "images": [
+        {
+          "bucketKey": "samples/chuva.svg",
+          "alt": "Palmeras dobladas por el viento en una calle inundada",
+          "width": 640,
+          "height": 360
+        }
+      ],
+      "credits": [],
+      "requirements": [
+        {
+          "name": "Chuva de Verão",
+          "optional": true,
+          "requiredModId": 35,
+          "url": null
+        }
+      ],
+      "versions": [
+        {
+          "version": {
+            "id": 53,
+            "version": "1.0",
+            "changelog": null,
+            "createdAt": 1796569200000
+          }
+        }
+      ],
+      "links": [
+        {
+          "kind": "creator",
+          "url": "https://example.org/carmin-taller/ropa-de-lluvia",
+          "lastCheckedAt": 1797606000000,
+          "failCount": 0
+        }
+      ],
+      "tagIds": [3, 5, 12]
+    },
+    {
+      "mod": {
+        "id": 32,
+        "gameId": 1,
+        "categoryId": 2,
+        "slug": "pesca-no-pier",
+        "title": "Pesca no Píer",
+        "summary": "Proposta de minijogo de pesca com marés. Procura quem ajude com animações.",
+        "descriptionHtml": "<p>A ideia é simples: isca, espera e um teste de paciência. Cada maré traz peixes diferentes.</p>\n<p>O documento com as regras está na página do projeto. Falta animação de arremesso e de recolher a linha.</p>",
+        "installHtml": null,
+        "originalLocale": "pt-BR",
+        "compatLabel": "concept",
+        "contentRating": "general",
+        "permission": "ask",
+        "gameVersion": null,
+        "usesAi": false,
+        "openSource": false,
+        "downloadsTotal": 147,
+        "downloadsWeek": 62,
+        "ratingAvg": 0,
+        "ratingCount": 0,
+        "ratingScore": 0,
+        "featuredAt": null,
+        "publishedAt": 1796569200000,
+        "updatedAt": 1796569200000
+      },
+      "creator": {
+        "id": 3,
+        "slug": "vektra",
+        "name": "vektra",
+        "url": "https://example.org/vektra",
+        "verifiedAt": null
+      },
+      "images": [
+        {
+          "bucketKey": "samples/airboat.svg",
+          "alt": "Aerobarco no pântano",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "bucketKey": "samples/pier.svg",
+          "alt": "Píer iluminado à noite",
+          "width": 640,
+          "height": 360
+        }
+      ],
+      "credits": [],
+      "requirements": [],
+      "versions": [
+        {
+          "version": {
+            "id": 52,
+            "version": "0.1",
+            "changelog": null,
+            "createdAt": 1796569200000
+          }
+        }
+      ],
+      "links": [
+        {
+          "kind": "creator",
+          "url": "https://example.org/vektra/pesca-no-pier",
+          "lastCheckedAt": 1797606000000,
+          "failCount": 0
+        }
+      ],
+      "tagIds": [1, 7]
+    },
+    {
+      "mod": {
+        "id": 31,
+        "gameId": 1,
+        "categoryId": 7,
+        "slug": "salt-and-rust",
+        "title": "Salt & Rust",
+        "summary": "Cars parked near the sea slowly pick up salt stains, faded paint and rust around the wheels.",
+        "descriptionHtml": "<p>Wear builds up over in-game weeks, and a car wash resets the light stages. Deep rust needs a repaint.</p>\n<ul>\n<li>Five stages of wear</li>\n<li>Works with any standard vehicle</li>\n<li>No extra textures loaded until needed</li>\n</ul>",
+        "installHtml": null,
+        "originalLocale": "en",
+        "compatLabel": "unofficial_pc",
+        "contentRating": "general",
+        "permission": "credit",
+        "gameVersion": null,
+        "usesAi": false,
+        "openSource": false,
+        "downloadsTotal": 1103,
+        "downloadsWeek": 342,
+        "ratingAvg": 4.6,
+        "ratingCount": 33,
+        "ratingScore": 4385,
+        "featuredAt": null,
+        "publishedAt": 1796482800000,
+        "updatedAt": 1797433200000
+      },
+      "creator": {
+        "id": 9,
+        "slug": "quietfax",
+        "name": "quietfax",
+        "url": "https://example.org/quietfax",
+        "verifiedAt": null
+      },
+      "images": [
+        {
+          "bucketKey": "samples/seda.svg",
+          "alt": "Boxy sedan in front of a building with palm trees",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "bucketKey": "samples/pier.svg",
+          "alt": "Pier lit up at night",
+          "width": 640,
+          "height": 360
+        }
+      ],
+      "credits": [],
+      "requirements": [],
+      "versions": [
+        {
+          "version": {
+            "id": 50,
+            "version": "1.1",
+            "changelog": null,
+            "createdAt": 1797433200000
+          }
+        },
+        {
+          "version": {
+            "id": 51,
+            "version": "1.0",
+            "changelog": null,
+            "createdAt": 1796482800000
+          }
+        }
+      ],
+      "links": [
+        {
+          "kind": "creator",
+          "url": "https://example.org/quietfax/salt-and-rust",
+          "lastCheckedAt": 1797606000000,
+          "failCount": 0
+        }
+      ],
+      "tagIds": [5, 7]
+    },
+    {
+      "mod": {
+        "id": 30,
+        "gameId": 1,
+        "categoryId": 2,
+        "slug": "batida-realista",
+        "title": "Batida Realista",
+        "summary": "Batidas fortes amassam a lataria, quebram vidros e ferem quem está dentro.",
+        "descriptionHtml": "<p>Aumenta as consequências de um acidente. Quem dirige pode desmaiar, sangrar e precisar de socorro.</p>\n<ul>\n<li>Três níveis de violência</li>\n<li>Opção para desligar o sangue</li>\n<li>Cinto de segurança reduz o dano</li>\n</ul>",
+        "installHtml": null,
+        "originalLocale": "pt-BR",
+        "compatLabel": "unofficial_pc",
+        "contentRating": "mature",
+        "permission": "ask",
+        "gameVersion": null,
+        "usesAi": false,
+        "openSource": false,
+        "downloadsTotal": 1890,
+        "downloadsWeek": 433,
+        "ratingAvg": 4.4,
+        "ratingCount": 51,
+        "ratingScore": 4278,
+        "featuredAt": null,
+        "publishedAt": 1796482800000,
+        "updatedAt": 1797087600000
+      },
+      "creator": {
+        "id": 3,
+        "slug": "vektra",
+        "name": "vektra",
+        "url": "https://example.org/vektra",
+        "verifiedAt": null
+      },
+      "images": [
+        {
+          "bucketKey": "samples/batida.svg",
+          "alt": "Carro batido em um poste",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "bucketKey": "samples/seda.svg",
+          "alt": "Sedã quadrado em frente a um prédio com palmeiras",
+          "width": 640,
+          "height": 360
+        }
+      ],
+      "credits": [],
+      "requirements": [
+        {
+          "name": "Um carregador de scripts compatível",
+          "optional": false,
+          "requiredModId": null,
+          "url": null
+        }
+      ],
+      "versions": [
+        {
+          "version": {
+            "id": 48,
+            "version": "1.4",
+            "changelog": "Opção para desligar o sangue.",
+            "createdAt": 1797087600000
+          }
+        },
+        {
+          "version": {
+            "id": 49,
+            "version": "1.3",
+            "changelog": null,
+            "createdAt": 1796482800000
+          }
+        }
+      ],
+      "links": [
+        {
+          "kind": "creator",
+          "url": "https://example.org/vektra/batida-realista",
+          "lastCheckedAt": 1797606000000,
+          "failCount": 0
+        }
+      ],
+      "tagIds": [1, 14]
+    },
+    {
+      "mod": {
+        "id": 29,
+        "gameId": 1,
+        "categoryId": 8,
+        "slug": "swamp-frequencies",
+        "title": "Swamp Frequencies",
+        "summary": "Four hours of frogs, insects and distant engines, recorded to match each time of day.",
+        "descriptionHtml": "<p>Replaces the looping ambience in wet areas. Sounds fade as you approach roads and come back when the engine is off.</p>\n<p>Field recordings made for this project.</p>",
+        "installHtml": null,
+        "originalLocale": "en",
+        "compatLabel": "unofficial_pc",
+        "contentRating": "general",
+        "permission": "ask",
+        "gameVersion": null,
+        "usesAi": false,
+        "openSource": false,
+        "downloadsTotal": 688,
+        "downloadsWeek": 93,
+        "ratingAvg": 4.8,
+        "ratingCount": 31,
+        "ratingScore": 4533,
+        "featuredAt": null,
+        "publishedAt": 1796396400000,
+        "updatedAt": 1796396400000
+      },
+      "creator": {
+        "id": 6,
+        "slug": "lia-bastos",
+        "name": "Lia Bastos",
+        "url": "https://example.org/lia-bastos",
+        "verifiedAt": 1796137200000
+      },
+      "images": [
+        {
+          "bucketKey": "samples/airboat.svg",
+          "alt": "Airboat in the swamp",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "bucketKey": "samples/radio.svg",
+          "alt": "Radio with antenna and sound waves",
+          "width": 640,
+          "height": 360
+        }
+      ],
+      "credits": [],
+      "requirements": [],
+      "versions": [
+        {
+          "version": {
+            "id": 47,
+            "version": "1.2",
+            "changelog": null,
+            "createdAt": 1796396400000
+          }
+        }
+      ],
+      "links": [
+        {
+          "kind": "creator",
+          "url": "https://example.org/lia-bastos/swamp-frequencies",
+          "lastCheckedAt": 1797606000000,
+          "failCount": 0
+        }
+      ],
+      "tagIds": [7, 8]
+    },
+    {
+      "mod": {
+        "id": 28,
+        "gameId": 1,
+        "categoryId": 9,
+        "slug": "mapa-de-bolso",
+        "title": "Mapa de Bolso",
+        "summary": "Um mapa que abre no navegador, com marcadores que você cria e compartilha por link.",
+        "descriptionHtml": "<p>Deixe o mapa aberto no celular enquanto joga. Os marcadores ficam salvos no seu aparelho, sem conta.</p>\n<p>O desenho do mapa foi feito do zero pela equipe do projeto.</p>\n<h3>Funções</h3>\n<ul>\n<li>Marcadores com cor e anotação</li>\n<li>Medir distância entre dois pontos</li>\n<li>Funciona sem internet depois da primeira visita</li>\n</ul>",
+        "installHtml": null,
+        "originalLocale": "pt-BR",
+        "compatLabel": "standalone",
+        "contentRating": "general",
+        "permission": "credit",
+        "gameVersion": null,
+        "usesAi": false,
+        "openSource": true,
+        "downloadsTotal": 2754,
+        "downloadsWeek": 388,
+        "ratingAvg": 4.6,
+        "ratingCount": 73,
+        "ratingScore": 4491,
+        "featuredAt": 1797087600000,
+        "publishedAt": 1796396400000,
+        "updatedAt": 1797433200000
+      },
+      "creator": {
+        "id": 2,
+        "slug": "okapi_dev",
+        "name": "okapi_dev",
+        "url": "https://example.org/okapi_dev",
+        "verifiedAt": 1796137200000
+      },
+      "images": [
+        {
+          "bucketKey": "samples/mapa.svg",
+          "alt": "Mapa com estradas, ilhas e um alfinete",
+          "width": 640,
+          "height": 360
+        }
+      ],
+      "credits": [],
+      "requirements": [],
+      "versions": [
+        {
+          "version": {
+            "id": 45,
+            "version": "2.1",
+            "changelog": "Modo de alto contraste.",
+            "createdAt": 1797433200000
+          }
+        },
+        {
+          "version": {
+            "id": 46,
+            "version": "2.0",
+            "changelog": null,
+            "createdAt": 1796396400000
+          }
+        }
+      ],
+      "links": [
+        {
+          "kind": "creator",
+          "url": "https://example.org/okapi_dev/mapa-de-bolso",
+          "lastCheckedAt": 1797606000000,
+          "failCount": 0
+        },
+        {
+          "kind": "repository",
+          "url": "https://example.org/okapi_dev/mapa-de-bolso/code",
+          "lastCheckedAt": null,
+          "failCount": 0
+        }
+      ],
+      "tagIds": [4, 10]
+    },
+    {
+      "mod": {
+        "id": 27,
+        "gameId": 1,
+        "categoryId": 6,
+        "slug": "slingshot-club",
+        "title": "Slingshot Club",
+        "summary": "A slingshot, a pocket of marbles and twelve rooftops with tin cans to knock over.",
+        "descriptionHtml": "<p>A quiet little weapon with a real arc. Cans reset every morning, and each rooftop keeps your best score.</p>",
+        "installHtml": null,
+        "originalLocale": "en",
+        "compatLabel": "unofficial_pc",
+        "contentRating": "general",
+        "permission": "ask",
+        "gameVersion": null,
+        "usesAi": false,
+        "openSource": false,
+        "downloadsTotal": 734,
+        "downloadsWeek": 88,
+        "ratingAvg": 4.1,
+        "ratingCount": 22,
+        "ratingScore": 3940,
+        "featuredAt": null,
+        "publishedAt": 1796310000000,
+        "updatedAt": 1796310000000
+      },
+      "creator": {
+        "id": 10,
+        "slug": "june-okoro",
+        "name": "June Okoro",
+        "url": "https://example.org/june-okoro",
+        "verifiedAt": null
+      },
+      "images": [
+        {
+          "bucketKey": "samples/ponte.svg",
+          "alt": "Open drawbridge with a sailboat passing",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "bucketKey": "samples/mapa.svg",
+          "alt": "Map with roads, islands and a pin",
+          "width": 640,
+          "height": 360
+        }
+      ],
+      "credits": [],
+      "requirements": [
+        {
+          "name": "A compatible script loader",
+          "optional": false,
+          "requiredModId": null,
+          "url": null
+        }
+      ],
+      "versions": [
+        {
+          "version": {
+            "id": 44,
+            "version": "1.0",
+            "changelog": null,
+            "createdAt": 1796310000000
+          }
+        }
+      ],
+      "links": [
+        {
+          "kind": "creator",
+          "url": "https://example.org/june-okoro/slingshot-club",
+          "lastCheckedAt": 1797606000000,
+          "failCount": 0
+        }
+      ],
+      "tagIds": [1]
+    },
+    {
+      "mod": {
+        "id": 26,
+        "gameId": 1,
+        "categoryId": 4,
+        "slug": "luz-de-farol",
+        "title": "Luz de Farol",
+        "summary": "Faróis com facho mais estreito, neblina que espalha a luz e postes menos alaranjados.",
+        "descriptionHtml": "<p>Um ajuste só de iluminação, sem trocar texturas. Serve para quem acha a noite clara demais.</p>\n<ul>\n<li>Facho baixo e alto com alcance diferente</li>\n<li>Neblina perto da água</li>\n</ul>",
+        "installHtml": null,
+        "originalLocale": "pt-BR",
+        "compatLabel": "unofficial_pc",
+        "contentRating": "general",
+        "permission": "ask",
+        "gameVersion": null,
+        "usesAi": false,
+        "openSource": false,
+        "downloadsTotal": 1675,
+        "downloadsWeek": 289,
+        "ratingAvg": 4.2,
+        "ratingCount": 44,
+        "ratingScore": 4092,
+        "featuredAt": null,
+        "publishedAt": 1796310000000,
+        "updatedAt": 1796914800000
+      },
+      "creator": {
+        "id": 3,
+        "slug": "vektra",
+        "name": "vektra",
+        "url": "https://example.org/vektra",
+        "verifiedAt": null
+      },
+      "images": [
+        {
+          "bucketKey": "samples/farol.svg",
+          "alt": "Estrada à noite iluminada por faróis",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "bucketKey": "samples/turno.svg",
+          "alt": "Lanchonete iluminada à noite",
+          "width": 640,
+          "height": 360
+        }
+      ],
+      "credits": [],
+      "requirements": [],
+      "versions": [
+        {
+          "version": {
+            "id": 42,
+            "version": "1.6",
+            "changelog": null,
+            "createdAt": 1796914800000
+          }
+        },
+        {
+          "version": {
+            "id": 43,
+            "version": "1.5",
+            "changelog": null,
+            "createdAt": 1796310000000
+          }
+        }
+      ],
+      "links": [
+        {
+          "kind": "creator",
+          "url": "https://example.org/vektra/luz-de-farol",
+          "lastCheckedAt": 1797606000000,
+          "failCount": 0
+        }
+      ],
+      "tagIds": [6, 8]
+    },
+    {
+      "mod": {
+        "id": 25,
+        "gameId": 1,
+        "categoryId": 2,
+        "slug": "ponte-levadica",
+        "title": "Ponte Levadiça",
+        "summary": "As pontes abrem quando um barco alto se aproxima. O trânsito para e os pedestres esperam.",
+        "descriptionHtml": "<p>As pontes móveis do mapa passam a funcionar. Quando um barco com mastro alto se aproxima, o sinal fecha, a cancela desce e a ponte abre.</p>\n<p>Os carros esperam na fila e voltam a andar quando a pista desce. Se você acelerar na hora certa, dá para saltar o vão.</p>\n<h3>O que dá para ajustar</h3>\n<ul>\n<li>Tempo de abertura, de 10 a 90 segundos</li>\n<li>Quais pontes participam</li>\n<li>Som da sirene</li>\n</ul>",
+        "installHtml": "<ol>\n<li>Confira os requisitos acima.</li>\n<li>Baixe o pacote na página do criador.</li>\n<li>Copie a pasta <code>ponte-levadica</code> para a pasta de scripts.</li>\n<li>Abra o jogo e vá até uma ponte de barco.</li>\n</ol>",
+        "originalLocale": "pt-BR",
+        "compatLabel": "unofficial_pc",
+        "contentRating": "general",
+        "permission": "credit",
+        "gameVersion": null,
+        "usesAi": false,
+        "openSource": true,
+        "downloadsTotal": 1204,
+        "downloadsWeek": 512,
+        "ratingAvg": 4.7,
+        "ratingCount": 38,
+        "ratingScore": 4491,
+        "featuredAt": 1797606000000,
+        "publishedAt": 1796223600000,
+        "updatedAt": 1797606000000
+      },
+      "creator": {
+        "id": 1,
+        "slug": "tatuzin",
+        "name": "tatuzin",
+        "url": "https://example.org/tatuzin",
+        "verifiedAt": 1796137200000
+      },
+      "images": [
+        {
+          "bucketKey": "samples/ponte.svg",
+          "alt": "Ponte levadiça aberta com um veleiro passando",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "bucketKey": "samples/mapa.svg",
+          "alt": "Mapa com estradas, ilhas e um alfinete",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "bucketKey": "samples/chuva.svg",
+          "alt": "Palmeiras curvadas pelo vento em rua alagada",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "bucketKey": "samples/farol.svg",
+          "alt": "Estrada à noite iluminada por faróis",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "bucketKey": "samples/seda.svg",
+          "alt": "Sedã quadrado em frente a um prédio com palmeiras",
+          "width": 640,
+          "height": 360
+        }
+      ],
+      "credits": [
+        {
+          "name": "tatuzin",
+          "role": "Script"
+        },
+        {
+          "name": "Lia Bastos",
+          "role": "Som da sirene"
+        }
+      ],
+      "requirements": [
+        {
+          "name": "Um carregador de scripts compatível",
+          "optional": false,
+          "requiredModId": null,
+          "url": null
+        },
+        {
+          "name": "Barco com mastro, para ver a ponte abrir",
+          "optional": true,
+          "requiredModId": null,
+          "url": null
+        }
+      ],
+      "versions": [
+        {
+          "version": {
+            "id": 39,
+            "version": "1.2",
+            "changelog": "A fila de carros não trava mais quando dois barcos chegam juntos.",
+            "createdAt": 1797606000000
+          }
+        },
+        {
+          "version": {
+            "id": 40,
+            "version": "1.1",
+            "changelog": "Tempo de abertura ajustável.",
+            "createdAt": 1796828400000
+          }
+        },
+        {
+          "version": {
+            "id": 41,
+            "version": "1.0",
+            "changelog": null,
+            "createdAt": 1796223600000
+          }
+        }
+      ],
+      "links": [
+        {
+          "kind": "creator",
+          "url": "https://example.org/tatuzin/ponte-levadica",
+          "lastCheckedAt": 1797606000000,
+          "failCount": 0
+        },
+        {
+          "kind": "repository",
+          "url": "https://example.org/tatuzin/ponte-levadica/code",
+          "lastCheckedAt": null,
+          "failCount": 0
+        }
+      ],
+      "tagIds": [1, 7, 14]
+    },
+    {
+      "mod": {
+        "id": 24,
+        "gameId": 1,
+        "categoryId": 6,
+        "slug": "pistola-de-senales",
+        "title": "Pistola de Señales",
+        "summary": "Lanza bengalas que iluminan la zona unos segundos y avisan a los barcos cercanos.",
+        "descriptionHtml": "<p>No hace daño directo. Sirve para ver de noche, pedir ayuda en el agua o marcar un punto.</p>\n<ul>\n<li>Tres colores</li>\n<li>La luz se mueve con el viento</li>\n</ul>",
+        "installHtml": null,
+        "originalLocale": "es",
+        "compatLabel": "unofficial_pc",
+        "contentRating": "general",
+        "permission": "ask",
+        "gameVersion": null,
+        "usesAi": false,
+        "openSource": false,
+        "downloadsTotal": 621,
+        "downloadsWeek": 71,
+        "ratingAvg": 4.2,
+        "ratingCount": 19,
+        "ratingScore": 3993,
+        "featuredAt": null,
+        "publishedAt": 1796223600000,
+        "updatedAt": 1796223600000
+      },
+      "creator": {
+        "id": 11,
+        "slug": "papelsito",
+        "name": "papelsito",
+        "url": "https://example.org/papelsito",
+        "verifiedAt": null
+      },
+      "images": [
+        {
+          "bucketKey": "samples/farol.svg",
+          "alt": "Carretera de noche iluminada por faros",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "bucketKey": "samples/pier.svg",
+          "alt": "Muelle iluminado de noche",
+          "width": 640,
+          "height": 360
+        }
+      ],
+      "credits": [],
+      "requirements": [
+        {
+          "name": "Un cargador de scripts compatible",
+          "optional": false,
+          "requiredModId": null,
+          "url": null
+        }
+      ],
+      "versions": [
+        {
+          "version": {
+            "id": 38,
+            "version": "1.1",
+            "changelog": null,
+            "createdAt": 1796223600000
+          }
+        }
+      ],
+      "links": [
+        {
+          "kind": "creator",
+          "url": "https://example.org/papelsito/pistola-de-senales",
+          "lastCheckedAt": 1797606000000,
+          "failCount": 0
+        }
+      ],
+      "tagIds": [6, 7, 8]
+    },
+    {
+      "mod": {
+        "id": 23,
+        "gameId": 1,
+        "categoryId": 8,
+        "slug": "radio-mare",
+        "title": "Rádio Maré",
+        "summary": "Estação com duas horas de música autoral, vinhetas e boletim das marés.",
+        "descriptionHtml": "<p>Todas as faixas foram compostas para o projeto, então não há música de terceiros.</p>\n<p>A locutora comenta o clima e o horário do jogo. São 26 faixas e 40 vinhetas.</p>",
+        "installHtml": null,
+        "originalLocale": "pt-BR",
+        "compatLabel": "unofficial_pc",
+        "contentRating": "general",
+        "permission": "ask",
+        "gameVersion": null,
+        "usesAi": false,
+        "openSource": false,
+        "downloadsTotal": 2120,
+        "downloadsWeek": 397,
+        "ratingAvg": 4.9,
+        "ratingCount": 87,
+        "ratingScore": 4782,
+        "featuredAt": 1796742000000,
+        "publishedAt": 1796137200000,
+        "updatedAt": 1797001200000
+      },
+      "creator": {
+        "id": 6,
+        "slug": "lia-bastos",
+        "name": "Lia Bastos",
+        "url": "https://example.org/lia-bastos",
+        "verifiedAt": 1796137200000
+      },
+      "images": [
+        {
+          "bucketKey": "samples/radio.svg",
+          "alt": "Rádio com antena e ondas",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "bucketKey": "samples/pier.svg",
+          "alt": "Píer iluminado à noite",
+          "width": 640,
+          "height": 360
+        }
+      ],
+      "credits": [
+        {
+          "name": "Lia Bastos",
+          "role": "Composição e mixagem"
+        },
+        {
+          "name": "June Okoro",
+          "role": "Voz"
+        }
+      ],
+      "requirements": [],
+      "versions": [
+        {
+          "version": {
+            "id": 36,
+            "version": "1.1",
+            "changelog": "Volume das vinhetas corrigido.",
+            "createdAt": 1797001200000
+          }
+        },
+        {
+          "version": {
+            "id": 37,
+            "version": "1.0",
+            "changelog": null,
+            "createdAt": 1796137200000
+          }
+        }
+      ],
+      "links": [
+        {
+          "kind": "creator",
+          "url": "https://example.org/lia-bastos/radio-mare",
+          "lastCheckedAt": 1797606000000,
+          "failCount": 0
+        }
+      ],
+      "tagIds": [7, 13]
+    },
+    {
+      "mod": {
+        "id": 22,
+        "gameId": 1,
+        "categoryId": 8,
+        "slug": "storm-sirens",
+        "title": "Storm Sirens",
+        "summary": "Neighborhood sirens that start far away and travel toward you as a storm gets closer.",
+        "descriptionHtml": "<p>Each district has its own siren pitch. Pair it with a weather mod and you will know where the storm is before you see it.</p>",
+        "installHtml": null,
+        "originalLocale": "en",
+        "compatLabel": "unofficial_pc",
+        "contentRating": "general",
+        "permission": "ask",
+        "gameVersion": null,
+        "usesAi": false,
+        "openSource": true,
+        "downloadsTotal": 541,
+        "downloadsWeek": 57,
+        "ratingAvg": 4.3,
+        "ratingCount": 18,
+        "ratingScore": 4054,
+        "featuredAt": null,
+        "publishedAt": 1796050800000,
+        "updatedAt": 1796050800000
+      },
+      "creator": {
+        "id": 9,
+        "slug": "quietfax",
+        "name": "quietfax",
+        "url": "https://example.org/quietfax",
+        "verifiedAt": null
+      },
+      "images": [
+        {
+          "bucketKey": "samples/chuva.svg",
+          "alt": "Palm trees bent by the wind on a flooded street",
+          "width": 640,
+          "height": 360
+        }
+      ],
+      "credits": [],
+      "requirements": [
+        {
+          "name": "Chuva de Verão",
+          "optional": true,
+          "requiredModId": 35,
+          "url": null
+        }
+      ],
+      "versions": [
+        {
+          "version": {
+            "id": 35,
+            "version": "1.0",
+            "changelog": null,
+            "createdAt": 1796050800000
+          }
+        }
+      ],
+      "links": [
+        {
+          "kind": "creator",
+          "url": "https://example.org/quietfax/storm-sirens",
+          "lastCheckedAt": 1797606000000,
+          "failCount": 0
+        },
+        {
+          "kind": "repository",
+          "url": "https://example.org/quietfax/storm-sirens/code",
+          "lastCheckedAt": null,
+          "failCount": 0
+        }
+      ],
+      "tagIds": [5]
+    },
+    {
+      "mod": {
+        "id": 21,
+        "gameId": 1,
+        "categoryId": 2,
+        "slug": "camera-livre",
+        "title": "Câmera Livre",
+        "summary": "Pausa o jogo e solta a câmera, com lente, foco e filtros ajustáveis.",
+        "descriptionHtml": "<p>Feito para quem gosta de fotografar a cidade. A câmera atravessa a rua, sobe até 60 metros e guarda cinco posições.</p>\n<h3>Controles</h3>\n<ul>\n<li>Distância focal de 14 a 200 mm</li>\n<li>Foco manual com destaque de borda</li>\n<li>Grade de terços</li>\n</ul>",
+        "installHtml": null,
+        "originalLocale": "pt-BR",
+        "compatLabel": "unofficial_pc",
+        "contentRating": "general",
+        "permission": "credit",
+        "gameVersion": null,
+        "usesAi": false,
+        "openSource": true,
+        "downloadsTotal": 2310,
+        "downloadsWeek": 248,
+        "ratingAvg": 4.6,
+        "ratingCount": 64,
+        "ratingScore": 4478,
+        "featuredAt": null,
+        "publishedAt": 1795964400000,
+        "updatedAt": 1796742000000
+      },
+      "creator": {
+        "id": 4,
+        "slug": "baroja",
+        "name": "baroja",
+        "url": "https://example.org/baroja",
+        "verifiedAt": null
+      },
+      "images": [
+        {
+          "bucketKey": "samples/camera.svg",
+          "alt": "Visor de câmera com palmeira e sol",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "bucketKey": "samples/ponte.svg",
+          "alt": "Ponte levadiça aberta com um veleiro passando",
+          "width": 640,
+          "height": 360
+        }
+      ],
+      "credits": [],
+      "requirements": [
+        {
+          "name": "Um carregador de scripts compatível",
+          "optional": false,
+          "requiredModId": null,
+          "url": null
+        }
+      ],
+      "versions": [
+        {
+          "version": {
+            "id": 33,
+            "version": "2.2",
+            "changelog": null,
+            "createdAt": 1796742000000
+          }
+        },
+        {
+          "version": {
+            "id": 34,
+            "version": "2.1",
+            "changelog": null,
+            "createdAt": 1795964400000
+          }
+        }
+      ],
+      "links": [
+        {
+          "kind": "creator",
+          "url": "https://example.org/baroja/camera-livre",
+          "lastCheckedAt": 1797606000000,
+          "failCount": 0
+        },
+        {
+          "kind": "repository",
+          "url": "https://example.org/baroja/camera-livre/code",
+          "lastCheckedAt": null,
+          "failCount": 0
+        }
+      ],
+      "tagIds": [9]
+    },
+    {
+      "mod": {
+        "id": 20,
+        "gameId": 1,
+        "categoryId": 3,
+        "slug": "taller-sangriento",
+        "title": "Taller Sangriento",
+        "summary": "Un taller abandonado con una historia de terror, sustos fuertes y escenas con sangre.",
+        "descriptionHtml": "<p>Mapa corto, de unos veinte minutos. Contiene violencia explícita y temas pesados.</p>\n<p>Las notas que aparecen en el taller se escribieron con ayuda de inteligencia artificial y se revisaron a mano.</p>",
+        "installHtml": null,
+        "originalLocale": "es",
+        "compatLabel": "unofficial_pc",
+        "contentRating": "mature",
+        "permission": "ask",
+        "gameVersion": null,
+        "usesAi": true,
+        "openSource": false,
+        "downloadsTotal": 1021,
+        "downloadsWeek": 152,
+        "ratingAvg": 4,
+        "ratingCount": 35,
+        "ratingScore": 3907,
+        "featuredAt": null,
+        "publishedAt": 1795878000000,
+        "updatedAt": 1795878000000
+      },
+      "creator": {
+        "id": 11,
+        "slug": "papelsito",
+        "name": "papelsito",
+        "url": "https://example.org/papelsito",
+        "verifiedAt": null
+      },
+      "images": [
+        {
+          "bucketKey": "samples/batida.svg",
+          "alt": "Auto chocado contra un poste",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "bucketKey": "samples/turno.svg",
+          "alt": "Cafetería iluminada de noche",
+          "width": 640,
+          "height": 360
+        }
+      ],
+      "credits": [],
+      "requirements": [],
+      "versions": [
+        {
+          "version": {
+            "id": 32,
+            "version": "1.0",
+            "changelog": null,
+            "createdAt": 1795878000000
+          }
+        }
+      ],
+      "links": [
+        {
+          "kind": "creator",
+          "url": "https://example.org/papelsito/taller-sangriento",
+          "lastCheckedAt": 1797606000000,
+          "failCount": 0
+        }
+      ],
+      "tagIds": [2, 8]
+    },
+    {
+      "mod": {
+        "id": 19,
+        "gameId": 1,
+        "categoryId": 1,
+        "slug": "seda-litoraneo-88",
+        "title": "Sedã Litorâneo 88",
+        "summary": "Sedã quadrado dos anos 80, com teto de vinil, calotas e painel que funciona.",
+        "descriptionHtml": "<p>Carro de marca fictícia, modelado do zero. Suspensão macia, motor seis cilindros e bastante espaço no porta-malas.</p>\n<ul>\n<li>Ponteiros do painel seguem a velocidade real</li>\n<li>Janelas abrem com manivela</li>\n<li>Doze combinações de cor</li>\n</ul>",
+        "installHtml": null,
+        "originalLocale": "pt-BR",
+        "compatLabel": "unofficial_pc",
+        "contentRating": "general",
+        "permission": "ask",
+        "gameVersion": null,
+        "usesAi": false,
+        "openSource": false,
+        "downloadsTotal": 1532,
+        "downloadsWeek": 221,
+        "ratingAvg": 4.5,
+        "ratingCount": 48,
+        "ratingScore": 4357,
+        "featuredAt": null,
+        "publishedAt": 1795878000000,
+        "updatedAt": 1796655600000
+      },
+      "creator": {
+        "id": 5,
+        "slug": "nilo-prado",
+        "name": "Nilo Prado",
+        "url": "https://example.org/nilo-prado",
+        "verifiedAt": null
+      },
+      "images": [
+        {
+          "bucketKey": "samples/seda.svg",
+          "alt": "Sedã quadrado em frente a um prédio com palmeiras",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "bucketKey": "samples/farol.svg",
+          "alt": "Estrada à noite iluminada por faróis",
+          "width": 640,
+          "height": 360
+        }
+      ],
+      "credits": [],
+      "requirements": [],
+      "versions": [
+        {
+          "version": {
+            "id": 30,
+            "version": "1.3",
+            "changelog": "Colisão das portas traseiras corrigida.",
+            "createdAt": 1796655600000
+          }
+        },
+        {
+          "version": {
+            "id": 31,
+            "version": "1.2",
+            "changelog": null,
+            "createdAt": 1795878000000
+          }
+        }
+      ],
+      "links": [
+        {
+          "kind": "creator",
+          "url": "https://example.org/nilo-prado/seda-litoraneo-88",
+          "lastCheckedAt": 1797606000000,
+          "failCount": 0
+        }
+      ],
+      "tagIds": [11]
+    },
+    {
+      "mod": {
+        "id": 18,
+        "gameId": 1,
+        "categoryId": 10,
+        "slug": "quiet-interface",
+        "title": "Quiet Interface",
+        "summary": "Hides every on-screen element until you need it, and brings each one back with a soft fade.",
+        "descriptionHtml": "<p>Health shows up when it changes. The map appears while you hold a key. Everything else stays out of the way.</p>\n<ul>\n<li>Set a delay for each element</li>\n<li>Larger text option</li>\n<li>Presets for screenshots</li>\n</ul>",
+        "installHtml": null,
+        "originalLocale": "en",
+        "compatLabel": "unofficial_pc",
+        "contentRating": "general",
+        "permission": "credit",
+        "gameVersion": null,
+        "usesAi": false,
+        "openSource": true,
+        "downloadsTotal": 1986,
+        "downloadsWeek": 274,
+        "ratingAvg": 4.7,
+        "ratingCount": 58,
+        "ratingScore": 4555,
+        "featuredAt": null,
+        "publishedAt": 1795878000000,
+        "updatedAt": 1796828400000
+      },
+      "creator": {
+        "id": 9,
+        "slug": "quietfax",
+        "name": "quietfax",
+        "url": "https://example.org/quietfax",
+        "verifiedAt": null
+      },
+      "images": [
+        {
+          "bucketKey": "samples/camera.svg",
+          "alt": "Camera viewfinder with a palm tree and the sun",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "bucketKey": "samples/turno.svg",
+          "alt": "Diner lit up at night",
+          "width": 640,
+          "height": 360
+        }
+      ],
+      "credits": [],
+      "requirements": [
+        {
+          "name": "A compatible script loader",
+          "optional": false,
+          "requiredModId": null,
+          "url": null
+        }
+      ],
+      "versions": [
+        {
+          "version": {
+            "id": 28,
+            "version": "2.0",
+            "changelog": "Separate delay for each element.",
+            "createdAt": 1796828400000
+          }
+        },
+        {
+          "version": {
+            "id": 29,
+            "version": "1.8",
+            "changelog": null,
+            "createdAt": 1795878000000
+          }
+        }
+      ],
+      "links": [
+        {
+          "kind": "creator",
+          "url": "https://example.org/quietfax/quiet-interface",
+          "lastCheckedAt": 1797606000000,
+          "failCount": 0
+        },
+        {
+          "kind": "repository",
+          "url": "https://example.org/quietfax/quiet-interface/code",
+          "lastCheckedAt": null,
+          "failCount": 0
+        }
+      ],
+      "tagIds": [4, 9, 10]
+    },
+    {
+      "mod": {
+        "id": 17,
+        "gameId": 1,
+        "categoryId": 10,
+        "slug": "subtitulos-grandes",
+        "title": "Subtítulos Grandes",
+        "summary": "Subtítulos con tamaño, fondo y color ajustables, y el nombre de quien habla.",
+        "descriptionHtml": "<p>Pensado para jugar lejos de la pantalla o con baja visión.</p>\n<ul>\n<li>Cuatro tamaños</li>\n<li>Fondo claro u oscuro</li>\n<li>Aviso de sonidos importantes, como una sirena</li>\n</ul>",
+        "installHtml": null,
+        "originalLocale": "es",
+        "compatLabel": "unofficial_pc",
+        "contentRating": "general",
+        "permission": "credit",
+        "gameVersion": null,
+        "usesAi": false,
+        "openSource": true,
+        "downloadsTotal": 1877,
+        "downloadsWeek": 209,
+        "ratingAvg": 4.9,
+        "ratingCount": 94,
+        "ratingScore": 4790,
+        "featuredAt": null,
+        "publishedAt": 1795791600000,
+        "updatedAt": 1796914800000
+      },
+      "creator": {
+        "id": 11,
+        "slug": "papelsito",
+        "name": "papelsito",
+        "url": "https://example.org/papelsito",
+        "verifiedAt": null
+      },
+      "images": [
+        {
+          "bucketKey": "samples/radio.svg",
+          "alt": "Radio con antena y ondas",
+          "width": 640,
+          "height": 360
+        }
+      ],
+      "credits": [],
+      "requirements": [
+        {
+          "name": "Un cargador de scripts compatible",
+          "optional": false,
+          "requiredModId": null,
+          "url": null
+        }
+      ],
+      "versions": [
+        {
+          "version": {
+            "id": 26,
+            "version": "1.4",
+            "changelog": null,
+            "createdAt": 1796914800000
+          }
+        },
+        {
+          "version": {
+            "id": 27,
+            "version": "1.3",
+            "changelog": null,
+            "createdAt": 1795791600000
+          }
+        }
+      ],
+      "links": [
+        {
+          "kind": "creator",
+          "url": "https://example.org/papelsito/subtitulos-grandes",
+          "lastCheckedAt": 1797606000000,
+          "failCount": 0
+        },
+        {
+          "kind": "repository",
+          "url": "https://example.org/papelsito/subtitulos-grandes/code",
+          "lastCheckedAt": null,
+          "failCount": 0
+        }
+      ],
+      "tagIds": [4, 10]
+    },
+    {
+      "mod": {
+        "id": 16,
+        "gameId": 1,
+        "categoryId": 1,
+        "slug": "bonde-12",
+        "title": "Bonde 12",
+        "summary": "Estudo de uma linha de bonde à beira-mar, com paradas, sino e passageiros.",
+        "descriptionHtml": "<p>Reúne o traçado, o modelo do bonde em baixa resolução e o horário das paradas.</p>\n<p>Preciso de ajuda para testar os cruzamentos com semáforo.</p>",
+        "installHtml": null,
+        "originalLocale": "pt-BR",
+        "compatLabel": "concept",
+        "contentRating": "general",
+        "permission": "ask",
+        "gameVersion": null,
+        "usesAi": false,
+        "openSource": true,
+        "downloadsTotal": 264,
+        "downloadsWeek": 38,
+        "ratingAvg": 0,
+        "ratingCount": 0,
+        "ratingScore": 0,
+        "featuredAt": null,
+        "publishedAt": 1795791600000,
+        "updatedAt": 1795791600000
+      },
+      "creator": {
+        "id": 2,
+        "slug": "okapi_dev",
+        "name": "okapi_dev",
+        "url": "https://example.org/okapi_dev",
+        "verifiedAt": 1796137200000
+      },
+      "images": [
+        {
+          "bucketKey": "samples/turno.svg",
+          "alt": "Lanchonete iluminada à noite",
+          "width": 640,
+          "height": 360
+        }
+      ],
+      "credits": [],
+      "requirements": [],
+      "versions": [
+        {
+          "version": {
+            "id": 25,
+            "version": "0.2",
+            "changelog": null,
+            "createdAt": 1795791600000
+          }
+        }
+      ],
+      "links": [
+        {
+          "kind": "creator",
+          "url": "https://example.org/okapi_dev/bonde-12",
+          "lastCheckedAt": 1797606000000,
+          "failCount": 0
+        },
+        {
+          "kind": "repository",
+          "url": "https://example.org/okapi_dev/bonde-12/code",
+          "lastCheckedAt": null,
+          "failCount": 0
+        }
+      ],
+      "tagIds": [11, 14]
+    },
+    {
+      "mod": {
+        "id": 15,
+        "gameId": 1,
+        "categoryId": 2,
+        "slug": "turno-da-noite",
+        "title": "Turno da Noite",
+        "summary": "Comércios trocam de funcionários e fecham em horários diferentes em cada bairro.",
+        "descriptionHtml": "<p>A cidade passa a ter rotina. Padarias abrem cedo, oficinas param para o almoço e algumas lanchonetes viram a madrugada.</p>\n<h3>O que muda</h3>\n<ul>\n<li>Horários por bairro, editáveis em um arquivo de texto</li>\n<li>Funcionários chegam e vão embora a pé ou de ônibus</li>\n<li>Letreiros apagam quando a loja fecha</li>\n</ul>",
+        "installHtml": null,
+        "originalLocale": "pt-BR",
+        "compatLabel": "unofficial_pc",
+        "contentRating": "general",
+        "permission": "ask",
+        "gameVersion": null,
+        "usesAi": false,
+        "openSource": true,
+        "downloadsTotal": 3981,
+        "downloadsWeek": 704,
+        "ratingAvg": 4.8,
+        "ratingCount": 112,
+        "ratingScore": 4713,
+        "featuredAt": 1797346800000,
+        "publishedAt": 1795705200000,
+        "updatedAt": 1797174000000
+      },
+      "creator": {
+        "id": 2,
+        "slug": "okapi_dev",
+        "name": "okapi_dev",
+        "url": "https://example.org/okapi_dev",
+        "verifiedAt": 1796137200000
+      },
+      "images": [
+        {
+          "bucketKey": "samples/turno.svg",
+          "alt": "Lanchonete iluminada à noite",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "bucketKey": "samples/chuva.svg",
+          "alt": "Palmeiras curvadas pelo vento em rua alagada",
+          "width": 640,
+          "height": 360
+        }
+      ],
+      "credits": [],
+      "requirements": [
+        {
+          "name": "Um carregador de scripts compatível",
+          "optional": false,
+          "requiredModId": null,
+          "url": null
+        }
+      ],
+      "versions": [
+        {
+          "version": {
+            "id": 22,
+            "version": "3.0",
+            "changelog": "Horários por bairro.",
+            "createdAt": 1797174000000
+          }
+        },
+        {
+          "version": {
+            "id": 23,
+            "version": "2.4",
+            "changelog": null,
+            "createdAt": 1796050800000
+          }
+        },
+        {
+          "version": {
+            "id": 24,
+            "version": "2.3",
+            "changelog": null,
+            "createdAt": 1795705200000
+          }
+        }
+      ],
+      "links": [
+        {
+          "kind": "creator",
+          "url": "https://example.org/okapi_dev/turno-da-noite",
+          "lastCheckedAt": 1797606000000,
+          "failCount": 0
+        },
+        {
+          "kind": "repository",
+          "url": "https://example.org/okapi_dev/turno-da-noite/code",
+          "lastCheckedAt": null,
+          "failCount": 0
+        }
+      ],
+      "tagIds": [1, 3, 8]
+    },
+    {
+      "mod": {
+        "id": 14,
+        "gameId": 1,
+        "categoryId": 10,
+        "slug": "cartao-postal",
+        "title": "Cartão-Postal",
+        "summary": "Transforma suas capturas em cartões-postais, com molduras, carimbos e texto no verso.",
+        "descriptionHtml": "<p>Roda no navegador e não envia a imagem para lugar nenhum. Escolha a moldura, escreva no verso e salve em PNG.</p>\n<p>São oito molduras e vinte carimbos, todos ilustrados para o projeto.</p>",
+        "installHtml": null,
+        "originalLocale": "pt-BR",
+        "compatLabel": "standalone",
+        "contentRating": "general",
+        "permission": "ask",
+        "gameVersion": null,
+        "usesAi": false,
+        "openSource": true,
+        "downloadsTotal": 903,
+        "downloadsWeek": 77,
+        "ratingAvg": 4.7,
+        "ratingCount": 26,
+        "ratingScore": 4418,
+        "featuredAt": null,
+        "publishedAt": 1795618800000,
+        "updatedAt": 1795618800000
+      },
+      "creator": {
+        "id": 6,
+        "slug": "lia-bastos",
+        "name": "Lia Bastos",
+        "url": "https://example.org/lia-bastos",
+        "verifiedAt": 1796137200000
+      },
+      "images": [
+        {
+          "bucketKey": "samples/camera.svg",
+          "alt": "Visor de câmera com palmeira e sol",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "bucketKey": "samples/farol.svg",
+          "alt": "Estrada à noite iluminada por faróis",
+          "width": 640,
+          "height": 360
+        }
+      ],
+      "credits": [],
+      "requirements": [],
+      "versions": [
+        {
+          "version": {
+            "id": 21,
+            "version": "1.0",
+            "changelog": null,
+            "createdAt": 1795618800000
+          }
+        }
+      ],
+      "links": [
+        {
+          "kind": "creator",
+          "url": "https://example.org/lia-bastos/cartao-postal",
+          "lastCheckedAt": 1797606000000,
+          "failCount": 0
+        },
+        {
+          "kind": "repository",
+          "url": "https://example.org/lia-bastos/cartao-postal/code",
+          "lastCheckedAt": null,
+          "failCount": 0
+        }
+      ],
+      "tagIds": [9]
+    },
+    {
+      "mod": {
+        "id": 13,
+        "gameId": 1,
+        "categoryId": 5,
+        "slug": "linen-season",
+        "title": "Linen Season",
+        "summary": "Nineteen light outfits that wrinkle, get wet and dry in the sun.",
+        "descriptionHtml": "<p>Shirts, loose trousers and two straw hats. Fabric darkens in the rain and dries over a few minutes.</p>\n<ul>\n<li>Fits both default body shapes</li>\n<li>No brand logos</li>\n</ul>",
+        "installHtml": null,
+        "originalLocale": "en",
+        "compatLabel": "unofficial_pc",
+        "contentRating": "general",
+        "permission": "ask",
+        "gameVersion": null,
+        "usesAi": false,
+        "openSource": false,
+        "downloadsTotal": 1267,
+        "downloadsWeek": 119,
+        "ratingAvg": 4.4,
+        "ratingCount": 37,
+        "ratingScore": 4240,
+        "featuredAt": null,
+        "publishedAt": 1795532400000,
+        "updatedAt": 1796137200000
+      },
+      "creator": {
+        "id": 7,
+        "slug": "marisma",
+        "name": "marisma",
+        "url": "https://example.org/marisma",
+        "verifiedAt": null
+      },
+      "images": [
+        {
+          "bucketKey": "samples/farol.svg",
+          "alt": "Road at night lit by headlights",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "bucketKey": "samples/pier.svg",
+          "alt": "Pier lit up at night",
+          "width": 640,
+          "height": 360
+        }
+      ],
+      "credits": [],
+      "requirements": [],
+      "versions": [
+        {
+          "version": {
+            "id": 19,
+            "version": "1.2",
+            "changelog": null,
+            "createdAt": 1796137200000
+          }
+        },
+        {
+          "version": {
+            "id": 20,
+            "version": "1.1",
+            "changelog": null,
+            "createdAt": 1795532400000
+          }
+        }
+      ],
+      "links": [
+        {
+          "kind": "creator",
+          "url": "https://example.org/marisma/linen-season",
+          "lastCheckedAt": 1797606000000,
+          "failCount": 0
+        }
+      ],
+      "tagIds": [5, 12]
+    },
+    {
+      "mod": {
+        "id": 12,
+        "gameId": 1,
+        "categoryId": 7,
+        "slug": "letreros-a-mano",
+        "title": "Letreros a Mano",
+        "summary": "Más de ochenta letreros pintados a pincel para fondas, talleres y peluquerías.",
+        "descriptionHtml": "<p>Cada letrero se pintó en papel, se escaneó y se limpió a mano. Ninguno usa marcas reales.</p>\n<ul>\n<li>84 letreros en español, portugués e inglés</li>\n<li>Versión gastada y versión nueva</li>\n</ul>",
+        "installHtml": null,
+        "originalLocale": "es",
+        "compatLabel": "unofficial_pc",
+        "contentRating": "general",
+        "permission": "ask",
+        "gameVersion": null,
+        "usesAi": false,
+        "openSource": false,
+        "downloadsTotal": 1598,
+        "downloadsWeek": 237,
+        "ratingAvg": 4.9,
+        "ratingCount": 55,
+        "ratingScore": 4722,
+        "featuredAt": 1796482800000,
+        "publishedAt": 1795446000000,
+        "updatedAt": 1797260400000
+      },
+      "creator": {
+        "id": 8,
+        "slug": "carmin-taller",
+        "name": "Carmín Taller",
+        "url": "https://example.org/carmin-taller",
+        "verifiedAt": 1796137200000
+      },
+      "images": [
+        {
+          "bucketKey": "samples/turno.svg",
+          "alt": "Cafetería iluminada de noche",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "bucketKey": "samples/ponte.svg",
+          "alt": "Puente levadizo abierto con un velero pasando",
+          "width": 640,
+          "height": 360
+        }
+      ],
+      "credits": [
+        {
+          "name": "Carmín Taller",
+          "role": "Pintura y escaneo"
+        },
+        {
+          "name": "papelsito",
+          "role": "Adaptación al juego"
+        }
+      ],
+      "requirements": [],
+      "versions": [
+        {
+          "version": {
+            "id": 17,
+            "version": "2.0",
+            "changelog": "Versión gastada de cada letrero.",
+            "createdAt": 1797260400000
+          }
+        },
+        {
+          "version": {
+            "id": 18,
+            "version": "1.0",
+            "changelog": null,
+            "createdAt": 1795446000000
+          }
+        }
+      ],
+      "links": [
+        {
+          "kind": "creator",
+          "url": "https://example.org/carmin-taller/letreros-a-mano",
+          "lastCheckedAt": 1797606000000,
+          "failCount": 0
+        }
+      ],
+      "tagIds": [11]
+    },
+    {
+      "mod": {
+        "id": 11,
+        "gameId": 1,
+        "categoryId": 3,
+        "slug": "pink-bird-motel",
+        "title": "Pink Bird Motel",
+        "summary": "A two-floor roadside motel with nine rooms, a broken ice machine and a pool you can drain.",
+        "descriptionHtml": "<p>Every room has a different tenant and a different mess. The front desk keeps a guest book you can read.</p>\n<ul>\n<li>Nine furnished interiors</li>\n<li>Neon sign with three failure modes</li>\n</ul>",
+        "installHtml": null,
+        "originalLocale": "en",
+        "compatLabel": "unofficial_pc",
+        "contentRating": "general",
+        "permission": "ask",
+        "gameVersion": null,
+        "usesAi": false,
+        "openSource": false,
+        "downloadsTotal": 1744,
+        "downloadsWeek": 163,
+        "ratingAvg": 4.5,
+        "ratingCount": 41,
+        "ratingScore": 4337,
+        "featuredAt": null,
+        "publishedAt": 1795359600000,
+        "updatedAt": 1795964400000
+      },
+      "creator": {
+        "id": 10,
+        "slug": "june-okoro",
+        "name": "June Okoro",
+        "url": "https://example.org/june-okoro",
+        "verifiedAt": null
+      },
+      "images": [
+        {
+          "bucketKey": "samples/turno.svg",
+          "alt": "Diner lit up at night",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "bucketKey": "samples/seda.svg",
+          "alt": "Boxy sedan in front of a building with palm trees",
+          "width": 640,
+          "height": 360
+        }
+      ],
+      "credits": [],
+      "requirements": [],
+      "versions": [
+        {
+          "version": {
+            "id": 15,
+            "version": "0.7",
+            "changelog": "Rooms 7 to 9 are open.",
+            "createdAt": 1795964400000
+          }
+        },
+        {
+          "version": {
+            "id": 16,
+            "version": "0.6",
+            "changelog": null,
+            "createdAt": 1795359600000
+          }
+        }
+      ],
+      "links": [
+        {
+          "kind": "creator",
+          "url": "https://example.org/june-okoro/pink-bird-motel",
+          "lastCheckedAt": 1797606000000,
+          "failCount": 0
+        }
+      ],
+      "tagIds": [8, 11]
+    },
+    {
+      "mod": {
+        "id": 10,
+        "gameId": 1,
+        "categoryId": 9,
+        "slug": "loadout-notes",
+        "title": "Loadout Notes",
+        "summary": "Keeps a list of the mods you have installed, with versions and notes, in one text file.",
+        "descriptionHtml": "<p>No installer and no account. It reads a folder you choose, lists what it finds and lets you write down why each mod is there.</p>\n<p>Useful when an update breaks something and you need to remember what changed.</p>",
+        "installHtml": null,
+        "originalLocale": "en",
+        "compatLabel": "standalone",
+        "contentRating": "general",
+        "permission": "credit",
+        "gameVersion": null,
+        "usesAi": false,
+        "openSource": true,
+        "downloadsTotal": 812,
+        "downloadsWeek": 64,
+        "ratingAvg": 4.5,
+        "ratingCount": 24,
+        "ratingScore": 4250,
+        "featuredAt": null,
+        "publishedAt": 1795186800000,
+        "updatedAt": 1795705200000
+      },
+      "creator": {
+        "id": 2,
+        "slug": "okapi_dev",
+        "name": "okapi_dev",
+        "url": "https://example.org/okapi_dev",
+        "verifiedAt": 1796137200000
+      },
+      "images": [
+        {
+          "bucketKey": "samples/mapa.svg",
+          "alt": "Map with roads, islands and a pin",
+          "width": 640,
+          "height": 360
+        }
+      ],
+      "credits": [],
+      "requirements": [],
+      "versions": [
+        {
+          "version": {
+            "id": 13,
+            "version": "1.3",
+            "changelog": null,
+            "createdAt": 1795705200000
+          }
+        },
+        {
+          "version": {
+            "id": 14,
+            "version": "1.2",
+            "changelog": null,
+            "createdAt": 1795186800000
+          }
+        }
+      ],
+      "links": [
+        {
+          "kind": "creator",
+          "url": "https://example.org/okapi_dev/loadout-notes",
+          "lastCheckedAt": 1797606000000,
+          "failCount": 0
+        },
+        {
+          "kind": "repository",
+          "url": "https://example.org/okapi_dev/loadout-notes/code",
+          "lastCheckedAt": null,
+          "failCount": 0
+        }
+      ],
+      "tagIds": [4]
+    },
+    {
+      "mod": {
+        "id": 9,
+        "gameId": 2,
+        "categoryId": 18,
+        "slug": "toca-fitas",
+        "title": "Toca-Fitas",
+        "summary": "Carros antigos ganham toca-fitas, com chiado, lado A, lado B e botão de rebobinar.",
+        "descriptionHtml": "<p>Grave suas próprias músicas em fitas virtuais usando arquivos do seu computador. O mod não traz música de terceiros.</p>",
+        "installHtml": null,
+        "originalLocale": "pt-BR",
+        "compatLabel": "official",
+        "contentRating": "general",
+        "permission": "ask",
+        "gameVersion": "3725",
+        "usesAi": false,
+        "openSource": false,
+        "downloadsTotal": 6075,
+        "downloadsWeek": 133,
+        "ratingAvg": 4.8,
+        "ratingCount": 147,
+        "ratingScore": 4733,
+        "featuredAt": null,
+        "publishedAt": 1794150000000,
+        "updatedAt": 1794150000000
+      },
+      "creator": {
+        "id": 6,
+        "slug": "lia-bastos",
+        "name": "Lia Bastos",
+        "url": "https://example.org/lia-bastos",
+        "verifiedAt": 1796137200000
+      },
+      "images": [
+        {
+          "bucketKey": "samples/radio.svg",
+          "alt": "Rádio com antena e ondas",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "bucketKey": "samples/seda.svg",
+          "alt": "Sedã quadrado em frente a um prédio com palmeiras",
+          "width": 640,
+          "height": 360
+        }
+      ],
+      "credits": [],
+      "requirements": [],
+      "versions": [
+        {
+          "version": {
+            "id": 12,
+            "version": "1.5",
+            "changelog": null,
+            "createdAt": 1794150000000
+          },
+          "file": {
+            "name": "toca-fitas-1.5.zip",
+            "size": 9700000,
+            "sha256": "2616bffebebce7f7d436b5c9da81448ff4ac89b91ec6a7e609ab4bf50b2619c6",
+            "scanStatus": "clean",
+            "scannedAt": 1794150000000
+          }
+        }
+      ],
+      "links": [
+        {
+          "kind": "creator",
+          "url": "https://example.org/lia-bastos/toca-fitas",
+          "lastCheckedAt": 1797606000000,
+          "failCount": 0
+        }
+      ],
+      "tagIds": [11, 13]
+    },
+    {
+      "mod": {
+        "id": 8,
+        "gameId": 2,
+        "categoryId": 17,
+        "slug": "taxis-de-barrio",
+        "title": "Taxis de Barrio",
+        "summary": "Doce pinturas de taxi, una por barrio, con número de unidad y calcomanías propias.",
+        "descriptionHtml": "<p>Cada barrio tiene su color y su compañía inventada. Los números no se repiten.</p>",
+        "installHtml": null,
+        "originalLocale": "es",
+        "compatLabel": "official",
+        "contentRating": "general",
+        "permission": "ask",
+        "gameVersion": "3725",
+        "usesAi": false,
+        "openSource": false,
+        "downloadsTotal": 3560,
+        "downloadsWeek": 104,
+        "ratingAvg": 4.5,
+        "ratingCount": 79,
+        "ratingScore": 4408,
+        "featuredAt": null,
+        "publishedAt": 1793631600000,
+        "updatedAt": 1793631600000
+      },
+      "creator": {
+        "id": 8,
+        "slug": "carmin-taller",
+        "name": "Carmín Taller",
+        "url": "https://example.org/carmin-taller",
+        "verifiedAt": 1796137200000
+      },
+      "images": [
+        {
+          "bucketKey": "samples/seda.svg",
+          "alt": "Sedán cuadrado frente a un edificio con palmeras",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "bucketKey": "samples/turno.svg",
+          "alt": "Cafetería iluminada de noche",
+          "width": 640,
+          "height": 360
+        }
+      ],
+      "credits": [],
+      "requirements": [],
+      "versions": [
+        {
+          "version": {
+            "id": 11,
+            "version": "1.1",
+            "changelog": null,
+            "createdAt": 1793631600000
+          },
+          "file": {
+            "name": "taxis-de-barrio-1.1.zip",
+            "size": 17800000,
+            "sha256": "8436b9d0cf19661db8ded75fc5964d0048ad878e1aa709cc0469434ad663c588",
+            "scanStatus": "clean",
+            "scannedAt": 1793631600000
+          }
+        }
+      ],
+      "links": [
+        {
+          "kind": "creator",
+          "url": "https://example.org/carmin-taller/taxis-de-barrio",
+          "lastCheckedAt": 1797606000000,
+          "failCount": 0
+        }
+      ],
+      "tagIds": [11, 14]
+    },
+    {
+      "mod": {
+        "id": 7,
+        "gameId": 2,
+        "categoryId": 16,
+        "slug": "foam-darts",
+        "title": "Foam Darts",
+        "summary": "Swaps every bullet for a foam dart that sticks to glass and makes people laugh.",
+        "descriptionHtml": "<p>Pedestrians throw the darts back. Police still get annoyed.</p>\n<ul>\n<li>Six toy blasters</li>\n<li>Darts stay on windows until it rains</li>\n</ul>",
+        "installHtml": null,
+        "originalLocale": "en",
+        "compatLabel": "official",
+        "contentRating": "general",
+        "permission": "ask",
+        "gameVersion": "3725",
+        "usesAi": false,
+        "openSource": false,
+        "downloadsTotal": 7215,
+        "downloadsWeek": 188,
+        "ratingAvg": 4.6,
+        "ratingCount": 165,
+        "ratingScore": 4549,
+        "featuredAt": null,
+        "publishedAt": 1793113200000,
+        "updatedAt": 1793113200000
+      },
+      "creator": {
+        "id": 10,
+        "slug": "june-okoro",
+        "name": "June Okoro",
+        "url": "https://example.org/june-okoro",
+        "verifiedAt": null
+      },
+      "images": [
+        {
+          "bucketKey": "samples/ponte.svg",
+          "alt": "Open drawbridge with a sailboat passing",
+          "width": 640,
+          "height": 360
+        }
+      ],
+      "credits": [],
+      "requirements": [
+        {
+          "name": "A compatible script loader",
+          "optional": false,
+          "requiredModId": null,
+          "url": null
+        }
+      ],
+      "versions": [
+        {
+          "version": {
+            "id": 10,
+            "version": "1.3",
+            "changelog": null,
+            "createdAt": 1793113200000
+          },
+          "file": {
+            "name": "foam-darts-1.3.zip",
+            "size": 28600000,
+            "sha256": "6f3117dc60a95584575da826f9f37177037d22a2294135966fb0976c5a72a4f1",
+            "scanStatus": "clean",
+            "scannedAt": 1793113200000
+          }
+        }
+      ],
+      "links": [
+        {
+          "kind": "creator",
+          "url": "https://example.org/june-okoro/foam-darts",
+          "lastCheckedAt": 1797606000000,
+          "failCount": 0
+        }
+      ],
+      "tagIds": [1, 3]
+    },
+    {
+      "mod": {
+        "id": 6,
+        "gameId": 2,
+        "categoryId": 13,
+        "slug": "feira-de-sabado",
+        "title": "Feira de Sábado",
+        "summary": "Uma feira de rua com 32 barracas, que monta às 6h e desmonta às 14h.",
+        "descriptionHtml": "<p>As barracas chegam de caminhão, e o lixo fica na rua até a limpeza passar.</p>\n<ul>\n<li>Frutas, roupas, pastel e conserto de guarda-chuva</li>\n<li>Trânsito desviado aos sábados</li>\n</ul>",
+        "installHtml": "<ol>\n<li>Faça uma cópia de segurança da pasta do jogo.</li>\n<li>Extraia o arquivo.</li>\n<li>Copie a pasta <code>feira</code> para a pasta de mapas do seu carregador.</li>\n</ol>",
+        "originalLocale": "pt-BR",
+        "compatLabel": "official",
+        "contentRating": "general",
+        "permission": "credit",
+        "gameVersion": "3725",
+        "usesAi": false,
+        "openSource": false,
+        "downloadsTotal": 8420,
+        "downloadsWeek": 331,
+        "ratingAvg": 4.8,
+        "ratingCount": 203,
+        "ratingScore": 4751,
+        "featuredAt": 1796396400000,
+        "publishedAt": 1792335600000,
+        "updatedAt": 1796482800000
+      },
+      "creator": {
+        "id": 1,
+        "slug": "tatuzin",
+        "name": "tatuzin",
+        "url": "https://example.org/tatuzin",
+        "verifiedAt": 1796137200000
+      },
+      "images": [
+        {
+          "bucketKey": "samples/turno.svg",
+          "alt": "Lanchonete iluminada à noite",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "bucketKey": "samples/mapa.svg",
+          "alt": "Mapa com estradas, ilhas e um alfinete",
+          "width": 640,
+          "height": 360
+        }
+      ],
+      "credits": [],
+      "requirements": [
+        {
+          "name": "Um carregador de mapas compatível",
+          "optional": false,
+          "requiredModId": null,
+          "url": null
+        }
+      ],
+      "versions": [
+        {
+          "version": {
+            "id": 8,
+            "version": "1.4",
+            "changelog": "Menos quedas de quadro perto das barracas.",
+            "createdAt": 1796482800000
+          },
+          "file": {
+            "name": "feira-de-sabado-1.4.zip",
+            "size": 48300000,
+            "sha256": "ed338e00e2ba09eb6e835ab4bf5cab8d00250ae7177c28a79000467287183bca",
+            "scanStatus": "clean",
+            "scannedAt": 1796482800000
+          }
+        },
+        {
+          "version": {
+            "id": 9,
+            "version": "1.3",
+            "changelog": null,
+            "createdAt": 1792335600000
+          },
+          "file": {
+            "name": "feira-de-sabado-1.3.zip",
+            "size": 48300000,
+            "sha256": "f8ac6a5ff4cf39eb4bd31986a3f62ba1cb1fdb203bb872258e7981a269a12797",
+            "scanStatus": "clean",
+            "scannedAt": 1792335600000
+          }
+        }
+      ],
+      "links": [
+        {
+          "kind": "creator",
+          "url": "https://example.org/tatuzin/feira-de-sabado",
+          "lastCheckedAt": 1797606000000,
+          "failCount": 0
+        }
+      ],
+      "tagIds": [3, 14]
+    },
+    {
+      "mod": {
+        "id": 5,
+        "gameId": 2,
+        "categoryId": 14,
+        "slug": "faroles-calidos",
+        "title": "Faroles Cálidos",
+        "summary": "Cambia la luz de las calles por un tono más cálido, con sombras suaves.",
+        "descriptionHtml": "<p>Ajusta 14 tipos de farol. No cambia el clima ni el color del cielo.</p>",
+        "installHtml": null,
+        "originalLocale": "es",
+        "compatLabel": "official",
+        "contentRating": "general",
+        "permission": "ask",
+        "gameVersion": "3586",
+        "usesAi": false,
+        "openSource": false,
+        "downloadsTotal": 4388,
+        "downloadsWeek": 96,
+        "ratingAvg": 4.3,
+        "ratingCount": 91,
+        "ratingScore": 4235,
+        "featuredAt": null,
+        "publishedAt": 1791730800000,
+        "updatedAt": 1791730800000
+      },
+      "creator": {
+        "id": 7,
+        "slug": "marisma",
+        "name": "marisma",
+        "url": "https://example.org/marisma",
+        "verifiedAt": null
+      },
+      "images": [
+        {
+          "bucketKey": "samples/farol.svg",
+          "alt": "Carretera de noche iluminada por faros",
+          "width": 640,
+          "height": 360
+        }
+      ],
+      "credits": [],
+      "requirements": [],
+      "versions": [
+        {
+          "version": {
+            "id": 7,
+            "version": "1.2",
+            "changelog": null,
+            "createdAt": 1791730800000
+          },
+          "file": {
+            "name": "faroles-calidos-1.2.zip",
+            "size": 3100000,
+            "sha256": "e73a2c563e4e0ddba1c9bafb0672a65da826fcac0a47104094ba92b7e609a728",
+            "scanStatus": "clean",
+            "scannedAt": 1791730800000
+          }
+        }
+      ],
+      "links": [
+        {
+          "kind": "creator",
+          "url": "https://example.org/marisma/faroles-calidos",
+          "lastCheckedAt": 1797606000000,
+          "failCount": 0
+        }
+      ],
+      "tagIds": [6, 8]
+    },
+    {
+      "mod": {
+        "id": 4,
+        "gameId": 2,
+        "categoryId": 12,
+        "slug": "night-bakery",
+        "title": "Night Bakery",
+        "summary": "Run a bakery from 2 am to 6 am: knead, bake, deliver and try not to burn the bread.",
+        "descriptionHtml": "<p>A short job loop with real timers. Deliveries get harder as your route grows.</p>\n<ul>\n<li>Eight recipes</li>\n<li>Hire a driver after the first week</li>\n</ul>",
+        "installHtml": null,
+        "originalLocale": "en",
+        "compatLabel": "official",
+        "contentRating": "general",
+        "permission": "ask",
+        "gameVersion": "3725",
+        "usesAi": false,
+        "openSource": true,
+        "downloadsTotal": 11940,
+        "downloadsWeek": 417,
+        "ratingAvg": 4.7,
+        "ratingCount": 286,
+        "ratingScore": 4667,
+        "featuredAt": 1796050800000,
+        "publishedAt": 1790953200000,
+        "updatedAt": 1796137200000
+      },
+      "creator": {
+        "id": 10,
+        "slug": "june-okoro",
+        "name": "June Okoro",
+        "url": "https://example.org/june-okoro",
+        "verifiedAt": null
+      },
+      "images": [
+        {
+          "bucketKey": "samples/turno.svg",
+          "alt": "Diner lit up at night",
+          "width": 640,
+          "height": 360
+        }
+      ],
+      "credits": [],
+      "requirements": [
+        {
+          "name": "A compatible script loader",
+          "optional": false,
+          "requiredModId": null,
+          "url": null
+        }
+      ],
+      "versions": [
+        {
+          "version": {
+            "id": 5,
+            "version": "1.9",
+            "changelog": "Controller support.",
+            "createdAt": 1796137200000
+          },
+          "file": {
+            "name": "night-bakery-1.9.zip",
+            "size": 6200000,
+            "sha256": "f9ed9997a0f06922b5a95966fb08ded75bb5aa51fe4d2fa2c79ef8f390e3f931",
+            "scanStatus": "clean",
+            "scannedAt": 1796137200000
+          }
+        },
+        {
+          "version": {
+            "id": 6,
+            "version": "1.8",
+            "changelog": null,
+            "createdAt": 1790953200000
+          },
+          "file": {
+            "name": "night-bakery-1.8.zip",
+            "size": 6200000,
+            "sha256": "0477e4015446705c7bfbe9132b6f9ed99cafc5651fe4d2fa2c79ef8f390efc18",
+            "scanStatus": "clean",
+            "scannedAt": 1790953200000
+          }
+        }
+      ],
+      "links": [
+        {
+          "kind": "creator",
+          "url": "https://example.org/june-okoro/night-bakery",
+          "lastCheckedAt": 1797606000000,
+          "failCount": 0
+        },
+        {
+          "kind": "repository",
+          "url": "https://example.org/june-okoro/night-bakery/code",
+          "lastCheckedAt": null,
+          "failCount": 0
+        }
+      ],
+      "tagIds": [2, 8]
+    },
+    {
+      "mod": {
+        "id": 3,
+        "gameId": 2,
+        "categoryId": 11,
+        "slug": "cable-ferry",
+        "title": "Cable Ferry",
+        "summary": "A slow cable ferry that carries up to four cars across the lake.",
+        "descriptionHtml": "<p>Wait at the ramp, drive on and enjoy the view. The crossing takes two minutes and the operator talks a lot.</p>\n<ul>\n<li>Works in traffic routes</li>\n<li>Toll of $4</li>\n</ul>",
+        "installHtml": null,
+        "originalLocale": "en",
+        "compatLabel": "official",
+        "contentRating": "general",
+        "permission": "ask",
+        "gameVersion": "3725",
+        "usesAi": false,
+        "openSource": false,
+        "downloadsTotal": 5210,
+        "downloadsWeek": 142,
+        "ratingAvg": 4.6,
+        "ratingCount": 118,
+        "ratingScore": 4530,
+        "featuredAt": null,
+        "publishedAt": 1790780400000,
+        "updatedAt": 1795100400000
+      },
+      "creator": {
+        "id": 9,
+        "slug": "quietfax",
+        "name": "quietfax",
+        "url": "https://example.org/quietfax",
+        "verifiedAt": null
+      },
+      "images": [
+        {
+          "bucketKey": "samples/pier.svg",
+          "alt": "Pier lit up at night",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "bucketKey": "samples/ponte.svg",
+          "alt": "Open drawbridge with a sailboat passing",
+          "width": 640,
+          "height": 360
+        }
+      ],
+      "credits": [],
+      "requirements": [],
+      "versions": [
+        {
+          "version": {
+            "id": 3,
+            "version": "2.1",
+            "changelog": null,
+            "createdAt": 1795100400000
+          },
+          "file": {
+            "name": "cable-ferry-2.1.zip",
+            "size": 12900000,
+            "sha256": "d2799faa0f06922b5a955533714251ddb82b5484d8fba9b0e9e3776367659e56",
+            "scanStatus": "clean",
+            "scannedAt": 1795100400000
+          }
+        },
+        {
+          "version": {
+            "id": 4,
+            "version": "2.0",
+            "changelog": null,
+            "createdAt": 1790780400000
+          },
+          "file": {
+            "name": "cable-ferry-2.0.zip",
+            "size": 12900000,
+            "sha256": "ed37763634663fedf42d27bba7a7c982f7b1a43294135966fb089daa3273834d",
+            "scanStatus": "clean",
+            "scannedAt": 1790780400000
+          }
+        }
+      ],
+      "links": [
+        {
+          "kind": "creator",
+          "url": "https://example.org/quietfax/cable-ferry",
+          "lastCheckedAt": 1797606000000,
+          "failCount": 0
+        }
+      ],
+      "tagIds": [7, 14]
+    },
+    {
+      "mod": {
+        "id": 2,
+        "gameId": 2,
+        "categoryId": 15,
+        "slug": "uniforme-de-carteiro",
+        "title": "Uniforme de Carteiro",
+        "summary": "Uniforme completo, com bolsa, boné e bermuda para os dias quentes.",
+        "descriptionHtml": "<p>Quatro variações de cor e uma bolsa que balança ao correr. Nenhum logotipo real.</p>",
+        "installHtml": null,
+        "originalLocale": "pt-BR",
+        "compatLabel": "official",
+        "contentRating": "general",
+        "permission": "ask",
+        "gameVersion": "3586",
+        "usesAi": false,
+        "openSource": false,
+        "downloadsTotal": 1932,
+        "downloadsWeek": 41,
+        "ratingAvg": 4,
+        "ratingCount": 36,
+        "ratingScore": 3909,
+        "featuredAt": null,
+        "publishedAt": 1789398000000,
+        "updatedAt": 1789398000000
+      },
+      "creator": {
+        "id": 5,
+        "slug": "nilo-prado",
+        "name": "Nilo Prado",
+        "url": "https://example.org/nilo-prado",
+        "verifiedAt": null
+      },
+      "images": [
+        {
+          "bucketKey": "samples/farol.svg",
+          "alt": "Estrada à noite iluminada por faróis",
+          "width": 640,
+          "height": 360
+        }
+      ],
+      "credits": [],
+      "requirements": [],
+      "versions": [
+        {
+          "version": {
+            "id": 2,
+            "version": "1.0",
+            "changelog": null,
+            "createdAt": 1789398000000
+          },
+          "file": {
+            "name": "uniforme-de-carteiro-1.0.zip",
+            "size": 22400000,
+            "sha256": "cbc25eeb4d0048ae609a72824035dad74ded976c9bafb0672a62c7a1ac6ecf77",
+            "scanStatus": "clean",
+            "scannedAt": 1789398000000
+          }
+        }
+      ],
+      "links": [
+        {
+          "kind": "creator",
+          "url": "https://example.org/nilo-prado/uniforme-de-carteiro",
+          "lastCheckedAt": 1797606000000,
+          "failCount": 0
+        }
+      ],
+      "tagIds": [12]
+    },
+    {
+      "mod": {
+        "id": 1,
+        "gameId": 2,
+        "categoryId": 20,
+        "slug": "trail-markers",
+        "title": "Trail Markers",
+        "summary": "Wooden signs and painted rocks that mark eleven hiking trails around the mountains.",
+        "descriptionHtml": "<p>Each trail has a length, a difficulty and a notebook at the top where you leave a name.</p>",
+        "installHtml": null,
+        "originalLocale": "en",
+        "compatLabel": "official",
+        "contentRating": "general",
+        "permission": "credit",
+        "gameVersion": "3586",
+        "usesAi": false,
+        "openSource": true,
+        "downloadsTotal": 2644,
+        "downloadsWeek": 58,
+        "ratingAvg": 4.7,
+        "ratingCount": 62,
+        "ratingScore": 4563,
+        "featuredAt": null,
+        "publishedAt": 1787324400000,
+        "updatedAt": 1787324400000
+      },
+      "creator": {
+        "id": 9,
+        "slug": "quietfax",
+        "name": "quietfax",
+        "url": "https://example.org/quietfax",
+        "verifiedAt": null
+      },
+      "images": [
+        {
+          "bucketKey": "samples/mapa.svg",
+          "alt": "Map with roads, islands and a pin",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "bucketKey": "samples/farol.svg",
+          "alt": "Road at night lit by headlights",
+          "width": 640,
+          "height": 360
+        }
+      ],
+      "credits": [],
+      "requirements": [],
+      "versions": [
+        {
+          "version": {
+            "id": 1,
+            "version": "1.0",
+            "changelog": null,
+            "createdAt": 1787324400000
+          },
+          "file": {
+            "name": "trail-markers-1.0.zip",
+            "size": 15200000,
+            "sha256": "e52fe3f4de215a129c2df8517da7383b2e236590b48a1aa6e62c5869511fc35c",
+            "scanStatus": "clean",
+            "scannedAt": 1787324400000
+          }
+        }
+      ],
+      "links": [
+        {
+          "kind": "creator",
+          "url": "https://example.org/quietfax/trail-markers",
+          "lastCheckedAt": 1797606000000,
+          "failCount": 0
+        },
+        {
+          "kind": "repository",
+          "url": "https://example.org/quietfax/trail-markers/code",
+          "lastCheckedAt": null,
+          "failCount": 0
+        }
+      ],
+      "tagIds": [9]
+    }
+  ],
+  "removed": [
+    {
+      "gameId": 1,
+      "slug": "farol-emprestado",
+      "reason": "creator_request",
+      "at": 1797260400000
+    }
+  ],
+  "log": [
+    {
+      "id": 3,
+      "action": "take_down",
+      "reason": "creator_request",
+      "createdAt": 1797260400000,
+      "gameId": 1
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+---
+import { render } from "astro:content";
+import { jsonLd, LOCALES, safeExternalUrl, urls } from "@6mods/core";
+import { format, m } from "@6mods/i18n";
+import Crumbs from "../../../components/Crumbs.astro";
+import Layout from "../../../layouts/Layout.astro";
+import { listNews, type News } from "../../../lib/content.ts";
+import { SITE } from "../../../site.ts";
+import "../../../styles/forms.css";
+
+export const prerender = true;
+export async function getStaticPaths() {
+  const lists = await Promise.all(
+    LOCALES.map(async ({ code, path }) =>
+      (await listNews(code)).map((props) => ({ params: { locale: path, slug: props.entry.data.slug }, props })),
+    ),
+  );
+  return lists.flat();
+}
+
+type Props = News;
+const { entry, language, paths } = Astro.props;
+const { locale, origin } = Astro.locals;
+const options = { locale };
+const { title, description, date, updated, sources } = entry.data;
+const { Content } = await render(entry);
+const publisher = { "@type": "Organization", name: SITE.name, url: origin + urls.home(locale) };
+const data = {
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  headline: title,
+  description,
+  inLanguage: language,
+  datePublished: date.toISOString(),
+  dateModified: (updated ?? date).toISOString(),
+  mainEntityOfPage: origin + paths[locale],
+  image: `${origin}/og.png`,
+  author: publisher,
+  publisher,
+};
+---
+<Layout title={title} description={description} paths={paths}>
+  <script slot="head" is:inline type="application/ld+json" set:html={jsonLd(data)} />
+  <article class="wrap narrow">
+    <Crumbs items={[{ name: m.news({}, options), href: urls.page(locale, "news") }]} current={title} path={paths[locale]} />
+    <h1 lang={language}>{title}</h1>
+    <p class="hint"><time datetime={date.toISOString().slice(0, 10)}>{format.date(locale, date.getTime())}</time></p>
+    <div class="prose" lang={language}><p class="lead">{description}</p><Content /></div>
+    {sources.length > 0 && (
+      <section>
+        <h2>{m.sources({}, options)}</h2>
+        <ul class="dots">{sources.map(({ name, url }) => <li><a href={safeExternalUrl(url)} rel="noopener">{name}</a></li>)}</ul>
+      </section>
+    )}
+  </article>
+</Layout>

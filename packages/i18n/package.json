@@ -1,0 +1,21 @@
+{
+  "name": "@6mods/i18n",
+  "version": "0.1.0",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "paraglide-js compile --project ./project.inlang --outdir ./src/paraglide --emit-ts-declarations --silent",
+    "check": "node scripts/check-messages.mjs"
+  },
+  "dependencies": {
+    "@6mods/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@inlang/paraglide-js": "3.5.1",
+    "@inlang/plugin-message-format": "4.6.4"
+  }
+}

@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.astro/
+.vercel/
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+
+# Generated from the texts
+packages/i18n/src/paraglide/
+packages/i18n/project.inlang/*
+!packages/i18n/project.inlang/settings.json

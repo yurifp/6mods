@@ -1,0 +1,44 @@
+---
+import { searchMods } from "@6mods/catalog";
+import { localeFromPath, MAX_QUERY_LENGTH, urls } from "@6mods/core";
+import { format, m } from "@6mods/i18n";
+import MatureAsk from "../../components/MatureAsk.astro";
+import ModRow from "../../components/ModRow.astro";
+import SearchForm from "../../components/SearchForm.astro";
+import Layout from "../../layouts/Layout.astro";
+import { getGames } from "../../lib/catalog.ts";
+import { alternates, notFound } from "../../lib/request.ts";
+
+if (!localeFromPath(Astro.params.locale)) return notFound();
+const { locale, mature, db } = Astro.locals;
+const options = { locale };
+const query = (Astro.url.searchParams.get("q") ?? "").trim().slice(0, MAX_QUERY_LENGTH);
+const [games, found] = await Promise.all([getGames(db), searchMods(db, query, mature)]);
+const count = found.items.length;
+---
+<Layout title={query || m.search_title({}, options)} description={m.search_title({}, options)} paths={alternates((l) => urls.search(l, query))} noindex showSearch={false}>
+  <div class="wrap results">
+    <h1>{m.search_title({}, options)}</h1>
+    <SearchForm value={query} />
+    {query && (
+      <Fragment>
+        <p class="status" role="status">
+          {count > 0 ? m.search_results({ count, n: format.number(locale, count), query }, options) : m.search_none({ query }, options)}
+        </p>
+        {count === 0 && <p>{m.search_tip({}, options)}</p>}
+        {found.more && <p>{m.search_more({ n: format.number(locale, count) }, options)}</p>}
+        {count > 0 && (
+          <ol class="rows">
+            {found.items.map((mod, index) => {
+              const game = games.find((item) => item.id === mod.gameId);
+              return game && <ModRow mod={mod} game={game} showGame eager={index < 2} />;
+            })}
+          </ol>
+        )}
+        {found.hidden > 0 && (
+          <p class="adult-note">{m.mature_hidden({ count: found.hidden, n: format.number(locale, found.hidden) }, options)} <MatureAsk /></p>
+        )}
+      </Fragment>
+    )}
+  </div>
+</Layout>

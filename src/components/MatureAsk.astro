@@ -1,0 +1,9 @@
+---
+import { m } from "@6mods/i18n";
+
+interface Props {
+  class?: string;
+}
+// Abre a confirmação de idade, que fica em Dialogs.astro.
+---
+<button type="button" class={Astro.props.class} command="show-modal" commandfor="mature-dialog">{m.mature_show({}, { locale: Astro.locals.locale })}</button>

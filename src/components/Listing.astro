@@ -1,0 +1,99 @@
+---
+import type { Game } from "@6mods/catalog";
+import { COMPAT_LABELS, SORTS } from "@6mods/core";
+import { compatText, format, m, sortText } from "@6mods/i18n";
+import type { ListingData } from "../lib/listing.ts";
+import MatureAsk from "./MatureAsk.astro";
+import ModRow from "./ModRow.astro";
+
+interface Props {
+  title: string;
+  intro?: string | null;
+  count?: number;
+  hidden?: number;
+  games: Game[];
+  data: ListingData;
+  path: string;
+  /** Página de tag já filtra pela tag. */
+  tagFilter?: boolean;
+  showGame?: boolean;
+}
+const { title, intro, count, hidden = 0, games, data, path, tagFilter = true, showGame = false } = Astro.props;
+const { locale, mature } = Astro.locals;
+const { filters, items, next, active, tag, tags } = data;
+const options = { locale };
+// Com filtro ligado a contagem total não vale para o que está na tela.
+const total = active === 0 ? (count ?? 0) : 0;
+const gameOf = (id: number) => games.find((game) => game.id === id);
+---
+<div class="list-head">
+  <div>
+    <h1>{title}</h1>
+    {(intro || total > 0) && (
+      <p>{intro} {total > 0 && m.mods_count({ count: total, n: format.number(locale, total) }, options)}</p>
+    )}
+    <slot name="intro" />
+  </div>
+  <div class="sort">
+    <label for="sort">{m.sort_by({}, options)}</label>
+    <select class="select" id="sort" name="sort" form="filters">
+      {SORTS.map((sort) => <option value={sort} selected={sort === filters.sort}>{sortText[sort]({}, options)}</option>)}
+    </select>
+    <noscript><button class="btn quiet" form="filters">{m.apply({}, options)}</button></noscript>
+  </div>
+</div>
+<div class="listing">
+  <details class="filters">
+    <summary>{m.filter({}, options)}{active > 0 && ` (${active})`}</summary>
+    <form id="filters" action={path}>
+      <fieldset>
+        <legend>{m.filter_compat({}, options)}</legend>
+        {COMPAT_LABELS.map((label) => (
+          <label><input type="checkbox" name="compat" value={label} checked={filters.compat.includes(label)}> {compatText[label]({}, options)}</label>
+        ))}
+      </fieldset>
+      {tagFilter && (
+        <fieldset>
+          <legend><label for="tag">{m.filter_tag({}, options)}</label></legend>
+          <select class="select" id="tag" name="tag">
+            <option value="">{m.filter_tag_any({}, options)}</option>
+            {tags
+              .map((item) => ({ key: item.key, name: item.labels[locale].name }))
+              .sort((a, b) => a.name.localeCompare(b.name, locale))
+              .map((item) => <option value={item.key} selected={item.key === tag?.key}>{item.name}</option>)}
+          </select>
+        </fieldset>
+      )}
+      <fieldset>
+        <legend>{m.filter_source({}, options)}</legend>
+        <label><input type="checkbox" name="source" value="open" checked={filters.openSource}> {m.filter_open_source({}, options)}</label>
+      </fieldset>
+      <button class="btn quiet">{m.apply({}, options)}</button>
+      {active > 0 && <p><a href={path}>{m.filter_clear({}, options)}</a></p>}
+    </form>
+  </details>
+  <div>
+    {items.length > 0 ? (
+      <ol class="rows">
+        {items.map((mod, index) => {
+          const game = gameOf(mod.gameId);
+          return game && <ModRow mod={mod} game={game} showGame={showGame} eager={index < 2} />;
+        })}
+      </ol>
+    ) : (
+      <div class="empty">
+        <p>{active > 0 ? m.list_empty_filtered({}, options) : m.list_empty({}, options)}</p>
+        {active > 0 && <p><a class="btn quiet" href={path}>{m.filter_clear({}, options)}</a></p>}
+      </div>
+    )}
+    {!mature && hidden > 0 && active === 0 && (
+      <p class="adult-note">{m.mature_hidden({ count: hidden, n: format.number(locale, hidden) }, options)} <MatureAsk /></p>
+    )}
+    {(next || filters.cursor) && (
+      <nav class="pages">
+        {filters.cursor ? <a href={path + data.link({ cursor: null })}>{m.first_page({}, options)}</a> : <span />}
+        {next && <a class="btn quiet" rel="next" href={path + data.link({ cursor: next })}>{m.next_page({}, options)}</a>}
+      </nav>
+    )}
+  </div>
+</div>

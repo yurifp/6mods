@@ -1,0 +1,27 @@
+---
+import { render } from "astro:content";
+import { urls } from "@6mods/core";
+import { format, m } from "@6mods/i18n";
+import Layout from "../layouts/Layout.astro";
+import { getPage, type PageName } from "../lib/content.ts";
+import { alternates } from "../lib/request.ts";
+import "../styles/forms.css";
+
+interface Props {
+  name: PageName;
+}
+const { name } = Astro.props;
+const { locale } = Astro.locals;
+const options = { locale };
+const { entry, language } = await getPage(name, locale);
+const { Content } = await render(entry);
+const { title, description, updated, draft } = entry.data;
+---
+<Layout title={title} description={description} paths={alternates((l) => urls.page(l, name))}>
+  <div class="wrap narrow">
+    <h1 lang={language}>{title}</h1>
+    {draft && <p class="note">{m.draft_notice({}, options)}</p>}
+    <div class="prose" lang={language}><Content /></div>
+    <p class="hint">{m.updated_on({ date: format.date(locale, updated.getTime()) }, options)}</p>
+  </div>
+</Layout>

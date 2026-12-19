@@ -1,0 +1,8 @@
+---
+import { m } from "@6mods/i18n";
+import Message from "../components/Message.astro";
+
+const options = { locale: Astro.locals.locale };
+Astro.response.status = 404;
+---
+<Message title={m.not_found_title({}, options)} body={m.not_found_body({}, options)} search />

@@ -1,0 +1,21 @@
+---
+import type { ModCard } from "@6mods/catalog";
+import { urls } from "@6mods/core";
+import Compat from "./Compat.astro";
+import Cover from "./Cover.astro";
+import Creator from "./Creator.astro";
+
+interface Props {
+  mod: ModCard;
+  game: string;
+  lead?: boolean;
+}
+const { mod, game, lead = false } = Astro.props;
+const href = urls.mod(Astro.locals.locale, game, mod.slug);
+---
+<li class:list={["mod", { lead }]}>
+  <Cover mod={mod} href={href} eager={lead} />
+  <h3><a href={href} lang={mod.originalLocale}>{mod.title}</a></h3>
+  <Creator slug={mod.creatorSlug} name={mod.creatorName} original={mod.originalLocale} />
+  <Compat label={mod.compatLabel} />
+</li>

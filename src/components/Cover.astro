@@ -1,0 +1,25 @@
+---
+import type { ModCard } from "@6mods/catalog";
+import { m } from "@6mods/i18n";
+import { getGames } from "../lib/catalog.ts";
+import { mediaUrl } from "../lib/request.ts";
+import NoCover from "./NoCover.astro";
+
+interface Props {
+  mod: ModCard;
+  href: string;
+  eager?: boolean;
+}
+const { mod, href, eager = false } = Astro.props;
+const category = mod.coverKey
+  ? undefined
+  : (await getGames(Astro.locals.db)).flatMap((game) => game.categories).find((item) => item.id === mod.categoryId);
+---
+{/* Sem imagem, o link não tem o que dizer ao leitor de tela: o do título, ao lado, já leva ao mesmo lugar. */}
+<a class="pic" href={href} tabindex="-1" aria-hidden={mod.coverKey ? undefined : "true"}>
+  {mod.coverKey ? (
+    <img src={mediaUrl(mod.coverKey)} alt={mod.coverAlt} lang={mod.originalLocale} width={mod.coverWidth} height={mod.coverHeight}
+      loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : undefined} decoding="async">
+  ) : <NoCover category={category?.key} />}
+  {mod.contentRating === "mature" && <b class="r18" title={m.mature_switch({}, { locale: Astro.locals.locale })}>18+</b>}
+</a>

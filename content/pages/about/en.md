@@ -1,0 +1,29 @@
+---
+title: About 6MODS
+description: A community catalog of GTA mods, made by fans, with an open source interface.
+updated: 2026-12-19
+---
+
+6MODS shows mods made by the community, with credit to whoever created them. The focus is GTA 6. GTA 5 is here too, and other games can join later.
+
+## What the site does
+
+- It shows what each mod does, who made it and where it works.
+- It takes you to the creator's page. The address appears in full before you click.
+- It warns you when a mod needs an unofficial PC version, has mature content or was partly made with AI.
+
+## What the site does not do
+
+- It does not offer game files, ports or launchers, and does not link to them.
+- It does not sell mods or put any of them behind a payment.
+- It does not use fake download buttons or disguised ads.
+
+## Who runs it
+
+6MODS is an independent fan project, with no connection to any game publisher. The interface code is free under the AGPL-3.0 license, so anyone can read it, improve it or reuse it.
+
+## How to help
+
+- [Submit a mod](/en/submit) you made or like.
+- Report anything wrong with the “Report this mod” link on every mod page.
+- Check the [removal log](/en/transparency) and hold us to the [content policy](/en/content-policy).

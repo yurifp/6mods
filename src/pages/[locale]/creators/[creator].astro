@@ -1,0 +1,33 @@
+---
+import { getCreator } from "@6mods/catalog";
+import { localeFromPath, safeExternalUrl, urls } from "@6mods/core";
+import { m } from "@6mods/i18n";
+import Crumbs from "../../../components/Crumbs.astro";
+import Listing from "../../../components/Listing.astro";
+import Layout from "../../../layouts/Layout.astro";
+import { getGames } from "../../../lib/catalog.ts";
+import { loadListing } from "../../../lib/listing.ts";
+import { alternates, notFound } from "../../../lib/request.ts";
+
+if (!localeFromPath(Astro.params.locale)) return notFound();
+const { locale, db } = Astro.locals;
+const creator = await getCreator(db, Astro.params.creator ?? "");
+if (!creator) return notFound();
+const data = await loadListing(Astro.locals, Astro.url, { creatorId: creator.id });
+const title = m.creator_title({ creator: creator.name }, { locale });
+const site = creator.url ? safeExternalUrl(creator.url) : null;
+---
+<Layout title={title} description={m.creator_description({ creator: creator.name }, { locale })}
+  paths={alternates((l) => urls.creator(l, creator.slug))} noindex={data.noindex || data.items.length === 0} query={data.query}>
+  <div class="wrap">
+    <Crumbs items={[{ name: "6MODS", href: urls.home(locale) }]} current={creator.name} />
+    <Listing title={title} games={await getGames(db)} data={data} path={urls.creator(locale, creator.slug)} showGame>
+      {site && (
+        <p slot="intro">
+          {creator.verifiedAt && <Fragment>{m.creator_verified({}, { locale })}, </Fragment>}
+          <a href={site.href} rel="nofollow ugc noopener">{m.creator_site({}, { locale })}</a> ({site.host + site.pathname})
+        </p>
+      )}
+    </Listing>
+  </div>
+</Layout>
