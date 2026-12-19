@@ -1269,6 +1269,7 @@ footer a {
 }
 .facts dd {
   font-weight: 600;
+  overflow-wrap: anywhere;
   text-align: end;
 }
 .needs li {
