@@ -4,6 +4,8 @@
 
 A interface do 6MODS, um site comunitário para achar mods, com foco em GTA 6. Também cobre GTA 5, em português, inglês e espanhol.
 
+**Veja no ar: [gt6mods.netlify.app](https://gt6mods.netlify.app)**
+
 > **Prévia.** Todos os mods, criadores e números aqui são inventados. Este repositório tem só a interface: contas, envios e moderação rodam em um servidor que não faz parte dele.
 
 ## O que faz
