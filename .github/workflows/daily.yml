@@ -1,6 +1,7 @@
 name: Daily pick
 
-# Every day at 06:17 in Brasília. The commit makes Vercel publish the site again.
+# Every day at 06:17 in Brasília. The commit only records the pick: the site
+# follows the same rule by date, so it needs no new deploy.
 on:
   schedule:
     - cron: "17 9 * * *"

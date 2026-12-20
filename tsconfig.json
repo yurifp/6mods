@@ -5,5 +5,5 @@
     "types": ["node", "astro/client"]
   },
   "include": [".astro/types.d.ts", "src", "packages/*/src"],
-  "exclude": ["dist", ".vercel", "packages/i18n/src/paraglide"]
+  "exclude": ["dist", ".netlify", "packages/i18n/src/paraglide"]
 }

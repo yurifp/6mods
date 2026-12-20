@@ -2,6 +2,7 @@ import { decodeCursor, encodeCursor, type ListFilters, MAX_QUERY_LENGTH, type So
 import data from "../../../data/catalog.json" with { type: "json" };
 import type { Creator, Db, ModCard, ModPage, Removed } from "./types.ts";
 
+export * from "./daily.ts";
 export type * from "./types.ts";
 
 /** Catálogo de exemplo. No site completo, estas mesmas consultas vão ao banco. */

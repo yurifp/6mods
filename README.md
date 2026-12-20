@@ -12,7 +12,7 @@ The interface of 6MODS, a community site to find mods, focused on GTA 6. It also
 - Search that ignores accents and upper case.
 - Mature content stays hidden until you choose to see it.
 - Works without JavaScript, on phones and on computers.
-- A different mod is featured every day. [A job](.github/workflows/daily.yml) picks it and commits the change.
+- A different mod is featured every day. [A job](.github/workflows/daily.yml) records each pick.
 
 ## Run it
 

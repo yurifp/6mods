@@ -12,3 +12,7 @@ allowBuilds:
 # Fixes three moderate advisories in a build dependency (svgo). Remove once Astro updates it.
 overrides:
   css-what: ">=8.1.0"
+  # Fixes for local development tools of the Netlify adapter. None of them reach the published site.
+  glob: ">=14.0.6"
+  minimatch: ">=11.0.8"
+  tar: ">=8.0.2"

@@ -1,0 +1,40 @@
+[build]
+command = "pnpm build"
+publish = "dist"
+# Each production deploy costs 15 of the 300 free credits a month, and running out pauses the site.
+# So commits that change only the daily pick or the docs do not publish. Exit code 0 skips the build.
+ignore = "test \"$CACHED_COMMIT_REF\" != \"$COMMIT_REF\" && git diff --quiet \"$CACHED_COMMIT_REF\" \"$COMMIT_REF\" -- . ':(exclude)data/daily.json' ':(exclude).github' ':(exclude)README*.md' || exit 1"
+
+[build.environment]
+NODE_VERSION = "24"
+
+# These rules reach only ready-made files. Pages made on request get theirs in src/middleware.ts.
+[[headers]]
+for = "/*"
+[headers.values]
+X-Content-Type-Options = "nosniff"
+Referrer-Policy = "strict-origin-when-cross-origin"
+Cross-Origin-Opener-Policy = "same-origin"
+Permissions-Policy = "camera=(), geolocation=(), microphone=(), payment=(), usb=()"
+X-Robots-Tag = "noindex"
+
+[[headers]]
+for = "/en/*"
+[headers.values]
+Content-Security-Policy = "default-src 'self'; script-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+
+[[headers]]
+for = "/es/*"
+[headers.values]
+Content-Security-Policy = "default-src 'self'; script-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+
+[[headers]]
+for = "/pt-br/*"
+[headers.values]
+Content-Security-Policy = "default-src 'self'; script-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+
+[[headers]]
+for = "/samples/*"
+[headers.values]
+Content-Security-Policy = "default-src 'none'; style-src 'unsafe-inline'; sandbox"
+Cache-Control = "public, max-age=86400"

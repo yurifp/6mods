@@ -12,7 +12,7 @@ La interfaz de 6MODS, un sitio comunitario para encontrar mods, centrado en GTA 
 - Búsqueda que ignora acentos y mayúsculas.
 - El contenido adulto queda oculto hasta que decidas verlo.
 - Funciona sin JavaScript, en el móvil y en el ordenador.
-- Un mod distinto destacado cada día. [Una tarea](.github/workflows/daily.yml) lo elige y guarda el cambio.
+- Un mod distinto destacado cada día. [Una tarea](.github/workflows/daily.yml) registra cada elección.
 
 ## Cómo ejecutarlo
 

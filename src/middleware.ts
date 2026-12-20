@@ -33,7 +33,7 @@ export const onRequest = defineMiddleware(async ({ url, cookies, locals, request
   locals.user = null;
   locals.origin = publicOrigin ?? url.origin;
   if (isPrerendered) {
-    // Gerada no build: sem visitante e com os cabeçalhos em vercel.json.
+    // Gerada no build: sem visitante e com os cabeçalhos em netlify.toml.
     locals.locale = localeFromPath(url.pathname.split("/")[1]) ?? DEFAULT_LOCALE;
     locals.mature = false;
     return next();

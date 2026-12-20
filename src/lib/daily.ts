@@ -1,8 +1,7 @@
-import { type Db, type ModCard, toCard } from "@6mods/catalog";
-import daily from "../../data/daily.json" with { type: "json" };
+import { type Db, dailyPick, type ModCard, toCard } from "@6mods/catalog";
 
-/** Escolhido por scripts/daily.mjs, que roda uma vez por dia no GitHub. */
+/** Troca à meia-noite de Brasília. O GitHub só registra a escolha, em data/daily.json. */
 export async function dailyMod(db: Db, gameId: number): Promise<ModCard | null> {
-  const found = db.mods.find(({ mod }) => mod.gameId === gameId && mod.slug === daily.mod);
-  return found ? toCard(found) : null;
+  const { pick } = dailyPick(db.mods, gameId);
+  return pick && toCard(pick);
 }
