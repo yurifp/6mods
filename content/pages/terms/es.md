@@ -1,7 +1,7 @@
 ---
 title: Términos de uso
 description: Las reglas para usar 6MODS y para tener una cuenta.
-updated: 2026-12-19
+updated: 2026-12-22
 draft: true
 ---
 
@@ -24,11 +24,12 @@ Puedes ver todo sin una cuenta.
 - Lo que escribes y envías sigue siendo tuyo. Permites que 6MODS lo muestre, le dé formato y lo comparta gratis, solo para hacer funcionar y difundir el sitio, mientras esté publicado aquí.
 - Confirmas que lo que envías es cierto, da crédito al creador y cumple la [política de contenido](/es/content-policy).
 - Puedes enviar un mod hecho por otra persona, siempre que le des crédito y enlaces a su página. El creador puede corregir la página o pedir que se elimine en cualquier momento.
-- Si borras tu cuenta, tus mods publicados siguen en línea, con crédito al creador. Para quitarlos, retira cada mod antes de borrar la cuenta.
+- Sube un archivo aquí solo si creaste el mod o tienes permiso de quien lo creó para redistribuirlo.
+- Si borras tu cuenta, tus mods publicados siguen en línea, con crédito al creador. Para quitarlos, retira cada mod antes de borrar la cuenta. Tus comentarios, notas y me gusta desaparecen con ella.
 
 ## Enlaces y mods de terceros
 
-Los mods los hacen otras personas y están en otros sitios, con sus propias reglas. Revisamos las páginas publicadas aquí, pero no ejecutamos los mods ni garantizamos que funcionen o sean seguros. Un mod puede dañar tu juego o tu partida, o causar un bloqueo en los modos en línea. Guarda una copia de tus archivos y ten cuidado con lo que instalas.
+Los mods los hacen otras personas. Muchos están en otros sitios, con sus propias reglas, y algunos tienen el archivo aquí. Revisamos las páginas y los archivos, pero no ejecutamos los mods ni garantizamos que funcionen o sean seguros. Un mod puede dañar tu juego o tu partida, o causar un bloqueo en los modos en línea. Guarda una copia de tus archivos y ten cuidado con lo que instalas.
 
 ## Lo que no puedes hacer
 
@@ -39,7 +40,7 @@ Los mods los hacen otras personas y están en otros sitios, con sus propias regl
 
 ## Decisiones del equipo
 
-Podemos rechazar, corregir o eliminar páginas, y limitar o cerrar cuentas que incumplan las reglas. Ves el motivo y puedes impugnarlo, como explica la [política de contenido](/es/content-policy).
+Podemos rechazar, corregir o eliminar páginas y comentarios, y limitar o cerrar cuentas que incumplan las reglas. Ves el motivo. Si se elimina un mod tuyo, puedes impugnarlo, como explica la [política de contenido](/es/content-policy).
 
 ## Responsabilidad
 

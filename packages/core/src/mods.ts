@@ -48,10 +48,15 @@ export function filterParams(filters: Partial<ListFilters>): URLSearchParams {
   return params;
 }
 
+/** Peso da média geral na nota que ordena: vale por `votes` votos de nota `average`. O gatilho do banco repete a conta. */
+export const RATING_PRIOR = { votes: 8, average: 3.5 } as const;
+
 /** Nota usada para ordenar: puxa mods com poucos votos para a média. Inteiro, em milésimos. */
 export function ratingScore(average: number, votes: number): number {
   if (votes === 0) return 0;
-  const priorVotes = 8;
-  const priorAverage = 3.5;
+  const { votes: priorVotes, average: priorAverage } = RATING_PRIOR;
   return Math.round(((priorVotes * priorAverage + average * votes) / (priorVotes + votes)) * 1000);
 }
+
+/** Duas falhas seguidas na conferência semanal e a página mostra "link indisponível" (ADR 0005). */
+export const LINK_DOWN_AFTER = 2;

@@ -119,6 +119,11 @@
 .note ul {
   margin-block-start: 0.4rem;
 }
+blockquote.note {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
 .lines {
   width: 100%;
 }
@@ -241,4 +246,69 @@
 .preview .modpage {
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas: "media" "act" "body";
+}
+/* Envio de arquivo e imagem. */
+.field input[type="file"] {
+  padding: 0.5rem;
+}
+.field input[type="file"]::file-selector-button {
+  margin-inline-end: 0.85rem;
+  padding: 0.4rem 0.85rem 0.25rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--deep);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sending {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+  width: 100%;
+}
+.sending[hidden] {
+  display: none;
+}
+.sending p {
+  font-variant-numeric: tabular-nums;
+}
+progress {
+  width: 100%;
+  height: 0.75rem;
+  border: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--line);
+  accent-color: var(--coral);
+}
+progress::-webkit-progress-bar {
+  background: var(--line);
+}
+progress::-webkit-progress-value {
+  background: var(--coral);
+}
+progress::-moz-progress-bar {
+  background: var(--coral);
+}
+.uploads > li {
+  align-items: start;
+  flex-wrap: nowrap;
+}
+.uploads > li > div {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.uploads img {
+  width: 8rem;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  object-fit: cover;
+}
+@media (max-width: 40rem) {
+  .uploads img {
+    width: 5rem;
+  }
 }

@@ -1,6 +1,13 @@
-import { decodeCursor, encodeCursor, type ListFilters, MAX_QUERY_LENGTH, type Sort } from "@6mods/core";
+import {
+  type CommentKind,
+  decodeCursor,
+  encodeCursor,
+  type ListFilters,
+  MAX_QUERY_LENGTH,
+  type Sort,
+} from "@6mods/core";
 import data from "../../../data/catalog.json" with { type: "json" };
-import type { Creator, Db, ModCard, ModPage, Removed } from "./types.ts";
+import type { CommentView, Creator, Db, ModCard, ModPage, Removed, Thread } from "./types.ts";
 
 export * from "./daily.ts";
 export type * from "./types.ts";
@@ -89,6 +96,35 @@ export const getRemoved = async (db: Db, gameId: number, slug: string): Promise<
 
 export const getCreator = async (db: Db, slug: string): Promise<Creator | null> =>
   db.mods.find(({ creator }) => creator.slug === slug)?.creator ?? null;
+
+/** Conversas de um mod, da mais nova para a mais antiga. Com `root`, só aquela. */
+export function listThreads(
+  { comments }: ModPage,
+  kind: CommentKind,
+  { root, before, limit = 10 }: { root?: number | undefined; before?: number | undefined; limit?: number } = {},
+): { threads: Thread[]; before: number | null } {
+  const views = comments
+    .filter((row) => row.kind === kind)
+    .map(
+      ({ handle, role, isModAuthor, ...row }): CommentView => ({
+        ...row,
+        // Sem contas, o apelido não leva a perfil nenhum.
+        author: { handle, role, hasProfile: false, isModAuthor },
+        reason: null,
+        isOwn: false,
+        replies: [],
+      }),
+    );
+  for (const view of views) views.find((other) => other.id === view.parentId)?.replies.push(view);
+  const found = views
+    .filter((view) => !view.parentId && (!root || view.id === root) && (!before || view.id < before))
+    .sort((a, b) => b.id - a.id);
+  const page = found.slice(0, limit);
+  return {
+    threads: page.map((comment) => ({ comment, more: 0 })),
+    before: found.length > limit ? (page.at(-1)?.id ?? null) : null,
+  };
+}
 
 /** Minúsculas e sem acento, quebrado em palavras. */
 const words = (text: string) =>

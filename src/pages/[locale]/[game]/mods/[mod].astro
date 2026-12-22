@@ -1,21 +1,20 @@
 ---
-import { getMod, getRemoved } from "@6mods/catalog";
-import { localeFromPath, urls } from "@6mods/core";
+import { urls } from "@6mods/core";
 import ModPage from "../../../../components/ModPage.astro";
 import Removed from "../../../../components/Removed.astro";
-import { findBySlug, getGames } from "../../../../lib/catalog.ts";
-import { notFound } from "../../../../lib/request.ts";
+import { react } from "../../../../lib/community.ts";
+import { findMod } from "../../../../lib/mod.ts";
 
-if (!localeFromPath(Astro.params.locale)) return notFound();
-const { locale, db } = Astro.locals;
-const found = findBySlug(await getGames(db), locale, Astro.params.game);
-if (!found) return notFound();
-const game = found.item;
-const slug = Astro.params.mod ?? "";
-const page = await getMod(db, game.id, slug);
-const removed = page ? null : await getRemoved(db, game.id, slug);
-if (!page && !removed) return notFound();
-if (found.moved) return Astro.redirect(urls.mod(locale, game.labels[locale].slug, slug), 301);
+const found = await findMod(Astro, urls.mod);
+if (found instanceof Response) return found;
+const { game, page, removed } = found;
+let error: string | undefined;
+if (page && Astro.request.method === "POST") {
+  const result = await react(Astro, page.mod.id);
+  if (result instanceof Response) return result;
+  error = result;
+  Astro.response.status = 422;
+}
 if (removed) Astro.response.status = 410;
 ---
-{page ? <ModPage page={page} game={game} /> : <Removed reason={removed?.reason ?? null} at={removed?.at ?? null} />}
+{page ? <ModPage page={page} game={game} error={error} /> : <Removed reason={removed.reason} at={removed.at} />}

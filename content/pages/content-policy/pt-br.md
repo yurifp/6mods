@@ -1,7 +1,7 @@
 ---
 title: Política de conteúdo
 description: O que pode estar no 6MODS, o que não pode e como contestar uma decisão.
-updated: 2026-12-19
+updated: 2026-12-22
 draft: true
 ---
 
@@ -9,6 +9,7 @@ draft: true
 
 - Mods da comunidade para GTA 6 e GTA 5, com crédito para o criador.
 - Mods de outras pessoas, se o link levar à página onde o criador publicou.
+- Arquivos de mods de GTA 5, em .zip, se você criou o mod ou tem permissão para redistribuir. Mods de GTA 6 entram só com link.
 - Mods que só rodam em uma versão não oficial de GTA 6 para PC. Eles levam uma etiqueta, e só mostramos o link para a página do criador. Não fornecemos essa versão nem dizemos onde obter.
 - Conceitos e ferramentas que funcionam sem o jogo, com a etiqueta certa.
 
@@ -30,17 +31,27 @@ Violência explícita, sangue, drogas e temas pesados precisam ser marcados como
 
 ## Como funciona a análise
 
-1. Uma pessoa da equipe lê cada envio antes de ele ir ao ar. Contas confiáveis publicam direto, e a equipe pode remover depois.
-2. Se recusarmos um mod, você vê o motivo e pode corrigir e enviar de novo.
-3. Ninguém analisa o próprio mod.
+1. Todo arquivo passa por uma verificação automática, que procura vírus e pacotes perigosos. O que é barrado nunca chega ao site, e ninguém pula essa etapa. Nenhuma verificação garante que um arquivo é seguro.
+2. Uma pessoa da equipe lê cada envio antes de ele ir ao ar. Contas confiáveis publicam direto, e a equipe pode remover depois.
+3. Se recusarmos um mod, você vê o motivo e pode corrigir e enviar de novo.
+4. Ninguém analisa o próprio mod.
+
+## Comentários, bugs e notas
+
+- Fale do mod e de como foi usar. Crítica pode. Ofensa, ameaça e perseguição, não.
+- Não publique dados pessoais de ninguém, propaganda nem endereço de arquivo do jogo.
+- No relato de bug, conte o que você fez, o que esperava e o que aconteceu.
+- Cada conta dá uma nota e uma curtida por mod, e ninguém vota no próprio. Não use outra conta nem troque votos.
+- O comentário aparece na hora. Se a conta é nova e o texto traz um endereço, uma pessoa da equipe lê antes.
+- A equipe remove o que quebra estas regras. Quem escreveu vê o motivo.
 
 ## Denúncias e remoções
 
-Qualquer pessoa pode denunciar um mod, com ou sem conta. Quem é dono de uma obra usada sem permissão pode usar o [formulário de remoção](/pt-br/takedown).
+Qualquer pessoa pode denunciar um mod ou um comentário, com ou sem conta. Quem é dono de uma obra usada sem permissão pode usar o [formulário de remoção](/pt-br/takedown).
 
 Quando um mod é removido:
 
-- a página sai do ar e mostra só o motivo e a data;
+- a página sai do ar e mostra só o motivo e a data, e os arquivos param de baixar;
 - a remoção entra no [registro público](/pt-br/transparency), sem nomes;
 - quem enviou o mod vê o motivo e pode contestar.
 

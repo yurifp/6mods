@@ -1,7 +1,7 @@
 ---
 title: Content policy
 description: What can be on 6MODS, what cannot, and how to contest a decision.
-updated: 2026-12-19
+updated: 2026-12-22
 draft: true
 ---
 
@@ -9,6 +9,7 @@ draft: true
 
 - Mods made by the community for GTA 6 and GTA 5, with credit to the creator.
 - Mods by other people, if the link leads to the page where the creator published them.
+- GTA 5 mod files, as .zip, if you made the mod or have permission to redistribute it. GTA 6 mods are link only.
 - Mods that only run on an unofficial PC version of GTA 6. They carry a label, and we only link to the creator's page. We do not provide that version or say where to get it.
 - Concepts and tools that work without the game, with the right label.
 
@@ -30,17 +31,27 @@ Graphic violence, blood, drugs and heavy themes must be marked 18+. Those mods s
 
 ## How review works
 
-1. A person on the team reads each submission before it goes live. Trusted accounts publish directly, and the team can remove it later.
-2. If we refuse a mod, you see the reason and can fix it and send it again.
-3. No one reviews their own mod.
+1. Every file goes through an automatic scan that looks for viruses and dangerous packages. A blocked file never reaches the site, and no one can skip this step. No scan can guarantee that a file is safe.
+2. A person on the team reads each submission before it goes live. Trusted accounts publish directly, and the team can remove it later.
+3. If we refuse a mod, you see the reason and can fix it and send it again.
+4. No one reviews their own mod.
+
+## Comments, bugs and ratings
+
+- Talk about the mod and how it worked for you. Criticism is fine. Insults, threats and harassment are not.
+- Do not post anyone's personal data, advertising, or the address of game files.
+- In a bug report, say what you did, what you expected and what happened.
+- Each account gives one rating and one like per mod, and no one votes on their own. Do not use another account or trade votes.
+- Comments show up at once. If the account is new and the text has an address in it, a person on the team reads it first.
+- The team removes whatever breaks these rules. The author sees the reason.
 
 ## Reports and removals
 
-Anyone can report a mod, with or without an account. Owners of a work used without permission can use the [removal form](/en/takedown).
+Anyone can report a mod or a comment, with or without an account. Owners of a work used without permission can use the [removal form](/en/takedown).
 
 When a mod is removed:
 
-- its page goes offline and shows only the reason and the date;
+- its page goes offline and shows only the reason and the date, and its files stop downloading;
 - the removal goes into the [public log](/en/transparency), without names;
 - whoever sent the mod sees the reason and can contest it.
 

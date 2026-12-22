@@ -121,6 +121,10 @@
   "file_title": "Las descargas abren en otra etapa",
   "file_body": "Mientras tanto, usa la página del creador. Cuando abran, el archivo de aquí será este:",
   "scan_clean": "La revisión automática del {date} no encontró alertas. Ninguna revisión garantiza que un archivo sea seguro.",
+  "download": "Descargar",
+  "download_version": "Descargar la versión {version}",
+  "scan_title": "Revisión del archivo",
+  "scan_virustotal": "Buscar este archivo en VirusTotal",
   "before_install": "Antes de instalar",
   "requirement_optional": "{name} (opcional)",
   "fact_version": "Versión",
@@ -156,6 +160,86 @@
   "credit_line": "{name}: {role}",
   "tags": "Etiquetas",
   "mod_meta_title": "{title}, mod de {game} por {creator}",
+  "comments": "Comentarios",
+  "bugs": "Errores",
+  "comments_title": "Comentarios sobre {title}",
+  "bugs_title": "Errores de {title}",
+  "comments_count": [
+    {
+      "declarations": ["input count", "input n", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "Ver {n} comentario",
+        "countPlural=*": "Ver los {n} comentarios"
+      }
+    }
+  ],
+  "bugs_open_count": [
+    {
+      "declarations": ["input count", "input n", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{n} error abierto",
+        "countPlural=*": "{n} errores abiertos"
+      }
+    }
+  ],
+  "comments_none": "Nadie ha comentado todavía. Cuenta cómo te fue con el mod.",
+  "bugs_none": "Nadie ha reportado errores.",
+  "comments_all": "Ver todos los comentarios",
+  "bugs_all": "Ver todos los errores",
+  "comments_older": "Ver más antiguos",
+  "comments_more": [
+    {
+      "declarations": ["input count", "input n", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "Ver {n} respuesta más",
+        "countPlural=*": "Ver {n} respuestas más"
+      }
+    }
+  ],
+  "like": "Me gusta",
+  "likes_count": [
+    {
+      "declarations": ["input count", "input n", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{n} me gusta",
+        "countPlural=*": "{n} me gusta"
+      }
+    }
+  ],
+  "rate": "Tu nota",
+  "rate_star": "Nota {n} de 5",
+  "rate_remove": "Quitar nota",
+  "comment_write": "Escribir un comentario",
+  "comment_sign_in": "Entrar para comentar",
+  "comment_reply": "Responder",
+  "comment_edit": "Editar",
+  "comment_delete": "Borrar",
+  "comment_delete_sure": "Borrar para siempre",
+  "comment_report": "Denunciar",
+  "comment_moderate": "Moderar",
+  "comment_edited": "editado",
+  "comment_by_author": "hizo el mod",
+  "comment_by_team": "equipo",
+  "comment_no_account": "Cuenta borrada",
+  "comment_deleted": "Quien lo escribió borró este comentario.",
+  "comment_removed": "El equipo quitó este comentario.",
+  "comment_removed_own": "El equipo quitó este comentario. Solo tú y el equipo pueden leerlo todavía.",
+  "comment_held": "Por ahora solo tú y el equipo ven esto. En cuentas nuevas, una persona revisa los textos que traen una dirección.",
+  "comment_held_staff": "Esperando al equipo",
+  "comment_held_public": "Este comentario está esperando al equipo.",
+  "bug_write": "Reportar un error",
+  "bug_sign_in": "Entrar para reportar un error",
+  "bug_in_version": "en la versión {version}",
+  "bug_open": "Abierto",
+  "bug_fixed": "Corregido",
+  "bug_closed": "Cerrado sin corregir",
+  "bug_mark_fixed": "Marcar como corregido",
+  "bug_close": "Cerrar sin corregir",
+  "bug_reopen": "Reabrir",
   "search_title": "Buscar mods",
   "search_results": [
     {
@@ -200,6 +284,8 @@
   "reason_creator_request": "Lo pidió quien lo creó.",
   "reason_illegal": "Va contra la ley.",
   "reason_spam": "Es spam.",
+  "reason_harassment": "Ofende o acosa a alguien.",
+  "reason_personal_data": "Expone datos personales de alguien.",
   "reason_mistake": "La eliminación fue un error.",
   "reason_counter_notice": "La impugnación fue aceptada.",
   "mod_older": "Más antiguas",
@@ -211,12 +297,26 @@
   "log_take_down": "Eliminado",
   "log_restore": "Restaurado",
   "log_edit": "Editado",
+  "log_create_draft": "Borrador creado",
+  "log_send_file": "Archivo enviado",
+  "log_send_image": "Imagen enviada",
+  "log_scan_pass": "Revisión sin alertas",
+  "log_scan_hold": "La revisión pidió una persona",
+  "log_scan_block": "La revisión bloqueó el envío",
+  "log_publish_file": "Envío publicado sin revisión",
+  "log_approve_file": "Envío aceptado",
+  "log_reject_file": "Envío rechazado",
+  "log_rescan_file": "Mandado a revisar de nuevo",
+  "log_remove_file": "Envío eliminado",
   "log_request_edit": "Edición enviada a revisión",
   "log_cancel_edit": "Edición cancelada",
   "log_approve_edit": "Edición aceptada",
   "log_reject_edit": "Edición rechazada",
   "log_verify_creator": "Creador verificado",
   "log_dismiss_report": "Denuncia cerrada",
+  "log_approve_comment": "Aprobó el comentario",
+  "log_remove_comment": "Quitó el comentario",
+  "log_restore_comment": "Devolvió el comentario",
   "log_accept_notice": "Solicitud aceptada",
   "log_reject_notice": "Solicitud rechazada",
   "log_contest": "Eliminación impugnada",
@@ -225,6 +325,7 @@
   "log_set_role": "Rol cambiado",
   "log_set_trust": "Confianza cambiada",
   "log_ban": "Cuenta cerrada",
+  "log_remove_activity": "Quitó la actividad de la cuenta",
   "log_unban": "Cuenta reabierta",
   "log_accept_terms": "Términos aceptados",
   "log_delete_account": "Cuenta eliminada por su dueño",

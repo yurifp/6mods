@@ -1,5 +1,4 @@
-// Regras do que nunca entra no repositório. Usado pelos hooks do Claude Code,
-// pelo pre-commit do Git e pela CI.
+// Regras do que nunca entra no repositório. Usado pelo pre-commit do Git, pela CI e pelos hooks locais.
 import { execFileSync } from "node:child_process";
 import { readFileSync, statSync } from "node:fs";
 import path from "node:path";

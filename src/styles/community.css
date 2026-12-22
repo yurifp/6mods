@@ -1,0 +1,195 @@
+/* Notas, curtidas e conversas. Só entra nas páginas que usam. */
+.muted {
+  color: var(--muted);
+}
+.react {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1.5rem;
+}
+.react form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+}
+.react svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.like[aria-pressed="true"] svg {
+  fill: var(--coral);
+}
+.stars {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.stars legend {
+  float: inline-start;
+  padding: 0.15rem 0.5rem 0 0;
+  font-weight: 700;
+}
+.stars button {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.stars .on svg {
+  fill: var(--sign);
+}
+/* Ao passar o mouse, acende até a estrela apontada. */
+@media (hover: hover) {
+  .stars:has(button:hover) svg {
+    fill: none;
+  }
+  .stars button:is(:hover, :has(~ button:hover)) svg {
+    fill: var(--sign);
+  }
+}
+
+.board .tabs {
+  margin-block-end: 0.25rem;
+}
+.write h2 {
+  font-size: 1.4rem;
+}
+.write blockquote {
+  max-height: 12rem;
+  margin: 0;
+  padding-inline-start: 1rem;
+  border-inline-start: 5px solid var(--water);
+  color: var(--muted);
+  overflow: auto;
+}
+.talks {
+  display: grid;
+  gap: 1.1rem;
+}
+.talks .start {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+}
+.talk {
+  display: grid;
+  gap: 1.25rem;
+}
+.talk > .comment {
+  padding-block-start: 1.25rem;
+  border-block-start: 2px solid var(--line);
+}
+.comment {
+  min-width: 0;
+  scroll-margin-block-start: 1rem;
+}
+.comment:target > .said {
+  background: color-mix(in srgb, var(--water) 18%, transparent);
+  box-shadow: 0 0 0 0.4rem color-mix(in srgb, var(--water) 18%, transparent);
+  border-radius: 2px;
+}
+.who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.75rem;
+}
+.who > :is(a:first-child, b) {
+  font-weight: 700;
+}
+.who a {
+  display: inline-block;
+  min-height: 1.5rem;
+}
+.when {
+  color: var(--muted);
+  text-decoration: none;
+}
+.when:hover {
+  text-decoration: underline;
+}
+.badge {
+  padding: 0.12rem 0.5rem 0;
+  border-radius: 4px;
+  background: var(--deep);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.bug {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+}
+/* Texto de qualquer pessoa: quebra palavra comprida e não deixa acento empilhado invadir o vizinho. */
+.said {
+  overflow: clip;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.waiting > .said {
+  color: var(--muted);
+}
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 1.25rem;
+  margin-block-start: 0.25rem;
+  font-size: 0.975rem;
+}
+.acts form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 1.25rem;
+}
+.acts :is(a, summary, .link) {
+  display: inline-block;
+  min-height: 1.5rem;
+  color: var(--muted);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+.acts :is(a, summary, .link):hover {
+  color: var(--text);
+}
+.acts details form {
+  padding-block: 0.4rem;
+}
+.replies {
+  display: grid;
+  gap: 1rem;
+  margin-block-start: 1rem;
+  padding-inline-start: 1rem;
+  border-inline-start: 2px solid var(--line);
+}
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+.error {
+  color: var(--danger);
+  font-weight: 600;
+}

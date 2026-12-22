@@ -94,10 +94,37 @@ $(".thumbs")?.addEventListener("click", (event) => {
   const link = (event.target as Element).closest("a");
   if (!link || !stage) return;
   event.preventDefault();
+  stage.srcset = link.dataset.srcset ?? "";
   stage.src = link.href;
   stage.alt = link.dataset.alt ?? "";
   $(".thumbs [aria-current]")?.removeAttribute("aria-current");
   link.setAttribute("aria-current", "true");
+});
+
+// Curtir e dar nota sem recarregar: a resposta é a página inteira, e só este bloco é trocado.
+document.addEventListener("submit", async (event) => {
+  const form = event.target as HTMLFormElement;
+  const block = form.closest("#react");
+  const button = event.submitter as HTMLButtonElement | null;
+  if (!block || !button) return;
+  event.preventDefault();
+  const body = new FormData(form, button);
+  block.setAttribute("aria-busy", "true");
+  try {
+    const response = await fetch(form.action, { method: "POST", body });
+    const next = new DOMParser().parseFromString(await response.text(), "text/html").querySelector("#react");
+    // Sem o bloco na resposta, é a página de entrada: vai para lá.
+    if (!next) return location.assign(response.url);
+    block.replaceWith(next);
+    const [same] = [`[name="${button.name}"][value="${button.value}"]`, `[name="${button.name}"]`]
+      .map((selector) => next.querySelector<HTMLElement>(selector))
+      .filter((item) => item !== null);
+    same?.focus();
+  } catch {
+    // Sem rede: o envio comum, que passa direto por aqui, mostra o erro do navegador.
+    block.removeAttribute("id");
+    form.requestSubmit(button);
+  }
 });
 
 // Botão principal fixo no celular, só depois que o original sai da tela.

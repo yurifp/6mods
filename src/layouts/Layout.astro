@@ -5,7 +5,7 @@ import latin from "@fontsource-variable/overpass/files/overpass-latin-wght-norma
 import Dialogs from "../components/Dialogs.astro";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
-import { publicOrigin } from "../lib/env.ts";
+import { indexedOrigin } from "../lib/env.ts";
 import type { Alternates } from "../lib/request.ts";
 import { SITE } from "../site.ts";
 import "../styles/global.css";
@@ -26,8 +26,8 @@ interface Props {
 }
 const { title, description, paths, game, query = "", defaultPath, showSearch = true } = Astro.props;
 const { locale, origin } = Astro.locals;
-// Sem endereço público, o servidor pede "noindex" em um cabeçalho. Página estática leva o pedido nela mesma.
-const noindex = Astro.props.noindex || (Astro.isPrerendered && !publicOrigin);
+// Fora dos buscadores, o servidor pede "noindex" em um cabeçalho. Página estática leva o pedido nela mesma.
+const noindex = Astro.props.noindex || (Astro.isPrerendered && !indexedOrigin);
 const url = (path: string) => origin + path + query;
 const fullTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
 ---

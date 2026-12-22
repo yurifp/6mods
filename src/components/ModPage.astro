@@ -1,18 +1,24 @@
 ---
 import type { Game, ModPage } from "@6mods/catalog";
 import { jsonLd, type Locale, urls } from "@6mods/core";
-import { m } from "@6mods/i18n";
+import { format, m } from "@6mods/i18n";
 import Layout from "../layouts/Layout.astro";
-import { alternates, mediaUrl } from "../lib/request.ts";
+import { getCommunity } from "../lib/community.ts";
+import { imageSource } from "../lib/outlets.ts";
+import { alternates } from "../lib/request.ts";
+import Comment from "./Comment.astro";
 import Crumbs from "./Crumbs.astro";
 import MatureAsk from "./MatureAsk.astro";
 import ModView from "./ModView.astro";
+import Reactions from "./Reactions.astro";
 
 interface Props {
   page: ModPage;
   game: Game;
+  /** Por que a curtida ou a nota não foi aceita. */
+  error?: string | undefined;
 }
-const { page, game } = Astro.props;
+const { page, game, error } = Astro.props;
 const { locale, mature, origin } = Astro.locals;
 const options = { locale };
 const { mod, creator, images, versions } = page;
@@ -21,6 +27,8 @@ const path = (l: Locale) => urls.mod(l, game.labels[l].slug, mod.slug);
 const isMature = mod.contentRating === "mature";
 // Com o filtro desligado, nada do mod sai do servidor (ADR 0008).
 const gated = isMature && !mature;
+const community = gated ? null : await getCommunity(Astro, page);
+const board = (kind: "comment" | "bug") => urls.board(locale, game.labels[locale].slug, mod.slug, kind);
 const category = game.categories.find((item) => item.id === mod.categoryId);
 const gameLabels = game.labels[locale];
 const lang = mod.originalLocale;
@@ -42,12 +50,12 @@ const schema = {
   datePublished: mod.publishedAt && new Date(mod.publishedAt).toISOString(),
   dateModified: new Date(mod.updatedAt).toISOString(),
   author: { "@type": "Person", name: creator.name, url: origin + urls.creator(locale, creator.slug) },
-  image: images.map((image) => origin + mediaUrl(image.bucketKey)),
+  image: images.map((image) => new URL(imageSource(image).src, origin).href),
   isAccessibleForFree: true,
   ...(mod.ratingCount && {
     aggregateRating: {
       "@type": "AggregateRating",
-      ratingValue: mod.ratingAvg,
+      ratingValue: Number(mod.ratingAvg.toFixed(2)),
       ratingCount: mod.ratingCount,
       bestRating: 5,
     },
@@ -67,7 +75,24 @@ const schema = {
         { name: gameLabels.name, href: urls.game(locale, gameLabels.slug) },
         ...(category ? [{ name: category.labels[locale].name, href: urls.category(locale, gameLabels.slug, category.labels[locale].slug) }] : []),
       ]} />
-      <ModView page={page} game={game} />
+      <ModView page={page} game={game}>
+        {community && <Reactions slot="reactions" mod={mod} game={game} reaction={community.reaction} error={error} />}
+        {community && (
+          <section id="comments" class="talks" slot="comments">
+            <h2>{m.comments({}, options)}</h2>
+            <p class="start">
+              <a class="btn" href={`${board("comment")}#form`} rel="nofollow">{m.comment_write({}, options)}</a>
+              <a href={board("bug")} rel="nofollow">{mod.bugsOpen ? m.bugs_open_count({ count: mod.bugsOpen, n: format.number(locale, mod.bugsOpen) }, options) : m.bug_write({}, options)}</a>
+            </p>
+            {community.threads.length === 0 ? <p>{m.comments_none({}, options)}</p> : (
+              <Fragment>
+                <ol class="talk">{community.threads.map(({ comment }) => <Comment comment={comment} path={board("comment")} />)}</ol>
+                <p><a href={board("comment")} rel="nofollow">{m.comments_count({ count: mod.commentsCount, n: format.number(locale, mod.commentsCount) }, options)}</a></p>
+              </Fragment>
+            )}
+          </section>
+        )}
+      </ModView>
       <script is:inline type="application/ld+json" set:html={jsonLd(schema)} />
     </div>
   )}

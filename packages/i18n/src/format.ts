@@ -1,5 +1,11 @@
 import type { Locale } from "@6mods/core";
 
+const UNITS = [
+  ["gigabyte", 1024 ** 3],
+  ["megabyte", 1024 ** 2],
+  ["kilobyte", 1024],
+] as const;
+
 /** Números, datas e tamanhos no formato do idioma. */
 export const format = {
   number: (locale: Locale, value: number) => new Intl.NumberFormat(locale).format(value),
@@ -11,8 +17,12 @@ export const format = {
     `${new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }).format(time)} UTC`,
   month: (locale: Locale, time: number) =>
     new Intl.DateTimeFormat(locale, { month: "short", year: "numeric", timeZone: "UTC" }).format(time),
-  size: (locale: Locale, bytes: number) =>
-    new Intl.NumberFormat(locale, { style: "unit", unit: "megabyte", maximumFractionDigits: 1 }).format(bytes / 1e6),
+  /** Como o Windows conta: 1 MB são 1.024 KB. */
+  size: (locale: Locale, bytes: number) => {
+    const [unit, factor] = UNITS.find(([, size]) => bytes >= size) ?? (["byte", 1] as const);
+    return new Intl.NumberFormat(locale, { style: "unit", unit, maximumFractionDigits: 1 }).format(bytes / factor);
+  },
+  percent: (locale: Locale, value: number) => new Intl.NumberFormat(locale, { style: "percent" }).format(value),
   language: (locale: Locale, code: string) =>
     new Intl.DisplayNames(locale, { type: "language", languageDisplay: "standard" }).of(code.split("-")[0] ?? code) ??
     code,

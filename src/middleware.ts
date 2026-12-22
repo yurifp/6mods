@@ -1,7 +1,7 @@
 import { defineMiddleware } from "astro:middleware";
 import { catalog } from "@6mods/catalog";
 import { DEFAULT_LOCALE, localeFromPath, negotiateLocale, pathFromLocale } from "@6mods/core";
-import { publicOrigin } from "./lib/env.ts";
+import { indexedOrigin, publicOrigin } from "./lib/env.ts";
 import { cookieNames, localeFromCookie } from "./lib/request.ts";
 
 const CSP = [
@@ -60,7 +60,7 @@ export const onRequest = defineMiddleware(async ({ url, cookies, locals, request
   // O servidor de desenvolvimento injeta estilo e script na página, então a CSP vale só no build.
   if (import.meta.env.PROD) headers.set("Content-Security-Policy", CSP);
   if (url.protocol === "https:") headers.set("Strict-Transport-Security", "max-age=31536000");
-  if (!publicOrigin) headers.set("X-Robots-Tag", "noindex");
+  if (!indexedOrigin) headers.set("X-Robots-Tag", "noindex");
   // A página depende do filtro adulto e, na raiz, do idioma: nunca em cache compartilhado.
   if (!headers.has("Cache-Control")) headers.set("Cache-Control", "private, no-cache");
   return response;

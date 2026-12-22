@@ -1,9 +1,9 @@
 ---
 import type { Game, ModPage } from "@6mods/catalog";
-import { safeExternalUrl, urls } from "@6mods/core";
+import { LINK_DOWN_AFTER, safeExternalUrl, urls } from "@6mods/core";
 import { around, format, m, permissionText } from "@6mods/i18n";
 import { getTags } from "../lib/catalog.ts";
-import { mediaUrl } from "../lib/request.ts";
+import { downloadPath, imageSource, previewSource, visitPath } from "../lib/outlets.ts";
 import Compat from "./Compat.astro";
 import Creator from "./Creator.astro";
 import NoCover from "./NoCover.astro";
@@ -24,9 +24,14 @@ const category = game.categories.find((item) => item.id === mod.categoryId);
 const tags = (await getTags(db)).filter((tag) => tagIds.includes(tag.id));
 const gameLabels = game.labels[locale];
 const lang = mod.originalLocale;
-const [cover] = images;
+const pictures = images.map((image) => ({ ...image, ...(preview ? previewSource(image) : imageSource(image)) }));
+const [cover] = pictures;
 const latest = versions[0];
-const file = latest?.file;
+// Versão nova sem arquivo aqui não esconde o arquivo da anterior.
+const current = versions.find((item) => item.file?.isReady);
+const file = current?.file;
+const isLive = mod.status === "published";
+const download = file && isLive ? downloadPath(file) : null;
 
 const linkOf = (kind: (typeof links)[number]["kind"]) => {
   const link = links.find((item) => item.kind === kind);
@@ -35,8 +40,9 @@ const linkOf = (kind: (typeof links)[number]["kind"]) => {
 };
 const main = linkOf("creator") ?? linkOf("download") ?? linkOf("repository");
 const code = linkOf("repository");
-// Duas falhas seguidas do verificador semanal (ADR 0005).
-const isDown = (main?.failCount ?? 0) >= 2;
+const isDown = (main?.failCount ?? 0) >= LINK_DOWN_AFTER;
+/** Passa pelo contador só quando o mod está no ar. Na prévia, o link abre direto. */
+const visit = main && (isLive ? visitPath(main) : main.url.href);
 const [goesBefore, goesAfter] = around((url) => m.goes_to({ url }, options));
 
 const facts = [
@@ -56,10 +62,7 @@ const facts = [
         )
       : m.rating_none({}, options),
   ],
-  [
-    game.hostingMode === "hosted" ? m.fact_downloads({}, options) : m.fact_clicks({}, options),
-    format.number(locale, mod.downloadsTotal),
-  ],
+  [file ? m.fact_downloads({}, options) : m.fact_clicks({}, options), format.number(locale, mod.downloadsTotal)],
   [m.fact_game_version({}, options), mod.gameVersion],
   [m.fact_language({}, options), format.language(locale, lang)],
   [m.fact_permission({}, options), permissionText[mod.permission]({}, options)],
@@ -68,6 +71,7 @@ const sections = [
   ["description", m.description({}, options)],
   ...(mod.installHtml ? [["installation", m.installation({}, options)]] : []),
   ["versions", m.versions({}, options)],
+  ...(Astro.slots.has("comments") ? [["comments", m.comments({}, options)]] : []),
 ];
 ---
 <div class="title">
@@ -77,13 +81,14 @@ const sections = [
 <div class="modpage">
   <section class="media" aria-label={m.images({}, options)}>
     {cover ? (
-      <img src={mediaUrl(cover.bucketKey)} width={cover.width} height={cover.height} alt={cover.alt} lang={lang} fetchpriority="high">
+      <img src={cover.src} srcset={cover.srcset} sizes={cover.srcset && "(max-width: 60rem) 100vw, 49rem"} width={cover.width} height={cover.height}
+        alt={cover.alt} lang={lang} fetchpriority="high">
     ) : <NoCover category={category?.key} />}
-    {images.length > 1 && (
+    {pictures.length > 1 && (
       <div class="thumbs">
-        {images.map((image, index) => (
-          <a href={mediaUrl(image.bucketKey)} data-alt={image.alt} aria-current={index === 0 ? "true" : undefined}>
-            <img src={mediaUrl(image.bucketKey)} width="128" height="72" alt={m.image_open({ n: String(index + 1) }, options)}>
+        {pictures.map((image, index) => (
+          <a href={image.src} data-alt={image.alt} data-srcset={image.srcset} aria-current={index === 0 ? "true" : undefined}>
+            <img src={image.src} srcset={image.srcset} sizes={image.srcset && "128px"} width="128" height="72" loading="lazy" alt={m.image_open({ n: String(index + 1) }, options)}>
           </a>
         ))}
       </div>
@@ -91,18 +96,25 @@ const sections = [
   </section>
 
   <aside class="act">
-    {main && (
+    {file && download && (
       <div class="primary">
+        <a class="btn big" href={download} rel="nofollow">{m.download({}, options)}</a>
+        <p class="dest"><b>{file.name}</b> {current?.version.version}, {format.size(locale, file.size)}</p>
+      </div>
+    )}
+    {main && (
+      <div class:list={{ primary: !download }}>
         {isDown ? (
           <p class="down"><b>{m.link_down({}, options)}</b> {m.link_down_body({ date: format.date(locale, main.lastCheckedAt ?? mod.updatedAt) }, options)}</p>
         ) : (
           <Fragment>
-            <a class="btn big" href={main.url.href} rel="nofollow ugc noopener">{m.open_creator_page({}, options)}</a>
+            <a class:list={["btn", "big", { quiet: download }]} href={visit} rel="nofollow ugc noopener">{m.open_creator_page({}, options)}</a>
             <p class="dest">{goesBefore}<b>{main.label}</b>{goesAfter}</p>
           </Fragment>
         )}
       </div>
     )}
+    <slot name="reactions" />
     {mod.compatLabel === "unofficial_pc" ? (
       <div class="warning">
         <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="10" y="10" width="36" height="36" rx="5" transform="rotate(45 28 28)" fill="#ffc61a" stroke="#05282e" stroke-width="3"/><path d="M28 16v15" stroke="#05282e" stroke-width="5" stroke-linecap="round"/><circle cx="28" cy="39" r="3.2" fill="#05282e"/></svg>
@@ -111,11 +123,16 @@ const sections = [
     ) : <Compat label={mod.compatLabel} />}
     {file && (
       <div class="scan">
-        <b>{m.file_title({}, options)}</b>
-        <p>{m.file_body({}, options)}</p>
-        <p><b>{file.name}</b> {format.size(locale, file.size)}</p>
-        <code>SHA-256 {file.sha256}</code>
+        {downloadPath(file) ? <b>{m.scan_title({}, options)}</b> : (
+          <Fragment>
+            <b>{m.file_title({}, options)}</b>
+            <p>{m.file_body({}, options)}</p>
+            <p><b>{file.name}</b> {format.size(locale, file.size)}</p>
+          </Fragment>
+        )}
         {file.scanStatus === "clean" && file.scannedAt && <p>{m.scan_clean({ date: format.date(locale, file.scannedAt) }, options)}</p>}
+        <code>SHA-256 {file.sha256}</code>
+        {file.uploadId && <p><a href={`https://www.virustotal.com/gui/file/${file.sha256}`} rel="nofollow noopener">{m.scan_virustotal({}, options)}</a></p>}
       </div>
     )}
     {requirements.length > 0 && (
@@ -157,9 +174,17 @@ const sections = [
     <section id="versions">
       <h2>{m.versions({}, options)}</h2>
       <ol class="versions">
-        {versions.map(({ version }) => (
-          <li><h3>{version.version}</h3><time datetime={new Date(version.createdAt).toISOString()}>{format.date(locale, version.createdAt)}</time>{version.changelog && <p lang={lang}>{version.changelog}</p>}</li>
-        ))}
+        {versions.map(({ version, file: old }) => {
+          const path = isLive && old?.isReady ? downloadPath(old) : null;
+          return (
+            <li>
+              <h3>{version.version}</h3>
+              <time datetime={new Date(version.createdAt).toISOString()}>{format.date(locale, version.createdAt)}</time>
+              {version.changelog && <p lang={lang}>{version.changelog}</p>}
+              {old && path && <p><a href={path} rel="nofollow">{m.download_version({ version: version.version }, options)}</a> {format.size(locale, old.size)}</p>}
+            </li>
+          );
+        })}
       </ol>
     </section>
     {credits.length > 0 && (
@@ -174,6 +199,9 @@ const sections = [
         <ul class="tags">{tags.map(({ labels }) => <li><a href={urls.tag(locale, gameLabels.slug, labels[locale].slug)}>{labels[locale].name}</a></li>)}</ul>
       </section>
     )}
+    <slot name="comments" />
   </div>
 </div>
-{main && !isDown && !preview && <div class="sticky"><a class="btn big" href={main.url.href} rel="nofollow ugc noopener">{m.open_creator_page({}, options)}</a></div>}
+{!preview && (download
+  ? <div class="sticky"><a class="btn big" href={download} rel="nofollow">{m.download({}, options)}</a></div>
+  : main && !isDown && <div class="sticky"><a class="btn big" href={visit} rel="nofollow ugc noopener">{m.open_creator_page({}, options)}</a></div>)}

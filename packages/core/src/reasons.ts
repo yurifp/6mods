@@ -14,6 +14,8 @@ export const REASONS = [
   "creator_request",
   "illegal",
   "spam",
+  "harassment",
+  "personal_data",
   "mistake",
   "counter_notice",
 ] as const;

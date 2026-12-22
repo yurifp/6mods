@@ -1,4 +1,14 @@
-import type { CompatLabel, ContentRating, HostingMode, Locale, Permission, Reason } from "@6mods/core";
+import type {
+  BugState,
+  CommentKind,
+  CommentStatus,
+  CompatLabel,
+  ContentRating,
+  HostingMode,
+  Locale,
+  Permission,
+  Reason,
+} from "@6mods/core";
 
 export interface Label {
   slug: string;
@@ -32,6 +42,7 @@ export interface Mod {
   gameId: number;
   categoryId: number;
   slug: string;
+  status: "published";
   title: string;
   summary: string;
   descriptionHtml: string;
@@ -48,6 +59,9 @@ export interface Mod {
   ratingAvg: number;
   ratingCount: number;
   ratingScore: number;
+  likesCount: number;
+  commentsCount: number;
+  bugsOpen: number;
   featuredAt: number | null;
   publishedAt: number;
   updatedAt: number;
@@ -72,6 +86,9 @@ export interface Version {
   createdAt: number;
 }
 export interface FileInfo {
+  id: number;
+  uploadId: null;
+  isReady: number;
   name: string;
   size: number;
   sha256: string;
@@ -79,10 +96,41 @@ export interface FileInfo {
   scannedAt: number | null;
 }
 export interface Link {
+  id: number;
   kind: "creator" | "repository" | "download" | "video";
   url: string;
   lastCheckedAt: number | null;
   failCount: number;
+}
+
+/** Um comentário como está no catálogo. */
+export interface CommentRow {
+  id: number;
+  parentId: number | null;
+  rootId: number;
+  level: number;
+  kind: CommentKind;
+  status: CommentStatus;
+  bugState: BugState | null;
+  version: string | null;
+  body: string;
+  handle: string;
+  role: "user" | "moderator" | "admin";
+  isModAuthor: boolean;
+  createdAt: number;
+  editedAt: number | null;
+}
+/** Um comentário como a página mostra, com as respostas dentro. */
+export interface CommentView extends Omit<CommentRow, "handle" | "role" | "isModAuthor"> {
+  author: { handle: string; role: CommentRow["role"]; hasProfile: boolean; isModAuthor: boolean } | null;
+  reason: Reason | null;
+  isOwn: boolean;
+  replies: CommentView[];
+}
+export interface Thread {
+  comment: CommentView;
+  /** Respostas que ficaram de fora desta página. */
+  more: number;
 }
 
 /** Tudo que a página de um mod mostra. */
@@ -94,6 +142,7 @@ export interface ModPage {
   requirements: { name: string; optional: boolean; requiredModId: number | null; url: string | null }[];
   versions: { version: Version; file?: FileInfo }[];
   links: Link[];
+  comments: CommentRow[];
   tagIds: number[];
 }
 

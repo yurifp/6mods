@@ -121,6 +121,10 @@
   "file_title": "Downloads open in a later stage",
   "file_body": "Until then, use the creator's page. When it opens, this is the file you will get here:",
   "scan_clean": "The automatic scan on {date} found no alerts. No scan can guarantee that a file is safe.",
+  "download": "Download",
+  "download_version": "Download version {version}",
+  "scan_title": "File scan",
+  "scan_virustotal": "Look this file up on VirusTotal",
   "before_install": "Before you install",
   "requirement_optional": "{name} (optional)",
   "fact_version": "Version",
@@ -156,6 +160,86 @@
   "credit_line": "{name}: {role}",
   "tags": "Tags",
   "mod_meta_title": "{title}, {game} mod by {creator}",
+  "comments": "Comments",
+  "bugs": "Bugs",
+  "comments_title": "Comments on {title}",
+  "bugs_title": "Bugs in {title}",
+  "comments_count": [
+    {
+      "declarations": ["input count", "input n", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "See {n} comment",
+        "countPlural=*": "See all {n} comments"
+      }
+    }
+  ],
+  "bugs_open_count": [
+    {
+      "declarations": ["input count", "input n", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{n} open bug",
+        "countPlural=*": "{n} open bugs"
+      }
+    }
+  ],
+  "comments_none": "No comments yet. Say how the mod worked for you.",
+  "bugs_none": "No bugs reported.",
+  "comments_all": "See all comments",
+  "bugs_all": "See all bugs",
+  "comments_older": "See older ones",
+  "comments_more": [
+    {
+      "declarations": ["input count", "input n", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "See {n} more reply",
+        "countPlural=*": "See {n} more replies"
+      }
+    }
+  ],
+  "like": "Like",
+  "likes_count": [
+    {
+      "declarations": ["input count", "input n", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{n} like",
+        "countPlural=*": "{n} likes"
+      }
+    }
+  ],
+  "rate": "Your rating",
+  "rate_star": "{n} out of 5",
+  "rate_remove": "Remove rating",
+  "comment_write": "Write a comment",
+  "comment_sign_in": "Sign in to comment",
+  "comment_reply": "Reply",
+  "comment_edit": "Edit",
+  "comment_delete": "Delete",
+  "comment_delete_sure": "Delete for good",
+  "comment_report": "Report",
+  "comment_moderate": "Moderate",
+  "comment_edited": "edited",
+  "comment_by_author": "made this mod",
+  "comment_by_team": "team",
+  "comment_no_account": "Deleted account",
+  "comment_deleted": "The author deleted this comment.",
+  "comment_removed": "The team removed this comment.",
+  "comment_removed_own": "The team removed this comment. Only you and the team can still read it.",
+  "comment_held": "Only you and the team can see this for now. On new accounts, a person checks text that has an address in it.",
+  "comment_held_staff": "Waiting for the team",
+  "comment_held_public": "This comment is waiting for the team.",
+  "bug_write": "Report a bug",
+  "bug_sign_in": "Sign in to report a bug",
+  "bug_in_version": "in version {version}",
+  "bug_open": "Open",
+  "bug_fixed": "Fixed",
+  "bug_closed": "Closed without a fix",
+  "bug_mark_fixed": "Mark as fixed",
+  "bug_close": "Close without a fix",
+  "bug_reopen": "Reopen",
   "search_title": "Search mods",
   "search_results": [
     {
@@ -200,6 +284,8 @@
   "reason_creator_request": "The creator asked for it.",
   "reason_illegal": "It breaks the law.",
   "reason_spam": "It is spam.",
+  "reason_harassment": "It insults or harasses someone.",
+  "reason_personal_data": "It exposes someone’s personal data.",
   "reason_mistake": "The removal was a mistake.",
   "reason_counter_notice": "The contest was accepted.",
   "mod_older": "Older",
@@ -211,12 +297,26 @@
   "log_take_down": "Removed",
   "log_restore": "Restored",
   "log_edit": "Edited",
+  "log_create_draft": "Draft created",
+  "log_send_file": "File uploaded",
+  "log_send_image": "Image uploaded",
+  "log_scan_pass": "Scan found no alerts",
+  "log_scan_hold": "Scan asked for a person",
+  "log_scan_block": "Scan blocked the upload",
+  "log_publish_file": "Upload published without review",
+  "log_approve_file": "Upload accepted",
+  "log_reject_file": "Upload refused",
+  "log_rescan_file": "Sent to be scanned again",
+  "log_remove_file": "Upload removed",
   "log_request_edit": "Edit sent for review",
   "log_cancel_edit": "Edit cancelled",
   "log_approve_edit": "Edit accepted",
   "log_reject_edit": "Edit refused",
   "log_verify_creator": "Creator verified",
   "log_dismiss_report": "Report closed",
+  "log_approve_comment": "Approved the comment",
+  "log_remove_comment": "Removed the comment",
+  "log_restore_comment": "Restored the comment",
   "log_accept_notice": "Request accepted",
   "log_reject_notice": "Request refused",
   "log_contest": "Removal contested",
@@ -225,6 +325,7 @@
   "log_set_role": "Role changed",
   "log_set_trust": "Trust changed",
   "log_ban": "Account closed",
+  "log_remove_activity": "Removed the account’s activity",
   "log_unban": "Account reopened",
   "log_accept_terms": "Terms accepted",
   "log_delete_account": "Account deleted by its owner",

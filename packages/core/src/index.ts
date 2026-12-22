@@ -1,3 +1,4 @@
+export * from "./comments.ts";
 export * from "./cursor.ts";
 export * from "./locales.ts";
 export * from "./mods.ts";

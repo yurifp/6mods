@@ -1,0 +1,55 @@
+---
+import { type Locale, urls } from "@6mods/core";
+import { around, m } from "@6mods/i18n";
+import Layout from "../layouts/Layout.astro";
+import type { Board } from "../lib/community.ts";
+import { alternates } from "../lib/request.ts";
+import Comment from "./Comment.astro";
+import CommentForm from "./CommentForm.astro";
+import Crumbs from "./Crumbs.astro";
+import "../styles/community.css";
+import "../styles/forms.css";
+
+type Props = Board;
+const { found, kind, path, threads, before, isSingle, canModerate, canResolve } = Astro.props;
+const { game, page } = found;
+const { locale } = Astro.locals;
+const options = { locale };
+const { mod } = page;
+const labels = game.labels[locale];
+const modPath = urls.mod(locale, labels.slug, mod.slug);
+const place = (l: Locale) => urls.board(l, game.labels[l].slug, mod.slug, kind);
+const isBug = kind === "bug";
+const heading = (title: string) => (isBug ? m.bugs_title({ title }, options) : m.comments_title({ title }, options));
+const [startsWith, endsWith] = around(heading);
+const tabs = [
+  ["comment", m.comments({}, options)],
+  ["bug", m.bugs({}, options)],
+] as const;
+---
+<Layout title={heading(mod.title)} description={heading(mod.title)} game={game.key} paths={alternates(place)} noindex>
+  <div class="wrap narrow board">
+    <Crumbs current={isBug ? m.bugs({}, options) : m.comments({}, options)} path={path} items={[
+      { name: labels.name, href: urls.game(locale, labels.slug) },
+      { name: mod.title, href: modPath },
+    ]} />
+    <h1>{startsWith}<span lang={mod.originalLocale}>{mod.title}</span>{endsWith}</h1>
+    <nav class="tabs" aria-label={m.mod_sections({}, options)}>
+      <a href={modPath}>{m.description({}, options)}</a>
+      {tabs.map(([id, name]) => <a href={urls.board(locale, labels.slug, mod.slug, id)} aria-current={id === kind ? "page" : undefined}>{name}</a>)}
+    </nav>
+    <CommentForm {...Astro.props} />
+    {isSingle && <p><a href={path}>{isBug ? m.bugs_all({}, options) : m.comments_all({}, options)}</a></p>}
+    {threads.length === 0 ? <p>{isBug ? m.bugs_none({}, options) : m.comments_none({}, options)}</p> : (
+      <ol class="talk">
+        {threads.map(({ comment, more }) => (
+          <Fragment>
+            <Comment comment={comment} path={path} canModerate={canModerate} canResolve={canResolve} />
+            {more > 0 && <li class="rest"><a href={`${path}?thread=${comment.id}`} rel="nofollow">{m.comments_more({ count: more, n: String(more) }, options)}</a></li>}
+          </Fragment>
+        ))}
+      </ol>
+    )}
+    {before && <p><a class="btn quiet" href={`${path}?before=${before}`} rel="nofollow">{m.comments_older({}, options)}</a></p>}
+  </div>
+</Layout>

@@ -10,6 +10,9 @@ export const urls = {
   category: (locale: Locale, game: string, category: string) => join(locale, game, category),
   tag: (locale: Locale, game: string, tag: string) => join(locale, game, "tags", tag),
   mod: (locale: Locale, game: string, mod: string) => join(locale, game, "mods", mod),
+  /** Conversas de um mod: comentários ou relatos de bug. */
+  board: (locale: Locale, game: string, mod: string, kind: "comment" | "bug") =>
+    join(locale, game, "mods", mod, kind === "bug" ? "bugs" : "comments"),
   creator: (locale: Locale, creator: string) => join(locale, "creators", creator),
   search: (locale: Locale, query?: string) =>
     join(locale, "search") + (query ? `?${new URLSearchParams({ q: query })}` : ""),

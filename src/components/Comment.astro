@@ -1,0 +1,81 @@
+---
+import type { CommentView } from "@6mods/catalog";
+import { MAX_LEVEL, urls } from "@6mods/core";
+import { bugText, format, m, reasonText } from "@6mods/i18n";
+import "../styles/community.css";
+
+interface Props {
+  comment: CommentView;
+  /** Lista a que o comentário pertence. */
+  path: string;
+  canModerate?: boolean;
+  canResolve?: boolean;
+}
+const { comment, path, canModerate = false, canResolve = false } = Astro.props;
+const { id, author, status, body, bugState, version, isOwn, replies } = comment;
+const { locale } = Astro.locals;
+const options = { locale };
+const isLive = status === "visible";
+const place =
+  isLive || !isOwn ? null : status === "held" ? m.comment_held({}, options) : m.comment_removed_own({}, options);
+const badge = author?.isModAuthor
+  ? m.comment_by_author({}, options)
+  : author && author.role !== "user"
+    ? m.comment_by_team({}, options)
+    : null;
+/** O que quem fez o mod pode dizer sobre o bug, a partir da situação de agora. */
+const states =
+  bugState === "open"
+    ? ([
+        ["fixed", m.bug_mark_fixed({}, options)],
+        ["closed", m.bug_close({}, options)],
+      ] as const)
+    : ([["open", m.bug_reopen({}, options)]] as const);
+---
+<li id={`c${id}`} class:list={["comment", { waiting: !isLive }]}>
+  {body ? (
+    <Fragment>
+      <p class="who">
+        {author ? (author.hasProfile ? <a href={urls.user(locale, author.handle)}>{author.handle}</a> : <b>{author.handle}</b>) : <b>{m.comment_no_account({}, options)}</b>}
+        {badge && <span class="badge">{badge}</span>}
+        <a class="when" href={`${path}?thread=${comment.rootId}#c${id}`} rel="nofollow"><time datetime={new Date(comment.createdAt).toISOString()}>{format.date(locale, comment.createdAt)}</time></a>
+        {comment.editedAt && <span class="muted">{m.comment_edited({}, options)}</span>}
+      </p>
+      {bugState && (
+        <p class="bug">
+          <span class:list={["status", { open: "pending", fixed: "published", closed: "" }[bugState]]}>{bugText[bugState]({}, options)}</span>
+          {version && <span class="muted">{m.bug_in_version({ version }, options)}</span>}
+        </p>
+      )}
+      {place && <p class="hint"><b>{place}</b>{comment.reason && ` ${reasonText[comment.reason]({}, options)}`}</p>}
+      {!place && !isLive && <p class="hint"><b>{m.comment_held_staff({}, options)}</b></p>}
+      <p class="said" dir="auto">{body}</p>
+      <div class="acts">
+        {isLive && comment.level < MAX_LEVEL && <a href={`${path}?reply=${id}#form`} rel="nofollow">{m.comment_reply({}, options)}</a>}
+        {isOwn && status !== "removed" && (
+          <Fragment>
+            <a href={`${path}?edit=${id}#form`} rel="nofollow">{m.comment_edit({}, options)}</a>
+            <details>
+              <summary>{m.comment_delete({}, options)}</summary>
+              <form method="post" action={path}><input type="hidden" name="id" value={id}><button class="btn quiet" name="action" value="delete">{m.comment_delete_sure({}, options)}</button></form>
+            </details>
+          </Fragment>
+        )}
+        {isLive && !isOwn && <a href={`${urls.page(locale, "report")}?comment=${id}`} rel="nofollow">{m.comment_report({}, options)}</a>}
+        {canModerate && !isOwn && <a href={`${urls.page(locale, "moderation", "comments")}?id=${id}`}>{m.comment_moderate({}, options)}</a>}
+        {bugState && isLive && canResolve && (
+          <form method="post" action={path}>
+            <input type="hidden" name="id" value={id}><input type="hidden" name="action" value="state">
+            {states.map(([value, label]) => <button class="link" name="state" value={value}>{label}</button>)}
+          </form>
+        )}
+      </div>
+    </Fragment>
+  ) : (
+    <p class="hint">
+      {status === "deleted" ? m.comment_deleted({}, options) : status === "held" ? m.comment_held_public({}, options) : m.comment_removed({}, options)}
+      {canModerate && status !== "deleted" && <Fragment>{" "}<a href={`${urls.page(locale, "moderation", "comments")}?id=${id}`}>{m.comment_moderate({}, options)}</a></Fragment>}
+    </p>
+  )}
+  {replies.length > 0 && <ol class="replies">{replies.map((reply) => <Astro.self comment={reply} path={path} canModerate={canModerate} />)}</ol>}
+</li>

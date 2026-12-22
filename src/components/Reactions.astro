@@ -1,0 +1,47 @@
+---
+import type { Game, ModPage } from "@6mods/catalog";
+import { STARS, urls } from "@6mods/core";
+import { format, m } from "@6mods/i18n";
+import type { Reaction } from "../lib/community.ts";
+import "../styles/community.css";
+
+interface Props {
+  mod: ModPage["mod"];
+  game: Game;
+  reaction: Reaction;
+  /** Por que a curtida ou a nota não foi aceita. */
+  error?: string | undefined;
+}
+// Sem conta, os botões são os mesmos: a entrada só é pedida no clique.
+const { mod, game, reaction, error } = Astro.props;
+const { locale } = Astro.locals;
+const options = { locale };
+const action = urls.mod(locale, game.labels[locale].slug, mod.slug);
+const { stars, liked, isOwn } = reaction;
+const likes = m.likes_count({ count: mod.likesCount, n: format.number(locale, mod.likesCount) }, options);
+---
+<div id="react" class="react">
+  {isOwn ? <p>{likes}</p> : (
+    <Fragment>
+      <form method="post" action={action}>
+        <button class="btn quiet like" name="like" value={liked ? "0" : "1"} aria-pressed={liked ? "true" : "false"}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.4 4.2 12.8a4.9 4.9 0 0 1 0-7 4.9 4.9 0 0 1 7 0l.8.8.8-.8a4.9 4.9 0 0 1 7 7z" /></svg>
+          {m.like({}, options)}
+        </button>
+        <span class="muted">{likes}</span>
+      </form>
+      <form method="post" action={action}>
+        <fieldset class="stars">
+          <legend>{m.rate({}, options)}</legend>
+          {STARS.map((n) => (
+            <button name="stars" value={n} class:list={{ on: stars !== null && n <= stars }} aria-pressed={stars === n ? "true" : "false"} aria-label={m.rate_star({ n: String(n) }, options)}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.2 1.2-6.5L2.5 9.5l6.6-.9z" /></svg>
+            </button>
+          ))}
+        </fieldset>
+        {stars !== null && <button class="link" name="stars" value="0">{m.rate_remove({}, options)}</button>}
+      </form>
+    </Fragment>
+  )}
+  {error && <p class="error" role="alert">{error}</p>}
+</div>

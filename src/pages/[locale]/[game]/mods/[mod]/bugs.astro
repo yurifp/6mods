@@ -1,0 +1,8 @@
+---
+import BoardPage from "../../../../../components/Board.astro";
+import { openBoard } from "../../../../../lib/community.ts";
+
+const board = await openBoard(Astro, "bug");
+if (board instanceof Response) return board;
+---
+<BoardPage {...board} />

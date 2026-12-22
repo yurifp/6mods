@@ -10,8 +10,5 @@ export const cookieNames = { locale: "locale", mature: "mature" } as const;
 
 export const localeFromCookie = (value: string | undefined) => (isLocale(value) ? value : null);
 
-/** Arquivos enviados e amostras. No M3 passa a apontar para o domínio de arquivos. */
-export const mediaUrl = (key: string) => `/${key}`;
-
 /** Resposta vazia: o Astro mostra a página 404 no idioma certo. */
 export const notFound = () => new Response(null, { status: 404 });
