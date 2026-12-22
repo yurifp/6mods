@@ -1,0 +1,395 @@
+/* Só a página inicial. Cartões, notícias e barra de categorias ficam em global.css. */
+main > section + section {
+  margin-block-start: 4.5rem;
+}
+
+/* Abertura: a foto ocupa a largura toda, e a barra de categorias apoia embaixo */
+.hero {
+  position: relative;
+  isolation: isolate;
+  padding-block: 5.5rem 1.75rem;
+}
+.hero > img {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+/* Só escurece onde tem texto. À direita e em cima, a foto fica com a cor dela. */
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 -1px;
+  background:
+    linear-gradient(0deg, var(--page) 2%, #1e142900 30%),
+    linear-gradient(90deg, #1e1429bf, #1e142980 40%, #1e142900 70%);
+}
+.opening {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 25rem;
+  gap: 2rem 4rem;
+  align-items: end;
+  margin-block-end: 3rem;
+}
+.hero h1 {
+  max-width: 15ch;
+  font-size: clamp(2.5rem, 4.8vw, 4.25rem);
+}
+.opening h1 + p {
+  margin-block-start: 0.9rem;
+  font-size: 1.2rem;
+}
+.today {
+  padding: 0.75rem;
+  border-radius: 12px;
+  background: #140c1dd9;
+}
+.today h2 {
+  margin: 0.15rem 0.25rem 0.6rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.today .poster {
+  aspect-ratio: 16 / 10;
+}
+.today h3 {
+  font-size: 1.5rem;
+}
+
+/* Populares: um grande e quatro menores */
+.picker {
+  display: flex;
+  gap: 0.35rem;
+  max-width: 100%;
+  overflow: auto hidden;
+  scrollbar-width: none;
+}
+.picker a {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0.2rem 1rem 0;
+  border-radius: 6px;
+  color: var(--muted);
+  font-weight: 700;
+  text-decoration: none;
+  outline-offset: -3px;
+}
+.picker a:hover {
+  color: var(--text);
+}
+.picker a.on {
+  background: var(--line);
+  color: var(--text);
+}
+.mosaic {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 0.75rem;
+}
+.mosaic > :first-child {
+  grid-row: span 2;
+}
+.mosaic > :first-child h3 {
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+.mosaic > :first-child .info {
+  padding: 1.4rem;
+}
+.mosaic > :not(:first-child) .pic {
+  aspect-ratio: 16 / 10;
+}
+
+/* A estrada: o asfalto acaba em "hoje". Daí até o PC, só o traçado */
+.path {
+  --road: 3.75rem;
+  overflow: hidden;
+  padding-block: 2.75rem;
+  background: linear-gradient(#1e1429, #5d3389 38%, #c8457f 66%, #ff6a4d 82%, #ffc233);
+}
+.path .head {
+  align-items: end;
+}
+.path .head a {
+  color: var(--text);
+  font-weight: 700;
+}
+.road {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-block-start: 1.75rem;
+  padding-block-end: var(--road);
+}
+.road::before {
+  content: "";
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: -100vw calc(12.5% - 0.4rem);
+  height: var(--road);
+  background:
+    repeating-linear-gradient(270deg, #efe6f5 0 1.75rem, transparent 1.75rem 3.75rem) 0 50% / 100% 4px no-repeat,
+    linear-gradient(#efe6f5 0 0) 0 0.35rem / 100% 2px no-repeat,
+    linear-gradient(#efe6f5 0 0) 0 calc(100% - 0.35rem) / 100% 2px no-repeat,
+    #2c2238;
+}
+.road li {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+}
+.marker {
+  position: relative;
+  width: 100%;
+  margin-block-end: 1.1rem;
+  padding: 0.55rem 0.7rem 0.4rem;
+  border-radius: 6px;
+  background: #43246b;
+  box-shadow:
+    inset 0 0 0 2px #43246b,
+    inset 0 0 0 3.5px #fff;
+  color: #fff;
+  font-size: 0.925rem;
+  line-height: 1.25;
+}
+.marker b {
+  display: block;
+  font-size: 1.05rem;
+}
+.marker::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: 1.25rem;
+  width: 5px;
+  height: 1.1rem;
+  background: #6b587c;
+}
+.now .marker {
+  background: #fff;
+  box-shadow: none;
+  color: var(--ink);
+}
+.next .marker {
+  background: var(--sign);
+  box-shadow:
+    inset 0 0 0 2px var(--sign),
+    inset 0 0 0 3.5px var(--ink);
+  color: var(--ink);
+}
+.next::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline: 0 -100vw;
+  height: var(--road);
+  border-block: 3px dashed var(--line);
+}
+.car {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: calc(100% + 0.35rem);
+  inset-inline-end: 0.75rem;
+  width: 6.5rem;
+}
+/* O carro chega em "hoje" conforme a página rola */
+@supports (animation-timeline: view()) {
+  .car {
+    animation: drive linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 45%;
+  }
+  @keyframes drive {
+    from {
+      translate: -60vw 0;
+    }
+  }
+}
+
+/* Convite para quem faz mod */
+.share {
+  position: relative;
+  isolation: isolate;
+  padding-block: 4.5rem;
+}
+.share > img {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+}
+.share::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, #140c1df2, #140c1dbf 45%, #140c1d33);
+}
+.share h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+.share p {
+  max-width: 34rem;
+  margin-block-start: 0.9rem;
+  font-size: 1.125rem;
+}
+.share .actions {
+  margin-block-start: 1.5rem;
+}
+
+/* Canal do criador do site */
+.hub {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 3rem;
+  align-items: center;
+}
+.hub > img {
+  border-radius: 8px;
+}
+.badge {
+  width: 7.5rem;
+  height: auto;
+  margin-block-end: 1rem;
+}
+.hub h2 {
+  font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+}
+.hub p {
+  margin-block-start: 0.8rem;
+  font-size: 1.125rem;
+}
+.hub .actions {
+  margin-block-start: 1.5rem;
+}
+
+@media (max-width: 60rem) {
+  main > section + section {
+    margin-block-start: 3rem;
+  }
+  .hero {
+    padding-block: 1.75rem 1rem;
+  }
+  .hero::before {
+    background: linear-gradient(0deg, var(--page) 2%, #1e142999 40%, #1e1429a6);
+  }
+  .opening {
+    grid-template-columns: minmax(0, 1fr);
+    margin-block-end: 1.25rem;
+  }
+  .hub {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+  .mosaic {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mosaic > :first-child {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 10;
+  }
+  /* Tela estreita: a estrada desce ao lado das placas */
+  .path {
+    --road: 2.75rem;
+  }
+  .road {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 0;
+  }
+  .road::before {
+    inset: 0 auto 4.125rem 0;
+    width: var(--road);
+    height: auto;
+    border-start-start-radius: 6px;
+    border-start-end-radius: 6px;
+    background:
+      repeating-linear-gradient(0deg, #efe6f5 0 1.25rem, transparent 1.25rem 2.75rem) 50% 0 / 4px 100% no-repeat,
+      #2c2238;
+  }
+  .road li {
+    padding-inline-start: calc(var(--road) + 1.25rem);
+  }
+  .marker {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin: 0;
+    white-space: nowrap;
+  }
+  .marker b {
+    white-space: normal;
+  }
+  .marker::after {
+    inset: 50% 100% auto auto;
+    width: 1.25rem;
+    height: 5px;
+    translate: 0 -50%;
+  }
+  .next::before {
+    inset: -1.875rem auto -100vh 0;
+    width: var(--road);
+    height: auto;
+    border: 3px dashed var(--line);
+    border-block: 0;
+  }
+  .car {
+    display: none;
+  }
+}
+@media (max-width: 44rem) {
+  .badge {
+    width: 5.5rem;
+  }
+  .hero h1 {
+    font-size: 2.05rem;
+  }
+  .opening h1 + p {
+    margin-block-start: 0.5rem;
+    font-size: 1.0625rem;
+  }
+  .picker {
+    gap: 0;
+  }
+  .picker a {
+    padding-inline: 0.65rem;
+    font-size: 0.95rem;
+  }
+  .mosaic {
+    gap: 0.5rem;
+  }
+  .mosaic > :first-child h3 {
+    font-size: 1.5rem;
+  }
+  .mosaic > :not(:first-child) :is(h3, .by) {
+    font-size: 1rem;
+  }
+  .mosaic > :not(:first-child) :is(.by, .stats li:not(:nth-child(2))) {
+    display: none;
+  }
+  .mosaic .info,
+  .mosaic > :first-child .info {
+    padding: 0.8rem;
+  }
+  .share {
+    padding-block: 3rem;
+  }
+  .share::before {
+    background: #140c1dcc;
+  }
+  /* Cartão baixo: o nome sobe até o meio da foto, e o escurecido sobe junto */
+  .mosaic > :not(:first-child) .pic::after {
+    background: linear-gradient(0deg, #0f0817f2, #0f0817b8 62%, #0f081700);
+  }
+}

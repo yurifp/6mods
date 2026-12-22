@@ -8,6 +8,7 @@ import Layout from "../../../../layouts/Layout.astro";
 import { findBySlug, getGames, getTags } from "../../../../lib/catalog.ts";
 import { loadListing } from "../../../../lib/listing.ts";
 import { alternates, notFound } from "../../../../lib/request.ts";
+import { GAME_PHOTOS } from "../../../../site.ts";
 
 if (!localeFromPath(Astro.params.locale)) return notFound();
 const { locale, db } = Astro.locals;
@@ -25,7 +26,7 @@ const gameName = game.labels[locale].name;
 const names = { tag: tag.labels[locale].name, game: gameName };
 const title = m.tag_title(names, { locale });
 ---
-<Layout title={title} description={m.tag_description(names, { locale })} game={game.key}
+<Layout title={title} description={m.tag_description(names, { locale })} game={game.key} photo={GAME_PHOTOS[game.key]}
   paths={alternates((l) => urls.tag(l, game.labels[l].slug, tag.labels[l].slug))} noindex={data.noindex || data.items.length === 0} query={data.query}>
   <div class="wrap">
     <Hotbar game={game} slim />

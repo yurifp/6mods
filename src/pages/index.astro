@@ -1,6 +1,7 @@
 ---
 import { DEFAULT_LOCALE, LOCALES, negotiateLocale, urls } from "@6mods/core";
 import { m } from "@6mods/i18n";
+import Photo from "../components/Photo.astro";
 import { shield } from "../lib/icons.ts";
 import { cookieNames, localeFromCookie } from "../lib/request.ts";
 import { SITE } from "../site.ts";
@@ -32,6 +33,7 @@ const { origin } = locals;
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   </head>
   <body class="chooser">
+    <div class="backdrop"><Photo name="hero" sizes="50vw" eager /></div>
     <main class="wrap">
       <h1 class="logo"><Fragment set:html={shield} /><span aria-hidden="true">MODS</span><span class="sr">{SITE.name}</span></h1>
       <ul>

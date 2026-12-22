@@ -3,6 +3,7 @@ title: Como funciona o 6MODS
 description: O site mostra mods da comunidade e leva você a quem fez. Veja como enviar um.
 slug: como-funciona-o-6mods
 date: 2026-12-18
+cover: lookout
 ---
 
 O 6MODS reúne mods de GTA 6 e GTA 5 em um só lugar, em três idiomas. Cada página dá o crédito e leva ao criador.

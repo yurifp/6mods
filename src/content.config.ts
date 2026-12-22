@@ -25,6 +25,8 @@ export const collections = {
       /** Trecho do endereço, traduzido. */
       slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
       date: z.coerce.date(),
+      /** Foto em apps/web/public/photos. Só ilustra: nada do texto pode depender dela. */
+      cover: z.string().regex(/^[a-z0-9-]+$/),
       updated: z.coerce.date().optional(),
       sources: z.array(z.object({ name: z.string(), url: z.url({ protocol: /^https$/ }) })).default([]),
     }),

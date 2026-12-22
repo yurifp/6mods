@@ -154,6 +154,7 @@ export interface ModCard extends Omit<Mod, "descriptionHtml" | "installHtml"> {
   coverAlt: string | null;
   coverWidth: number | null;
   coverHeight: number | null;
+  version: string | null;
 }
 
 export interface Removed {

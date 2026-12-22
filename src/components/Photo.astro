@@ -1,0 +1,22 @@
+---
+import { imageVariants } from "@6mods/core";
+
+interface Props {
+  /** Pasta em public/photos. Todas têm 16 por 9. */
+  name: string;
+  /** Vazio quando a foto só dá clima e não diz nada que falte no texto. */
+  alt?: string;
+  lang?: string;
+  /** No celular, declare 85vw para foto de ponta a ponta: a versão de 960 já cobre telas densas. */
+  sizes: string;
+  eager?: boolean;
+  class?: string;
+}
+const { name, alt = "", lang, sizes, eager = false, class: className } = Astro.props;
+const key = `photos/${name}/l.webp`;
+const srcset = imageVariants(key, 1600)
+  .map((item) => `/${item.key} ${item.width}w`)
+  .join(", ");
+---
+<img class={className} src={`/${key}`} srcset={srcset} sizes={sizes} alt={alt} lang={lang} width="1600" height="900"
+  loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : undefined} decoding="async">

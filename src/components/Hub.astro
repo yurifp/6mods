@@ -1,0 +1,16 @@
+---
+import { m } from "@6mods/i18n";
+import { SITE } from "../site.ts";
+import Photo from "./Photo.astro";
+
+const options = { locale: Astro.locals.locale };
+---
+<section class="wrap hub">
+  <Photo name="hub" alt={m.hub_photo({}, options)} sizes="(max-width: 44rem) 85vw, (max-width: 60rem) 100vw, 46rem" />
+  <div>
+    <img class="badge" src="/photos/hub/logo.webp" alt="" width="320" height="320" loading="lazy" decoding="async">
+    <h2>{m.hub_title({}, options)}</h2>
+    <p>{m.hub_body({}, options)}</p>
+    <p class="actions"><a class="btn" href={SITE.channel.url} rel="noopener">{m.hub_action({}, options)}</a></p>
+  </div>
+</section>

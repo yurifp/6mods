@@ -1,10 +1,10 @@
 ---
 import type { Game, ModCard } from "@6mods/catalog";
 import { urls } from "@6mods/core";
-import { format, m } from "@6mods/i18n";
 import Compat from "./Compat.astro";
 import Cover from "./Cover.astro";
 import Creator from "./Creator.astro";
+import Stats from "./Stats.astro";
 
 interface Props {
   mod: ModCard;
@@ -17,25 +17,14 @@ const { mod, game, showGame = false, eager = false } = Astro.props;
 const { locale } = Astro.locals;
 const labels = game.labels[locale];
 const href = urls.mod(locale, labels.slug, mod.slug);
-const visits = game.hostingMode === "hosted" ? m.downloads_count : m.clicks_count;
-const rating = mod.ratingCount
-  ? m.rating_short(
-      { average: format.rating(locale, mod.ratingAvg), votes: format.number(locale, mod.ratingCount) },
-      { locale },
-    )
-  : m.rating_none({}, { locale });
 ---
 <li>
-  <Cover mod={mod} href={href} eager={eager} />
+  <Cover mod={mod} href={href} eager={eager} sizes="(max-width: 44rem) 8rem, 17rem" />
   <div class="mod">
     <h2><a href={href} lang={mod.originalLocale}>{mod.title}</a></h2>
     <Creator slug={mod.creatorSlug} name={mod.creatorName} original={mod.originalLocale} />
     <p class="sum" lang={mod.originalLocale}>{mod.summary}</p>
     <Compat label={mod.compatLabel} />
+    <div class="numbers">{showGame && <b>{labels.name}</b>}<Stats mod={mod} game={game} /></div>
   </div>
-  <p class="stats">
-    {showGame && <span>{labels.name}</span>}
-    <span>{visits({ count: mod.downloadsTotal, n: format.number(locale, mod.downloadsTotal) }, { locale })}</span>
-    <span>{rating}</span>
-  </p>
 </li>

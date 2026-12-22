@@ -1,21 +1,27 @@
 ---
 import { format } from "@6mods/i18n";
 import type { News } from "../lib/content.ts";
+import Photo from "./Photo.astro";
 
 interface Props {
   items: News[];
   level: 2 | 3;
+  /** A primeira notícia maior, ao lado das outras. */
+  featured?: boolean;
 }
-const { items, level } = Astro.props;
+const { items, level, featured = false } = Astro.props;
 const { locale } = Astro.locals;
 const Title = `h${level}` as "h2" | "h3";
 ---
-<ul class="news">
-  {items.map(({ entry, language, paths }) => (
+<ul class:list={["news", { featured }]}>
+  {items.map(({ entry, language, paths }, index) => (
     <li>
-      <Title><a href={paths[locale]} lang={language}>{entry.data.title}</a></Title>
-      <p lang={language}>{entry.data.description}</p>
-      <p class="when"><time datetime={entry.data.date.toISOString().slice(0, 10)}>{format.date(locale, entry.data.date.getTime())}</time></p>
+      <a class="pic" href={paths[locale]} tabindex="-1" aria-hidden="true"><Photo name={entry.data.cover} sizes={featured && index === 0 ? "(max-width: 44rem) 85vw, (max-width: 60rem) 100vw, 38rem" : "(max-width: 60rem) 40vw, 12rem"} /></a>
+      <div>
+        <Title><a href={paths[locale]} lang={language}>{entry.data.title}</a></Title>
+        <p class="sum" lang={language}>{entry.data.description}</p>
+        <p class="when"><time datetime={entry.data.date.toISOString().slice(0, 10)}>{format.date(locale, entry.data.date.getTime())}</time></p>
+      </div>
     </li>
   ))}
 </ul>

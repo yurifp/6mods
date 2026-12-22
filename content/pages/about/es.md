@@ -1,7 +1,7 @@
 ---
 title: Acerca de 6MODS
 description: Un catálogo comunitario de mods de GTA, hecho por fans, con interfaz de código abierto.
-updated: 2026-12-19
+updated: 2026-12-22
 ---
 
 6MODS muestra mods hechos por la comunidad, con crédito para quien los creó. El foco es GTA 6. GTA 5 también está aquí, y otros juegos pueden sumarse más adelante.
@@ -21,6 +21,8 @@ updated: 2026-12-19
 ## Quién lo mantiene
 
 6MODS es un proyecto independiente de fans, sin relación con ninguna editora de juegos. El código de la interfaz es libre, con licencia AGPL-3.0: cualquiera puede leerlo, mejorarlo o reutilizarlo.
+
+Quien mantiene el sitio también lleva [Cutscene Hub](https://www.youtube.com/@CutScene-Hub), un canal de YouTube que muestra mods de GTA en video, e hizo las capturas de GTA 6 y GTA 5 usadas en el diseño. Las demás fotos son de dominio público.
 
 ## Cómo ayudar
 

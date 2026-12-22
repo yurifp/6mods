@@ -24,6 +24,7 @@ const pages = [
   <div class="wrap">
     <div>
       <p>{m.footer_about({}, { locale })}</p>
+      <p><a href={SITE.channel.url} rel="noopener">{m.hub_footer({}, { locale })}</a></p>
       {SITE.repositoryUrl && <p><a href={SITE.repositoryUrl}>{m.source_code({}, { locale })}</a></p>}
     </div>
     <nav aria-labelledby="footer-games">

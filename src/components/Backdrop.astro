@@ -1,0 +1,11 @@
+---
+import Photo from "./Photo.astro";
+
+interface Props {
+  /** Pasta em public/photos. Jogo sem foto própria fica com o fundo liso. */
+  photo: string | undefined;
+}
+const { photo } = Astro.props;
+---
+{/* Foto atrás do começo da página. É só clima: some no fundo e não é lida. */}
+{photo && <div class="backdrop"><Photo name={photo} sizes="50vw" eager /></div>}

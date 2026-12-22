@@ -1,13 +1,16 @@
 ---
-import { searchMods } from "@6mods/catalog";
-import { localeFromPath, MAX_QUERY_LENGTH, urls } from "@6mods/core";
+import { listMods, searchMods } from "@6mods/catalog";
+import { filterParams, localeFromPath, MAX_QUERY_LENGTH, parseFilters, urls } from "@6mods/core";
 import { format, m } from "@6mods/i18n";
+import Hotbar from "../../components/Hotbar.astro";
 import MatureAsk from "../../components/MatureAsk.astro";
 import ModRow from "../../components/ModRow.astro";
+import ModTile from "../../components/ModTile.astro";
 import SearchForm from "../../components/SearchForm.astro";
 import Layout from "../../layouts/Layout.astro";
 import { getGames } from "../../lib/catalog.ts";
 import { alternates, notFound } from "../../lib/request.ts";
+import { SITE } from "../../site.ts";
 
 if (!localeFromPath(Astro.params.locale)) return notFound();
 const { locale, mature, db } = Astro.locals;
@@ -15,8 +18,13 @@ const options = { locale };
 const query = (Astro.url.searchParams.get("q") ?? "").trim().slice(0, MAX_QUERY_LENGTH);
 const [games, found] = await Promise.all([getGames(db), searchMods(db, query, mature)]);
 const count = found.items.length;
+// Sem nada para mostrar, a página oferece um caminho: as categorias e o que está em alta.
+const game = games.find((item) => item.key === SITE.featuredGame) ?? games[0];
+const filters = parseFilters(filterParams({ sort: "week" }));
+const popular =
+  count === 0 && game ? (await listMods(db, { scope: { gameId: game.id }, filters, mature, limit: 8 })).items : [];
 ---
-<Layout title={query || m.search_title({}, options)} description={m.search_title({}, options)} paths={alternates((l) => urls.search(l, query))} noindex showSearch={false}>
+<Layout title={query || m.search_title({}, options)} description={m.search_title({}, options)} paths={alternates((l) => urls.search(l, query))} noindex showSearch={false} photo="coast">
   <div class="wrap results">
     <h1>{m.search_title({}, options)}</h1>
     <SearchForm value={query} />
@@ -41,4 +49,13 @@ const count = found.items.length;
       </Fragment>
     )}
   </div>
+  {game && popular.length > 0 && (
+    <section class="instead">
+      <Hotbar game={game} />
+      <div class="wrap">
+        <div class="head"><h2>{m.popular({}, options)}</h2></div>
+        <ul class="tiles">{popular.map((mod) => <ModTile mod={mod} game={game} />)}</ul>
+      </div>
+    </section>
+  )}
 </Layout>

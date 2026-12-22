@@ -3,6 +3,7 @@ title: GTA 6 en PC, lo que se sabe hasta ahora
 description: No hay fecha oficial. Un reporte apunta a inicios de 2027, y ya hay descargas falsas con virus.
 slug: gta-6-en-pc
 date: 2026-12-19
+cover: skyline
 sources:
   - name: "GamesBeat: PC release slated for Q1 2027"
     url: https://gamesbeat.com/grand-theft-auto-vis-pc-release-is-slated-for-q1-2027/

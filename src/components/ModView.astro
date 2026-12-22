@@ -81,7 +81,7 @@ const sections = [
 <div class="modpage">
   <section class="media" aria-label={m.images({}, options)}>
     {cover ? (
-      <img src={cover.src} srcset={cover.srcset} sizes={cover.srcset && "(max-width: 60rem) 100vw, 49rem"} width={cover.width} height={cover.height}
+      <img src={cover.src} srcset={cover.srcset} sizes={cover.srcset && "(max-width: 44rem) 85vw, (max-width: 60rem) 100vw, 49rem"} width={cover.width} height={cover.height}
         alt={cover.alt} lang={lang} fetchpriority="high">
     ) : <NoCover category={category?.key} />}
     {pictures.length > 1 && (
@@ -117,7 +117,7 @@ const sections = [
     <slot name="reactions" />
     {mod.compatLabel === "unofficial_pc" ? (
       <div class="warning">
-        <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="10" y="10" width="36" height="36" rx="5" transform="rotate(45 28 28)" fill="#ffc61a" stroke="#05282e" stroke-width="3"/><path d="M28 16v15" stroke="#05282e" stroke-width="5" stroke-linecap="round"/><circle cx="28" cy="39" r="3.2" fill="#05282e"/></svg>
+        <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="10" y="10" width="36" height="36" rx="5" transform="rotate(45 28 28)" fill="#ffc233" stroke="#1d1028" stroke-width="3"/><path d="M28 16v15" stroke="#1d1028" stroke-width="5" stroke-linecap="round"/><circle cx="28" cy="39" r="3.2" fill="#1d1028"/></svg>
         <div><b>{m.compat_unofficial_pc({}, options)}</b><p>{m.warning_body({}, options)}</p></div>
       </div>
     ) : <Compat label={mod.compatLabel} />}

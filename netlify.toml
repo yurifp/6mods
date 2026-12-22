@@ -38,3 +38,8 @@ for = "/samples/*"
 [headers.values]
 Content-Security-Policy = "default-src 'none'; style-src 'unsafe-inline'; sandbox"
 Cache-Control = "public, max-age=86400"
+
+[[headers]]
+for = "/photos/*"
+[headers.values]
+Cache-Control = "public, max-age=86400"

@@ -88,6 +88,44 @@ if (panel && !CSS.supports("selector(::details-content)")) {
   sync();
 }
 
+// Abas dos populares. Sem script, cada uma é um link para a lista completa naquela ordem.
+for (const root of document.querySelectorAll("[data-tabs]")) {
+  const tabs = [...root.querySelectorAll<HTMLAnchorElement>("[data-panel]")];
+  const panelOf = (tab: HTMLElement) => document.getElementById(tab.dataset.panel ?? "");
+  const select = (tab: HTMLElement) => {
+    for (const item of tabs) {
+      const isOn = item === tab;
+      item.classList.toggle("on", isOn);
+      item.setAttribute("aria-selected", String(isOn));
+      item.tabIndex = isOn ? 0 : -1;
+      const panel = panelOf(item);
+      if (panel) panel.hidden = !isOn;
+    }
+  };
+  tabs[0]?.parentElement?.setAttribute("role", "tablist");
+  for (const [index, tab] of tabs.entries()) {
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-controls", tab.dataset.panel ?? "");
+    panelOf(tab)?.setAttribute("role", "tabpanel");
+    panelOf(tab)?.setAttribute("aria-labelledby", tab.id);
+    tab.addEventListener("click", (event) => {
+      // Ctrl, Shift ou botão do meio: a pessoa quer a lista em outra aba do navegador.
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      select(tab);
+    });
+    tab.addEventListener("keydown", (event) => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+      if (event.key === " ") event.preventDefault();
+      const next = event.key === " " ? tab : step && tabs[(index + step + tabs.length) % tabs.length];
+      if (!next) return;
+      select(next);
+      next.focus();
+    });
+  }
+  if (tabs[0]) select(tabs[0]);
+}
+
 // Galeria: a miniatura troca a imagem grande. Sem script, o link abre a imagem.
 const stage = $<HTMLImageElement>(".media > img");
 $(".thumbs")?.addEventListener("click", (event) => {

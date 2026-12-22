@@ -9,15 +9,16 @@ import "../styles/forms.css";
 
 interface Props {
   name: PageName;
+  photo?: string;
 }
-const { name } = Astro.props;
+const { name, photo } = Astro.props;
 const { locale } = Astro.locals;
 const options = { locale };
 const { entry, language } = await getPage(name, locale);
 const { Content } = await render(entry);
 const { title, description, updated, draft } = entry.data;
 ---
-<Layout title={title} description={description} paths={alternates((l) => urls.page(l, name))}>
+<Layout title={title} description={description} paths={alternates((l) => urls.page(l, name))} photo={photo}>
   <div class="wrap narrow">
     <h1 lang={language}>{title}</h1>
     {draft && <p class="note">{m.draft_notice({}, options)}</p>}

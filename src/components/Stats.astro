@@ -1,0 +1,40 @@
+---
+import type { Game, ModCard } from "@6mods/catalog";
+import { format, m } from "@6mods/i18n";
+import { statIcon } from "../lib/icons.ts";
+
+interface Props {
+  mod: Pick<ModCard, "version" | "ratingAvg" | "ratingCount" | "likesCount" | "downloadsTotal">;
+  game: Pick<Game, "hostingMode">;
+}
+const { mod, game } = Astro.props;
+const { locale } = Astro.locals;
+const options = { locale };
+const hosted = game.hostingMode === "hosted";
+const count = (value: number) => ({ count: value, n: format.number(locale, value) });
+const average = format.rating(locale, mod.ratingAvg);
+// O ícone é para bater o olho; o texto completo vai para o leitor de tela.
+const items = [
+  ...(mod.ratingCount
+    ? [
+        {
+          icon: "star",
+          text: average,
+          full: m.rating_short({ average, votes: format.number(locale, mod.ratingCount) }, options),
+        },
+      ]
+    : []),
+  { icon: "heart", text: format.number(locale, mod.likesCount), full: m.likes_count(count(mod.likesCount), options) },
+  {
+    icon: hosted ? "download" : "visit",
+    text: format.number(locale, mod.downloadsTotal),
+    full: (hosted ? m.downloads_count : m.clicks_count)(count(mod.downloadsTotal), options),
+  },
+];
+---
+<ul class="stats">
+  {mod.version && <li class="version"><span class="sr">{m.fact_version({}, options)} </span>{mod.version}</li>}
+  {items.map(({ icon, text, full }) => (
+    <li class={icon} title={full}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={statIcon[icon]} /><span aria-hidden="true">{text}</span><span class="sr">{full}</span></li>
+  ))}
+</ul>

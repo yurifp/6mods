@@ -7,7 +7,7 @@ interface Props {
   name: string;
   verified?: boolean;
   /** Idioma do texto do mod, mostrado quando é diferente do idioma da página. */
-  original?: string;
+  original?: string | undefined;
 }
 const { slug, name, verified, original } = Astro.props;
 const { locale } = Astro.locals;

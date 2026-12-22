@@ -1,84 +1,140 @@
 ---
 import { listMods } from "@6mods/catalog";
-import { localeFromPath, parseFilters, urls } from "@6mods/core";
+import { filterParams, localeFromPath, parseFilters, type Sort, urls } from "@6mods/core";
 import { format, m } from "@6mods/i18n";
-import Creator from "../../components/Creator.astro";
 import Hotbar from "../../components/Hotbar.astro";
+import Hub from "../../components/Hub.astro";
 import ModTile from "../../components/ModTile.astro";
 import NewsList from "../../components/NewsList.astro";
+import Photo from "../../components/Photo.astro";
 import SearchForm from "../../components/SearchForm.astro";
 import Layout from "../../layouts/Layout.astro";
-import { getGames } from "../../lib/catalog.ts";
+import { countMods, getGames } from "../../lib/catalog.ts";
 import { listNews } from "../../lib/content.ts";
 import { dailyMod } from "../../lib/daily.ts";
+import { signInPath } from "../../lib/gate.ts";
 import { alternates, notFound } from "../../lib/request.ts";
 import { SITE, TIMELINE } from "../../site.ts";
+import "../../styles/home.css";
 
 if (!localeFromPath(Astro.params.locale)) return notFound();
-const { locale, mature, db } = Astro.locals;
+const { locale, mature, db, user } = Astro.locals;
 const options = { locale };
 const games = await getGames(db);
 const game = games.find((item) => item.key === SITE.featuredGame) ?? games[0];
 if (!game) throw new Error("Nenhum jogo cadastrado");
-const { slug } = game.labels[locale];
-const list = (sort: string, limit: number) =>
-  listMods(db, { scope: { gameId: game.id }, filters: parseFilters(new URLSearchParams({ sort })), mature, limit });
-const [latest, week, daily] = await Promise.all([list("new", 5), list("week", 7), dailyMod(db, game.id)]);
-const news = (await listNews(locale)).slice(0, 3);
-const signs = [
-  { when: format.month(locale, TIMELINE.announced), what: m.timeline_announced({}, options), state: "past" },
-  { when: format.month(locale, TIMELINE.trailer), what: m.timeline_trailer({}, options), state: "past" },
-  { when: format.date(locale, TIMELINE.consoles), what: m.timeline_consoles({}, options) },
+const others = games.filter((item) => item !== game);
+
+const list = async (sort: Sort, limit: number, gameId = game.id) =>
+  (await listMods(db, { scope: { gameId }, filters: parseFilters(filterParams({ sort })), mature, limit })).items;
+const [latest, week, rating, top, daily, ...more] = await Promise.all([
+  list("new", 12),
+  list("week", 5),
+  list("rating", 5),
+  list("top", 5),
+  dailyMod(db, game.id),
+  ...others.map((item) => list("week", 4, item.id)),
+]);
+const news = (await listNews(locale)).slice(0, 5);
+
+const pathOf = (item: typeof game) => urls.game(locale, item.labels[locale].slug);
+const total = countMods(game.categories, mature);
+const popular = [
+  { sort: "week", name: m.popular_week({}, options), items: week },
+  { sort: "rating", name: m.popular_rating({}, options), items: rating },
+  { sort: "top", name: m.popular_top({}, options), items: top },
 ];
+const past = [
+  [TIMELINE.announced, m.timeline_announced],
+  [TIMELINE.trailer, m.timeline_trailer],
+  [TIMELINE.secondTrailer, m.timeline_second_trailer],
+  [TIMELINE.gameplay, m.timeline_gameplay],
+  [TIMELINE.launchTrailer, m.timeline_launch_trailer],
+  [TIMELINE.consoles, m.timeline_consoles],
+] as const;
 ---
 <Layout title={m.home_title({}, options)} description={m.home_description({}, options)} paths={alternates(urls.home)} defaultPath="/" showSearch={false}>
   <section class="hero">
-    <div class="wrap hero-text">
-      <h1>{m.home_title({}, options)}</h1>
-      <SearchForm />
-    </div>
-    <div class="wrap">
-      <h2 class="sr">{m.timeline_title({}, options)}</h2>
-      <ol class="bridge">
-        {signs.map(({ when, what, state }) => <li class={state}><p class="marker">{when}<b>{what}</b></p></li>)}
-        <li class="now">
-          <p class="marker">{format.month(locale, Date.now())}<b>{m.timeline_today({}, options)}</b></p>
-          <svg class="car" viewBox="0 0 250 80" aria-hidden="true"><path d="M4 46q0-14 16-16l34-5 26-19q4-3 10-3h62q7 0 11 5l20 20 44 5q13 2 13 14v9q0 5-6 5H10q-6 0-6-6z" fill="#d0351f"/><path d="M66 25l19-14h28v14zM121 11h30l14 14h-44z" fill="#bfe9e4"/><circle cx="56" cy="61" r="17" fill="#05282e"/><circle cx="56" cy="61" r="7" fill="#fff"/><circle cx="190" cy="61" r="17" fill="#05282e"/><circle cx="190" cy="61" r="7" fill="#fff"/></svg>
-        </li>
-        <li class="next"><p class="marker">{m.timeline_no_date({}, options)}<b>{m.timeline_pc({}, options)}</b></p></li>
-      </ol>
-    </div>
-  </section>
-  <Hotbar game={game} />
-  <div class="wrap split">
-    <section>
-      <div class="head"><h2>{m.just_added({}, options)}</h2><a href={urls.game(locale, slug)}>{m.see_all({}, options)}</a></div>
-      <ul class="grid">{latest.items.map((mod, index) => <ModTile mod={mod} game={slug} lead={index === 0} />)}</ul>
-    </section>
-    <div class="side">
+    <Photo name="hero" sizes="(max-width: 44rem) 85vw, 100vw" eager />
+    <div class="wrap opening">
+      <div>
+        <h1>{m.home_title({}, options)}</h1>
+        <p>{m.mods_count({ count: total, n: format.number(locale, total) }, options)}</p>
+        <SearchForm />
+      </div>
       {daily && (
-        <section>
-          <div class="head"><h2>{m.daily_title({}, options)}</h2></div>
-          <ul class="daily"><ModTile mod={daily} game={slug} /></ul>
+        <section class="today">
+          <h2>{m.daily_title({}, options)}</h2>
+          <ul><ModTile mod={daily} game={game} look="poster" sizes="(max-width: 44rem) 85vw, (max-width: 60rem) 100vw, 27rem" eager /></ul>
         </section>
       )}
-      <section>
-        <div class="head"><h2>{m.top_of_week({}, options)}</h2></div>
-        <ol class="rank">
-          {week.items.map((mod) => (
-            <li>
-              <div>
-                <h3><a href={urls.mod(locale, slug, mod.slug)} lang={mod.originalLocale}>{mod.title}</a>{mod.contentRating === "mature" && <b class="r18">18+</b>}</h3>
-                <Creator slug={mod.creatorSlug} name={mod.creatorName} />
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
     </div>
-  </div>
-  <section class="wrap latest">
+    <Hotbar game={game} />
+  </section>
+
+  <section class="wrap popular" data-tabs>
+    <div class="head">
+      <h2 id="popular">{m.popular({}, options)}</h2>
+      <div class="picker" aria-labelledby="popular">
+        {popular.map(({ sort, name }, index) => (
+          <a href={`${pathOf(game)}?sort=${sort}`} rel="nofollow" id={`tab-${sort}`} data-panel={`popular-${sort}`} class:list={{ on: index === 0 }}>{name}</a>
+        ))}
+      </div>
+    </div>
+    {popular.map(({ sort, items }, index) => (
+      <div id={`popular-${sort}`} hidden={index > 0}>
+        <ol class="mosaic">
+          {items.map((mod, place) => <ModTile mod={mod} game={game} look="poster" sizes={place === 0 ? "(max-width: 44rem) 85vw, (max-width: 60rem) 100vw, 38rem" : "(max-width: 60rem) 45vw, 19rem"} />)}
+        </ol>
+      </div>
+    ))}
+  </section>
+
+  <section class="path">
+    <div class="wrap head">
+      <h2>{m.timeline_title({}, options)}</h2>
+      <p>{m.timeline_status({}, options)} <a href={urls.page(locale, "news")}>{m.timeline_more({}, options)}</a></p>
+    </div>
+    <ol class="wrap road">
+      {past.map(([time, text], index) => (
+        <li><p class="marker">{index === past.length - 1 ? format.date(locale, time) : format.month(locale, time)}<b>{text({}, options)}</b></p></li>
+      ))}
+      <li class="now">
+        <p class="marker">{format.month(locale, Date.now())}<b>{m.timeline_today({}, options)}</b></p>
+        <svg class="car" viewBox="0 0 250 80" aria-hidden="true"><path d="M4 46q0-14 16-16l34-5 26-19q4-3 10-3h62q7 0 11 5l20 20 44 5q13 2 13 14v9q0 5-6 5H10q-6 0-6-6z" fill="#d92b45"/><path d="M66 25l19-14h28v14zM121 11h30l14 14h-44z" fill="#e6d6ff"/><path d="M232 34l10 2q4 1 4 6h-14z" fill="#ffe9a8"/><circle cx="56" cy="61" r="17" fill="#1d1028"/><circle cx="56" cy="61" r="7" fill="#fff"/><circle cx="190" cy="61" r="17" fill="#1d1028"/><circle cx="190" cy="61" r="7" fill="#fff"/></svg>
+      </li>
+      <li class="next"><p class="marker">{m.timeline_no_date({}, options)}<b>{m.timeline_pc({}, options)}</b></p></li>
+    </ol>
+  </section>
+
+  <section class="wrap">
+    <div class="head"><h2>{m.just_added({}, options)}</h2><a href={pathOf(game)}>{m.see_all({}, options)}</a></div>
+    <ul class="tiles">{latest.map((mod) => <ModTile mod={mod} game={game} />)}</ul>
+  </section>
+
+  <section class="share">
+    <Photo name="share" sizes="(max-width: 44rem) 85vw, 100vw" />
+    <div class="wrap">
+      <h2>{m.share_title({}, options)}</h2>
+      <p>{m.share_body({}, options)}</p>
+      <p class="actions">
+        <a class="btn" href={urls.page(locale, "submit")}>{m.submit_mod({}, options)}</a>
+        {!user && <a class="btn quiet" href={signInPath(locale, urls.home(locale))}>{m.sign_up({}, options)}</a>}
+      </p>
+    </div>
+  </section>
+
+  {others.map((item, index) => (
+    <section class="wrap">
+      <div class="head"><h2>{m.game_title({ game: item.labels[locale].name }, options)}</h2><a href={pathOf(item)}>{m.see_all({}, options)}</a></div>
+      <ul class="tiles">{more[index]?.map((mod) => <ModTile mod={mod} game={item} />)}</ul>
+    </section>
+  ))}
+
+  <Hub />
+
+  <section class="wrap">
     <div class="head"><h2>{m.news({}, options)}</h2><a href={urls.page(locale, "news")}>{m.see_all_news({}, options)}</a></div>
-    <NewsList items={news} level={3} />
+    <NewsList items={news} level={3} featured />
   </section>
 </Layout>

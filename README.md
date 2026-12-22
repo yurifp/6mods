@@ -43,6 +43,6 @@ Game files, leaked builds or links to them.
 
 ## License
 
-Code: [AGPL-3.0-or-later](LICENSE). Mods belong to their creators.
+Code: [AGPL-3.0-or-later](LICENSE). Mods belong to their creators. The images are not covered by these licenses: see the [credits](public/photos/CREDITS.md).
 
 6MODS is an independent fan project. It is not affiliated with or endorsed by any game publisher. Game names are trademarks of their owners.

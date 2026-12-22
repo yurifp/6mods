@@ -27,6 +27,7 @@ const language = LOCALES.find((item) => item.code === locale);
       {menu(locale).map(({ key, slug, name }) => (
         <a href={urls.game(locale, slug)} aria-current={key === game ? "true" : undefined}>{name}</a>
       ))}
+      <a href={urls.page(locale, "news")} aria-current={back.startsWith(urls.page(locale, "news")) ? "true" : undefined}>{m.news({}, { locale })}</a>
     </nav>
     <div class="tools">
       {showSearch && (

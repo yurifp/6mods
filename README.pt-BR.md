@@ -43,6 +43,6 @@ Arquivo de jogo, build vazado ou link para eles.
 
 ## Licença
 
-Código: [AGPL-3.0-or-later](LICENSE). Os mods são dos criadores.
+Código: [AGPL-3.0-or-later](LICENSE). Os mods são dos criadores. As imagens não entram nessas licenças: veja os [créditos](public/photos/CREDITS.md).
 
 6MODS é um projeto independente de fãs, sem ligação com nenhuma editora de jogos nem aprovação delas. Nomes de jogos são marcas dos respectivos donos.

@@ -22,7 +22,7 @@ export const LOG_SIZE = 50;
 export const loadGames = async (db: Db) => db.games;
 export const loadTags = async (db: Db) => db.tags;
 
-export function toCard({ mod, creator, images: [cover] }: ModPage): ModCard {
+export function toCard({ mod, creator, images: [cover], versions: [latest] }: ModPage): ModCard {
   const { descriptionHtml, installHtml, ...summary } = mod;
   return {
     ...summary,
@@ -32,6 +32,7 @@ export function toCard({ mod, creator, images: [cover] }: ModPage): ModCard {
     coverAlt: cover?.alt ?? null,
     coverWidth: cover?.width ?? null,
     coverHeight: cover?.height ?? null,
+    version: latest?.version.version ?? null,
   };
 }
 

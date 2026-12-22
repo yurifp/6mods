@@ -5,7 +5,6 @@ import NewsList from "../../../components/NewsList.astro";
 import Layout from "../../../layouts/Layout.astro";
 import { listNews, localeParams } from "../../../lib/content.ts";
 import { alternates } from "../../../lib/request.ts";
-import "../../../styles/forms.css";
 
 export const prerender = true;
 export const getStaticPaths = localeParams;
@@ -14,8 +13,8 @@ const { locale } = Astro.locals;
 const options = { locale };
 ---
 <Layout title={m.news({}, options)} description={m.news_description({}, options)} paths={alternates((l) => urls.page(l, "news"))}>
-  <div class="wrap narrow">
+  <div class="wrap index">
     <h1>{m.news({}, options)}</h1>
-    <NewsList items={await listNews(locale)} level={2} />
+    <NewsList items={await listNews(locale)} level={2} featured />
   </div>
 </Layout>

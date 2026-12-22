@@ -12,7 +12,7 @@ const { page } = Astro.props;
 const { locale } = Astro.locals;
 const options = { locale };
 ---
-<Layout title={m.soon_title({}, options)} description={m.soon_body({}, options)} paths={alternates((l) => urls.page(l, page))} noindex>
+<Layout title={m.soon_title({}, options)} description={m.soon_body({}, options)} paths={alternates((l) => urls.page(l, page))} noindex photo="hero">
   <div class="wrap message">
     <h1>{m.soon_title({}, options)}</h1>
     <p>{m.soon_body({}, options)}</p>

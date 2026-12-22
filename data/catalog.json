@@ -845,16 +845,16 @@
       },
       "images": [
         {
-          "bucketKey": "samples/airboat.svg",
-          "alt": "Aerobarco no pântano",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/airboat/l.webp",
+          "alt": "Aerobarco em um canal do pântano ao anoitecer",
+          "width": 1600,
+          "height": 900
         },
         {
-          "bucketKey": "samples/pier.svg",
-          "alt": "Píer iluminado à noite",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/swamp/l.webp",
+          "alt": "Homem na água de um pântano, entre capim alto e árvores",
+          "width": 1600,
+          "height": 900
         }
       ],
       "credits": [
@@ -929,10 +929,10 @@
       },
       "images": [
         {
-          "bucketKey": "samples/pier.svg",
-          "alt": "Píer iluminado à noite",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/tiki-dock/l.webp",
+          "alt": "Lancha amarrada a um bar de palha sobre a água, sob um céu rosa",
+          "width": 1600,
+          "height": 900
         }
       ],
       "credits": [],
@@ -998,16 +998,16 @@
       },
       "images": [
         {
-          "bucketKey": "samples/pier.svg",
-          "alt": "Pier lit up at night",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/port/l.webp",
+          "alt": "Large ship docked beside a terminal, with sun reflected on the wet ground",
+          "width": 1600,
+          "height": 900
         },
         {
-          "bucketKey": "samples/mapa.svg",
-          "alt": "Map with roads, islands and a pin",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/map/l.webp",
+          "alt": "Marina and coastline seen from above",
+          "width": 1600,
+          "height": 900
         }
       ],
       "credits": [],
@@ -1105,16 +1105,16 @@
       },
       "images": [
         {
-          "bucketKey": "samples/chuva.svg",
-          "alt": "Palmeiras curvadas pelo vento em rua alagada",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/storm/l.webp",
+          "alt": "Homem encharcado em uma avenida vazia, debaixo de chuva",
+          "width": 1600,
+          "height": 900
         },
         {
-          "bucketKey": "samples/pier.svg",
-          "alt": "Píer iluminado à noite",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/cable-bridge/l.webp",
+          "alt": "Ponte estaiada sobre o rio, vista por um homem na margem",
+          "width": 1600,
+          "height": 900
         }
       ],
       "credits": [],
@@ -1195,16 +1195,16 @@
       },
       "images": [
         {
-          "bucketKey": "samples/pier.svg",
-          "alt": "Muelle iluminado de noche",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/pier/l.webp",
+          "alt": "Muelle largo de madera que cruza la playa al atardecer, visto desde arriba",
+          "width": 1600,
+          "height": 900
         },
         {
-          "bucketKey": "samples/mapa.svg",
-          "alt": "Mapa con carreteras, islas y un marcador",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/boat/l.webp",
+          "alt": "Lancha con dos personas en agua verde y clara, con un puente largo al fondo",
+          "width": 1600,
+          "height": 900
         }
       ],
       "credits": [],
@@ -1285,10 +1285,10 @@
       },
       "images": [
         {
-          "bucketKey": "samples/chuva.svg",
-          "alt": "Palmeras dobladas por el viento en una calle inundada",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/umbrellas/l.webp",
+          "alt": "Sombrillas de colores sobre las mesas junto a un río",
+          "width": 1600,
+          "height": 900
         }
       ],
       "credits": [],
@@ -1361,16 +1361,16 @@
       },
       "images": [
         {
-          "bucketKey": "samples/airboat.svg",
-          "alt": "Aerobarco no pântano",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/deck/l.webp",
+          "alt": "Homem em um deck de madeira na baía, com churrasqueira e cooler",
+          "width": 1600,
+          "height": 900
         },
         {
-          "bucketKey": "samples/pier.svg",
-          "alt": "Píer iluminado à noite",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/tiki-dock/l.webp",
+          "alt": "Lancha amarrada a um bar de palha sobre a água, sob um céu rosa",
+          "width": 1600,
+          "height": 900
         }
       ],
       "credits": [],
@@ -1436,16 +1436,16 @@
       },
       "images": [
         {
-          "bucketKey": "samples/seda.svg",
-          "alt": "Boxy sedan in front of a building with palm trees",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/rust/l.webp",
+          "alt": "Light blue car eaten by rust, parked on the grass",
+          "width": 1600,
+          "height": 900
         },
         {
-          "bucketKey": "samples/pier.svg",
-          "alt": "Pier lit up at night",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/sedan/l.webp",
+          "alt": "Old red car with a vinyl roof on a misty road in the morning",
+          "width": 1600,
+          "height": 900
         }
       ],
       "credits": [],
@@ -1519,16 +1519,16 @@
       },
       "images": [
         {
-          "bucketKey": "samples/batida.svg",
-          "alt": "Carro batido em um poste",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/crash/l.webp",
+          "alt": "Buggy vermelho saindo de perto de um campo em chamas, à noite",
+          "width": 1600,
+          "height": 900
         },
         {
-          "bucketKey": "samples/seda.svg",
-          "alt": "Sedã quadrado em frente a um prédio com palmeiras",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/sedan/l.webp",
+          "alt": "Carro vermelho antigo com teto de vinil em uma estrada com neblina, de manhã",
+          "width": 1600,
+          "height": 900
         }
       ],
       "credits": [],
@@ -1609,16 +1609,16 @@
       },
       "images": [
         {
-          "bucketKey": "samples/airboat.svg",
-          "alt": "Airboat in the swamp",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/swamp/l.webp",
+          "alt": "Man in swamp water, with tall grass and trees around",
+          "width": 1600,
+          "height": 900
         },
         {
-          "bucketKey": "samples/radio.svg",
-          "alt": "Radio with antenna and sound waves",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/airboat/l.webp",
+          "alt": "Airboat crossing a marsh channel at dusk",
+          "width": 1600,
+          "height": 900
         }
       ],
       "credits": [],
@@ -1684,10 +1684,10 @@
       },
       "images": [
         {
-          "bucketKey": "samples/mapa.svg",
-          "alt": "Mapa com estradas, ilhas e um alfinete",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/map/l.webp",
+          "alt": "Marina e litoral vistos do alto",
+          "width": 1600,
+          "height": 900
         }
       ],
       "credits": [],
@@ -1768,16 +1768,10 @@
       },
       "images": [
         {
-          "bucketKey": "samples/ponte.svg",
-          "alt": "Open drawbridge with a sailboat passing",
-          "width": 640,
-          "height": 360
-        },
-        {
-          "bucketKey": "samples/mapa.svg",
-          "alt": "Map with roads, islands and a pin",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/bottles/l.webp",
+          "alt": "Shelf with old glass bottles in brown, blue and clear glass",
+          "width": 1600,
+          "height": 900
         }
       ],
       "credits": [],
@@ -1850,16 +1844,16 @@
       },
       "images": [
         {
-          "bucketKey": "samples/farol.svg",
-          "alt": "Estrada à noite iluminada por faróis",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/headlights/l.webp",
+          "alt": "Carro vermelho com os faróis acesos na beira de uma rodovia, no pôr do sol",
+          "width": 1600,
+          "height": 900
         },
         {
-          "bucketKey": "samples/turno.svg",
-          "alt": "Lanchonete iluminada à noite",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/causeway/l.webp",
+          "alt": "Ponte longa e iluminada sobre a baía, sob um céu roxo",
+          "width": 1600,
+          "height": 900
         }
       ],
       "credits": [],
@@ -1933,34 +1927,34 @@
       },
       "images": [
         {
-          "bucketKey": "samples/ponte.svg",
-          "alt": "Ponte levadiça aberta com um veleiro passando",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/cable-bridge/l.webp",
+          "alt": "Ponte estaiada sobre o rio, vista por um homem na margem",
+          "width": 1600,
+          "height": 900
         },
         {
-          "bucketKey": "samples/mapa.svg",
-          "alt": "Mapa com estradas, ilhas e um alfinete",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/map/l.webp",
+          "alt": "Marina e litoral vistos do alto",
+          "width": 1600,
+          "height": 900
         },
         {
-          "bucketKey": "samples/chuva.svg",
-          "alt": "Palmeiras curvadas pelo vento em rua alagada",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/storm/l.webp",
+          "alt": "Homem encharcado em uma avenida vazia, debaixo de chuva",
+          "width": 1600,
+          "height": 900
         },
         {
-          "bucketKey": "samples/farol.svg",
-          "alt": "Estrada à noite iluminada por faróis",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/headlights/l.webp",
+          "alt": "Carro vermelho com os faróis acesos na beira de uma rodovia, no pôr do sol",
+          "width": 1600,
+          "height": 900
         },
         {
-          "bucketKey": "samples/seda.svg",
-          "alt": "Sedã quadrado em frente a um prédio com palmeiras",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/sedan/l.webp",
+          "alt": "Carro vermelho antigo com teto de vinil em uma estrada com neblina, de manhã",
+          "width": 1600,
+          "height": 900
         }
       ],
       "credits": [
@@ -2216,16 +2210,16 @@
       },
       "images": [
         {
-          "bucketKey": "samples/farol.svg",
-          "alt": "Carretera de noche iluminada por faros",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/flare/l.webp",
+          "alt": "Luz roja en una torre sobre la bahía, de noche",
+          "width": 1600,
+          "height": 900
         },
         {
-          "bucketKey": "samples/pier.svg",
-          "alt": "Muelle iluminado de noche",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/lighthouse/l.webp",
+          "alt": "Faro blanco con la punta negra, detrás de unas palmeras",
+          "width": 1600,
+          "height": 900
         }
       ],
       "credits": [],
@@ -2298,16 +2292,16 @@
       },
       "images": [
         {
-          "bucketKey": "samples/radio.svg",
-          "alt": "Rádio com antena e ondas",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/boat/l.webp",
+          "alt": "Lancha com duas pessoas em água verde e clara, com uma ponte longa ao fundo",
+          "width": 1600,
+          "height": 900
         },
         {
-          "bucketKey": "samples/pier.svg",
-          "alt": "Píer iluminado à noite",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/radio/l.webp",
+          "alt": "Fileira de jukeboxes antigas acesas em uma sala escura",
+          "width": 1600,
+          "height": 900
         }
       ],
       "credits": [
@@ -2423,10 +2417,10 @@
       },
       "images": [
         {
-          "bucketKey": "samples/chuva.svg",
-          "alt": "Palm trees bent by the wind on a flooded street",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/clouds/l.webp",
+          "alt": "Heavy dark cloud over the bay at sunset",
+          "width": 1600,
+          "height": 900
         }
       ],
       "credits": [],
@@ -2506,16 +2500,16 @@
       },
       "images": [
         {
-          "bucketKey": "samples/camera.svg",
-          "alt": "Visor de câmera com palmeira e sol",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/crane/l.webp",
+          "alt": "Homem no alto de um guindaste, com a cidade iluminada lá embaixo",
+          "width": 1600,
+          "height": 900
         },
         {
-          "bucketKey": "samples/ponte.svg",
-          "alt": "Ponte levadiça aberta com um veleiro passando",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/night-city/l.webp",
+          "alt": "Homem em um terraço olhando prédios iluminados e uma roda-gigante, à noite",
+          "width": 1600,
+          "height": 900
         }
       ],
       "credits": [],
@@ -2603,16 +2597,16 @@
       },
       "images": [
         {
-          "bucketKey": "samples/batida.svg",
-          "alt": "Auto chocado contra un poste",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/garage/l.webp",
+          "alt": "Hombre en un taller pequeño, mirando un auto rojo con luz azul por debajo",
+          "width": 1600,
+          "height": 900
         },
         {
-          "bucketKey": "samples/turno.svg",
-          "alt": "Cafetería iluminada de noche",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/crash/l.webp",
+          "alt": "Buggy rojo alejándose de un campo en llamas, de noche",
+          "width": 1600,
+          "height": 900
         }
       ],
       "credits": [],
@@ -2678,16 +2672,16 @@
       },
       "images": [
         {
-          "bucketKey": "samples/seda.svg",
-          "alt": "Sedã quadrado em frente a um prédio com palmeiras",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/sedan/l.webp",
+          "alt": "Carro vermelho antigo com teto de vinil em uma estrada com neblina, de manhã",
+          "width": 1600,
+          "height": 900
         },
         {
-          "bucketKey": "samples/farol.svg",
-          "alt": "Estrada à noite iluminada por faróis",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/convertible/l.webp",
+          "alt": "Conversível cinza em uma estrada de duas pistas perto do mar",
+          "width": 1600,
+          "height": 900
         }
       ],
       "credits": [],
@@ -2761,16 +2755,16 @@
       },
       "images": [
         {
-          "bucketKey": "samples/camera.svg",
-          "alt": "Camera viewfinder with a palm tree and the sun",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/convertible/l.webp",
+          "alt": "Gray convertible on a two-lane road by the sea",
+          "width": 1600,
+          "height": 900
         },
         {
-          "bucketKey": "samples/turno.svg",
-          "alt": "Diner lit up at night",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/porch/l.webp",
+          "alt": "Man on a porch facing the bay under a pink and purple sky",
+          "width": 1600,
+          "height": 900
         }
       ],
       "credits": [],
@@ -2858,10 +2852,10 @@
       },
       "images": [
         {
-          "bucketKey": "samples/radio.svg",
-          "alt": "Radio con antena y ondas",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/marquee/l.webp",
+          "alt": "Marquesina de cine con letras grandes de neón",
+          "width": 1600,
+          "height": 900
         }
       ],
       "credits": [],
@@ -2949,10 +2943,10 @@
       },
       "images": [
         {
-          "bucketKey": "samples/turno.svg",
-          "alt": "Lanchonete iluminada à noite",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/tram/l.webp",
+          "alt": "Bonde antigo e verde em uma avenida",
+          "width": 1600,
+          "height": 900
         }
       ],
       "credits": [],
@@ -3025,16 +3019,16 @@
       },
       "images": [
         {
-          "bucketKey": "samples/turno.svg",
-          "alt": "Lanchonete iluminada à noite",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/hotel/l.webp",
+          "alt": "Casal abraçado ao lado de um carro antigo amarelo e branco, sob um letreiro de neon rosa",
+          "width": 1600,
+          "height": 900
         },
         {
-          "bucketKey": "samples/chuva.svg",
-          "alt": "Palmeiras curvadas pelo vento em rua alagada",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/night-city/l.webp",
+          "alt": "Homem em um terraço olhando prédios iluminados e uma roda-gigante, à noite",
+          "width": 1600,
+          "height": 900
         }
       ],
       "credits": [],
@@ -3130,16 +3124,16 @@
       },
       "images": [
         {
-          "bucketKey": "samples/camera.svg",
-          "alt": "Visor de câmera com palmeira e sol",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/porch/l.webp",
+          "alt": "Homem em uma varanda de frente para a baía, sob um céu rosa e roxo",
+          "width": 1600,
+          "height": 900
         },
         {
-          "bucketKey": "samples/farol.svg",
-          "alt": "Estrada à noite iluminada por faróis",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/clouds/l.webp",
+          "alt": "Nuvem escura e pesada sobre a baía no pôr do sol",
+          "width": 1600,
+          "height": 900
         }
       ],
       "credits": [],
@@ -3212,16 +3206,16 @@
       },
       "images": [
         {
-          "bucketKey": "samples/farol.svg",
-          "alt": "Road at night lit by headlights",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/shirt/l.webp",
+          "alt": "Man in a flowered shirt facing the beach at dusk",
+          "width": 1600,
+          "height": 900
         },
         {
-          "bucketKey": "samples/pier.svg",
-          "alt": "Pier lit up at night",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/deck/l.webp",
+          "alt": "Man on a wooden deck by the bay, with a grill and a cooler",
+          "width": 1600,
+          "height": 900
         }
       ],
       "credits": [],
@@ -3295,16 +3289,16 @@
       },
       "images": [
         {
-          "bucketKey": "samples/turno.svg",
-          "alt": "Cafetería iluminada de noche",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/signs/l.webp",
+          "alt": "Nombre de un restaurante pintado a mano en una pared azul y rugosa",
+          "width": 1600,
+          "height": 900
         },
         {
-          "bucketKey": "samples/ponte.svg",
-          "alt": "Puente levadizo abierto con un velero pasando",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/neon/l.webp",
+          "alt": "Tubos curvos de neón en rosa, azul y amarillo",
+          "width": 1600,
+          "height": 900
         }
       ],
       "credits": [
@@ -3404,16 +3398,16 @@
       },
       "images": [
         {
-          "bucketKey": "samples/turno.svg",
-          "alt": "Diner lit up at night",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/flamingos/l.webp",
+          "alt": "Flamingos on the edge of a lagoon with palm trees",
+          "width": 1600,
+          "height": 900
         },
         {
-          "bucketKey": "samples/seda.svg",
-          "alt": "Boxy sedan in front of a building with palm trees",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/motel/l.webp",
+          "alt": "Motel pool with lounge chairs under a clear sky",
+          "width": 1600,
+          "height": 900
         }
       ],
       "credits": [],
@@ -3487,10 +3481,10 @@
       },
       "images": [
         {
-          "bucketKey": "samples/mapa.svg",
-          "alt": "Map with roads, islands and a pin",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/desk/l.webp",
+          "alt": "Old desk covered in papers and open books",
+          "width": 1600,
+          "height": 900
         }
       ],
       "credits": [],
@@ -3571,16 +3565,16 @@
       },
       "images": [
         {
-          "bucketKey": "samples/radio.svg",
-          "alt": "Rádio com antena e ondas",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/fin/l.webp",
+          "alt": "Rabo de peixe e lanternas redondas de um carro antigo branco",
+          "width": 1600,
+          "height": 900
         },
         {
-          "bucketKey": "samples/seda.svg",
-          "alt": "Sedã quadrado em frente a um prédio com palmeiras",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/radio/l.webp",
+          "alt": "Fileira de jukeboxes antigas acesas em uma sala escura",
+          "width": 1600,
+          "height": 900
         }
       ],
       "credits": [],
@@ -3656,16 +3650,10 @@
       },
       "images": [
         {
-          "bucketKey": "samples/seda.svg",
-          "alt": "Sedán cuadrado frente a un edificio con palmeras",
-          "width": 640,
-          "height": 360
-        },
-        {
-          "bucketKey": "samples/turno.svg",
-          "alt": "Cafetería iluminada de noche",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/taxi/l.webp",
+          "alt": "Taxi amarillo y redondo de tres ruedas, con una franja a cuadros",
+          "width": 1600,
+          "height": 900
         }
       ],
       "credits": [],
@@ -3741,10 +3729,10 @@
       },
       "images": [
         {
-          "bucketKey": "samples/ponte.svg",
-          "alt": "Open drawbridge with a sailboat passing",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/ferris/l.webp",
+          "alt": "Ferris wheel against a cloudy sky",
+          "width": 1600,
+          "height": 900
         }
       ],
       "credits": [],
@@ -3827,16 +3815,16 @@
       },
       "images": [
         {
-          "bucketKey": "samples/turno.svg",
-          "alt": "Lanchonete iluminada à noite",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/market/l.webp",
+          "alt": "Caixas de maçãs, cerejas e pimentões em uma feira de rua",
+          "width": 1600,
+          "height": 900
         },
         {
-          "bucketKey": "samples/mapa.svg",
-          "alt": "Mapa com estradas, ilhas e um alfinete",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/signs/l.webp",
+          "alt": "Nome de restaurante pintado à mão em uma parede azul e áspera",
+          "width": 1600,
+          "height": 900
         }
       ],
       "credits": [],
@@ -3937,10 +3925,16 @@
       },
       "images": [
         {
-          "bucketKey": "samples/farol.svg",
-          "alt": "Carretera de noche iluminada por faros",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/lamps/l.webp",
+          "alt": "Puente con farolas de globo contra un cielo azul intenso",
+          "width": 1600,
+          "height": 900
+        },
+        {
+          "bucketKey": "samples/causeway/l.webp",
+          "alt": "Puente largo e iluminado sobre la bahía, bajo un cielo violeta",
+          "width": 1600,
+          "height": 900
         }
       ],
       "credits": [],
@@ -4016,10 +4010,16 @@
       },
       "images": [
         {
-          "bucketKey": "samples/turno.svg",
-          "alt": "Diner lit up at night",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/bakery/l.webp",
+          "alt": "Rows of small pies, two of them topped with chocolate",
+          "width": 1600,
+          "height": 900
+        },
+        {
+          "bucketKey": "samples/diner/l.webp",
+          "alt": "Empty diner with a long counter, stools and a checkered floor",
+          "width": 1600,
+          "height": 900
         }
       ],
       "credits": [],
@@ -4127,16 +4127,16 @@
       },
       "images": [
         {
-          "bucketKey": "samples/pier.svg",
-          "alt": "Pier lit up at night",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/ferry/l.webp",
+          "alt": "Small car ferry docked on a wide river",
+          "width": 1600,
+          "height": 900
         },
         {
-          "bucketKey": "samples/ponte.svg",
-          "alt": "Open drawbridge with a sailboat passing",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/bridge/l.webp",
+          "alt": "Drawbridge with a small control house, reflected in the river at dusk",
+          "width": 1600,
+          "height": 900
         }
       ],
       "credits": [],
@@ -4230,10 +4230,10 @@
       },
       "images": [
         {
-          "bucketKey": "samples/farol.svg",
-          "alt": "Estrada à noite iluminada por faróis",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/mailboxes/l.webp",
+          "alt": "Fila longa e torta de caixas de correio na beira de uma estrada de terra",
+          "width": 1600,
+          "height": 900
         }
       ],
       "credits": [],
@@ -4309,16 +4309,16 @@
       },
       "images": [
         {
-          "bucketKey": "samples/mapa.svg",
-          "alt": "Map with roads, islands and a pin",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/trail/l.webp",
+          "alt": "Wooden sign on a forest trail covered in dry leaves",
+          "width": 1600,
+          "height": 900
         },
         {
-          "bucketKey": "samples/farol.svg",
-          "alt": "Road at night lit by headlights",
-          "width": 640,
-          "height": 360
+          "bucketKey": "samples/road/l.webp",
+          "alt": "Empty two-lane road running straight to the horizon",
+          "width": 1600,
+          "height": 900
         }
       ],
       "credits": [],

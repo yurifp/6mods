@@ -3,6 +3,7 @@ title: How 6MODS works
 description: The site shows community mods and takes you to whoever made them. Here is how to send one.
 slug: how-6mods-works
 date: 2026-12-18
+cover: lookout
 ---
 
 6MODS brings together GTA 6 and GTA 5 mods in one place, in three languages. Every page gives credit and leads to the creator.
