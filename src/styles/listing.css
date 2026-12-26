@@ -1,0 +1,144 @@
+.listing {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+/* A lista de um jogo é uma grade de cartões, com o mesmo HTML das linhas */
+@media (min-width: 44.01rem) {
+  .listing .rows {
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: 1.1rem;
+  }
+  .listing .rows > li {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+  .listing .rows .pic :is(img, .blank) {
+    height: auto;
+    min-height: 0;
+  }
+  .listing .rows .mod {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 0.85rem 1rem 1rem;
+  }
+  .listing .rows .mod h2 {
+    font-size: 1.15rem;
+  }
+  .listing .rows .sum {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    margin: 0;
+    font-size: 0.975rem;
+  }
+  .listing .rows .by {
+    order: 1;
+    margin-block-start: auto;
+    padding-block-start: 0.35rem;
+    font-size: 0.975rem;
+  }
+  /* No cartão estreito, o idioma sempre fica na linha de baixo */
+  .listing .rows .origin {
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .listing .rows .numbers {
+    order: 2;
+    margin: 0;
+  }
+}
+.filters {
+  padding: 1.25rem 1.25rem 1.4rem;
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+.filters fieldset {
+  border: 0;
+  margin: 0 0 1.6rem;
+  padding: 0;
+}
+.filters legend {
+  padding: 0;
+  margin-block-end: 0.5rem;
+  color: var(--pink);
+  font: 800 1.35rem / 1.1 var(--display);
+  text-transform: uppercase;
+}
+.filters fieldset > label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2rem;
+}
+.filters input {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--pink);
+  margin: 0;
+}
+.filters summary {
+  display: none;
+}
+.filters::details-content {
+  content-visibility: visible;
+  block-size: auto;
+}
+.filters .select {
+  width: 100%;
+  background: var(--field);
+}
+.filters .btn {
+  width: 100%;
+}
+.filters form > p {
+  margin-block-start: 0.75rem;
+}
+.sort {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 100%;
+}
+.sort .select {
+  min-width: 0;
+}
+.best svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: var(--sign);
+}
+@media (max-width: 60rem) {
+  .filters:not([open])::details-content {
+    content-visibility: hidden;
+    block-size: 0;
+  }
+  .listing {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .filters summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    color: var(--lilac);
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .filters:not([open]) {
+    padding-block: 0;
+  }
+  .filters[open] summary {
+    margin-block-end: 1rem;
+  }
+  .listing {
+    gap: 1rem;
+  }
+}

@@ -29,8 +29,9 @@ const title = m.tag_title(names, { locale });
 <Layout title={title} description={m.tag_description(names, { locale })} game={game.key} photo={GAME_PHOTOS[game.key]}
   paths={alternates((l) => urls.tag(l, game.labels[l].slug, tag.labels[l].slug))} noindex={data.noindex || data.items.length === 0} query={data.query}>
   <div class="wrap">
-    <Hotbar game={game} slim />
     <Crumbs items={[{ name: gameName, href: urls.game(locale, game.labels[locale].slug) }]} current={names.tag} />
-    <Listing title={title} games={games} data={data} path={path} tagFilter={false} />
+    <Listing title={title} games={games} data={data} path={path} tagFilter={false}>
+      <Hotbar slot="tabs" game={game} slim />
+    </Listing>
   </div>
 </Layout>

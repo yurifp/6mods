@@ -16,7 +16,25 @@ export const sortText: Record<Sort, Text> = {
   week: m.sort_week,
   top: m.sort_top,
   rating: m.sort_rating,
+  stars: m.sort_stars,
   featured: m.sort_featured,
+};
+
+/**
+ * Título de cada categoria na aba do navegador e nos buscadores, com as palavras que as pessoas procuram: "carros", e não só
+ * "veículos". Na página, o título é `category_title`, que também serve para categoria nova que ainda não está aqui.
+ */
+export const categoryMeta: Record<string, (inputs: { game: string }, options: { locale: Locale }) => string> = {
+  vehicles: m.category_meta_vehicles,
+  scripts: m.category_meta_scripts,
+  maps: m.category_meta_maps,
+  graphics: m.category_meta_graphics,
+  characters: m.category_meta_characters,
+  weapons: m.category_meta_weapons,
+  paint: m.category_meta_paint,
+  sounds: m.category_meta_sounds,
+  tools: m.category_meta_tools,
+  misc: m.category_meta_misc,
 };
 
 export const permissionText: Record<Permission, Text> = {
@@ -81,6 +99,19 @@ export const logText: Record<string, Text> = {
   approve_comment: m.log_approve_comment,
   remove_comment: m.log_remove_comment,
   restore_comment: m.log_restore_comment,
+  appeal_comment: m.log_appeal_comment,
+  keep_removed: m.log_keep_removed,
+  approve_post: m.forum_log_approve,
+  remove_post: m.forum_log_remove,
+  restore_post: m.forum_log_restore,
+  keep_post_removed: m.forum_log_keep,
+  appeal_post: m.forum_log_appeal,
+  pin_topic: m.forum_log_pin,
+  unpin_topic: m.forum_log_unpin,
+  lock_topic: m.forum_log_lock,
+  unlock_topic: m.forum_log_unlock,
+  hide_collection: m.collection_log_hide,
+  restore_collection: m.collection_log_restore,
   accept_notice: m.log_accept_notice,
   reject_notice: m.log_reject_notice,
   contest: m.log_contest,
@@ -93,4 +124,8 @@ export const logText: Record<string, Text> = {
   unban: m.log_unban,
   accept_terms: m.log_accept_terms,
   delete_account: m.log_delete_account,
+  change_password: m.log_change_password,
+  reset_password: m.log_reset_password,
+  add_passkey: m.log_add_passkey,
+  remove_passkey: m.log_remove_passkey,
 };

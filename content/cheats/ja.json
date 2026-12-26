@@ -1,0 +1,246 @@
+{
+  "money-250000": {
+    "effect": "所持金に25万ドルを追加します。",
+    "unlock": "盗品を売って25万ドル稼ぐ。"
+  },
+  "unlimited-focus": {
+    "effect": "フォーカスゲージが減らなくなります。",
+    "unlock": "ヘッドショットで100人倒す。"
+  },
+  "no-fall-damage": {
+    "effect": "落下してもダメージを受けません。",
+    "unlock": "約12メートル（40フィート）の自由落下から20回生還する。"
+  },
+  "body-armor": {
+    "effect": "ボディアーマーを入手します。",
+    "unlock": "ワークアウトを100回終える。"
+  },
+  "parachute": {
+    "effect": "パラシュートを入手します。",
+    "unlock": "約91メートル（300フィート）以上からのスカイダイビングかベースジャンプを50回行う。"
+  },
+  "drunk": {
+    "effect": "自分とパートナーが酔っぱらいます。",
+    "unlock": "酒に2,500ドル使う。"
+  },
+  "repair-vehicle": {
+    "effect": "乗っている車両を完全に修理します。",
+    "unlock": "Gellhorn Raceway、Thrillbilly Mud Club、Boone Speedwayのレースで10回優勝する。"
+  },
+  "unlimited-nitrous": {
+    "effect": "ニトロと燃料が減らなくなります。",
+    "unlock": "スタントジャンプを50回成功させる。"
+  },
+  "raise-heat-level": {
+    "effect": "マップ全体で警察の警戒が強まります。",
+    "unlock": "手配度3つ星から25回逃げ切る。"
+  },
+  "raise-wanted-level": {
+    "effect": "手配度が上がります。",
+    "unlock": "手配度3つ星から50回逃げ切る。"
+  },
+  "max-ammo": {
+    "effect": "持っているすべての武器の弾薬を満タンにします。",
+    "unlock": "射撃場で銅以上のメダルを25個取る。"
+  },
+  "infinite-ammo": {
+    "effect": "弾薬がなくなりません。",
+    "unlock": "射撃場で銀以上のメダルを25個取る。"
+  },
+  "no-reload": {
+    "effect": "リロードも弾薬の消費もなしで撃てます。",
+    "unlock": "射撃場で金メダルを25個取る。"
+  },
+  "all-explosive-weapons": {
+    "effect": "爆発系の武器をすべて弾薬満タンで入手します。",
+    "unlock": "グレネードを100個投げる。"
+  },
+  "incendiary-ammo": {
+    "effect": "撃った相手に火がつきます。",
+    "unlock": "敵を100人燃やす。"
+  },
+  "exploding-bottles": {
+    "effect": "ボトルがダメージを受けると爆発します。",
+    "unlock": "火炎瓶を100本投げる。"
+  },
+  "explosive-shotgun": {
+    "effect": "爆発弾入りのショットガン「Shortstraw」を入手します。",
+    "unlock": "爆発ダメージを敵100人に与える。"
+  },
+  "hauners-h-at": {
+    "effect": "ロケットランチャー「Hauners H-AT」を入手します。",
+    "unlock": "車両を100台破壊する。"
+  },
+  "attack-force": {
+    "effect": "銃弾と近接攻撃で相手が吹き飛びます。",
+    "unlock": "近接攻撃で敵を100人倒す。"
+  },
+  "exploding-balls": {
+    "effect": "スポーツのボールが当たると爆発します。",
+    "unlock": "爆発ダメージを敵20人に与える。"
+  },
+  "vehicle-force": {
+    "effect": "車両でぶつかった相手が吹き飛びます。",
+    "unlock": "車両で敵を25人倒す。"
+  },
+  "rhino-tank": {
+    "effect": "戦車を出現させます。",
+    "unlock": "サバイバルのチャレンジをすべて達成する。"
+  },
+  "p996-lazer": {
+    "effect": "P-996 Lazerを出現させます。",
+    "unlock": "全カテゴリーのチャレンジをすべて達成する。"
+  },
+  "lapwing-mallard": {
+    "effect": "Lapwing Mallardを出現させます。",
+    "unlock": "車両のチャレンジを5つ達成する。"
+  },
+  "sea-sparrow": {
+    "effect": "一番近い水辺にSea Sparrowを出現させます。",
+    "unlock": "探索のチャレンジを5つ達成する。"
+  },
+  "airboat-09": {
+    "effect": "一番近い水辺にエアボートを出現させます。",
+    "unlock": "サバイバルのチャレンジを5つ達成する。"
+  },
+  "speeder-700-gt": {
+    "effect": "一番近い水辺にSpeeder 700 GTを出現させます。",
+    "unlock": "戦闘のチャレンジを5つ達成する。"
+  },
+  "inflatable-flamingo": {
+    "effect": "一番近い水辺に空気で膨らむフラミンゴを出現させます。",
+    "unlock": "コカインのフラミンゴを50個壊す。"
+  },
+  "progen-emerus": {
+    "effect": "Progen Emerusを出現させます。",
+    "unlock": "車両のチャレンジをすべて達成する。"
+  },
+  "truffade-thrax": {
+    "effect": "Truffade Thraxを出現させます。",
+    "unlock": "買い物のチャレンジをすべて達成する。"
+  },
+  "bravado-banshee": {
+    "effect": "Bravado Bansheeを出現させます。",
+    "unlock": "戦闘のチャレンジをすべて達成する。"
+  },
+  "65-vapid-dominator": {
+    "effect": "’65 Vapid Dominatorを出現させます。",
+    "unlock": "フィットネスのチャレンジをすべて達成する。"
+  },
+  "stanier-g2-taxi": {
+    "effect": "タクシーを出現させます。",
+    "unlock": "スポーツのチャレンジを5つ達成する。"
+  },
+  "interstate-ambulance": {
+    "effect": "救急車を出現させます。",
+    "unlock": "ゲーム内で見つけて、進行状況メニューに載せる。"
+  },
+  "mtl-pumper": {
+    "effect": "消防車を出現させます。",
+    "unlock": "ゲーム内で見つけて、進行状況メニューに載せる。"
+  },
+  "hvy-bulldozer": {
+    "effect": "ブルドーザーを出現させます。",
+    "unlock": "ゲーム内で見つけて、進行状況メニューに載せる。"
+  },
+  "brimstone-golfer": {
+    "effect": "ゴルフカートを出現させます。",
+    "unlock": "スポーツのチャレンジをすべて達成する。"
+  },
+  "carbon-rs": {
+    "effect": "Nagasaki Carbon RSを出現させます。",
+    "unlock": "探索のチャレンジをすべて達成する。"
+  },
+  "zombie-bobber": {
+    "effect": "Western Zombie Bobberを出現させます。",
+    "unlock": "犯罪のチャレンジをすべて達成する。"
+  },
+  "sanchez": {
+    "effect": "Maibatsu Sanchezを出現させます。",
+    "unlock": "犯罪のチャレンジを5つ達成する。"
+  },
+  "tuff-bmx": {
+    "effect": "BMX自転車を出現させます。",
+    "unlock": "フィットネスのチャレンジを5つ達成する。"
+  },
+  "boomazoom": {
+    "effect": "電動ショッピングカートを出現させます。",
+    "unlock": "買い物のチャレンジを5つ達成する。"
+  },
+  "move-time-forward": {
+    "effect": "時刻を進めます。",
+    "unlock": "収集品の腕時計を10個見つける。"
+  },
+  "pause-time-of-day": {
+    "effect": "時刻を止めます。",
+    "unlock": "収集品の腕時計を20個見つける。"
+  },
+  "cycle-weather": {
+    "effect": "次の天気に切り替えます。",
+    "unlock": "マップ全体を明らかにする。"
+  },
+  "filter-golden-hour": {
+    "effect": "ワイド画面に金色の光が差します。",
+    "unlock": "パートナーと合計4時間手をつなぐ。"
+  },
+  "filter-powdered-sugar": {
+    "effect": "白くきらめく世界になります。",
+    "unlock": "WAiNKで宇宙ゴミをすべてスキャンする。"
+  },
+  "filter-pinhole": {
+    "effect": "ピンホールカメラのような見た目になります。",
+    "unlock": "パートナーと一緒にギャングの作戦を25件片づける。"
+  },
+  "filter-neon-jungle": {
+    "effect": "世界中がネオンで彩られます。",
+    "unlock": "Girlypopの車両16台をすべて見つける。"
+  },
+  "filter-yesteryear": {
+    "effect": "古い白黒テレビのような見た目になります。",
+    "unlock": "Ridgwayを見つける。"
+  },
+  "filter-cataclysm": {
+    "effect": "世界が濁った煙に包まれます。",
+    "unlock": "MarthaのVamosを見つけて、進行状況メニューに載せる。"
+  },
+  "filter-videotape": {
+    "effect": "古いビデオテープのような見た目になります。",
+    "unlock": "パートナーと一緒にアクティビティを50回行う。"
+  },
+  "filter-dark-mirror": {
+    "effect": "画面が上下逆になり、暗くなります。",
+    "unlock": "車両を売って50万ドル稼ぐ。"
+  },
+  "filter-migraine": {
+    "effect": "画面がぼやけてゆがみます。",
+    "unlock": "手配度6つ星で6分間生き延びる。"
+  },
+  "filter-dollhouse": {
+    "effect": "細い枠の中に鮮やかな色が広がります。",
+    "unlock": "パートナーと一緒に8時間過ごす。"
+  },
+  "filter-bubblegum": {
+    "effect": "紫と黄色にきらめきが加わります。",
+    "unlock": "Vice City Flamingosのカード24枚をすべて見つける。"
+  },
+  "filter-fast-forward": {
+    "effect": "モーションブラーがかかり、雲が速く流れます。",
+    "unlock": "瞑想を50回終える。"
+  },
+  "filter-fisheye": {
+    "effect": "魚眼レンズのような見た目になります。",
+    "unlock": "魚を100匹釣る。"
+  },
+  "filter-faded-glory": {
+    "effect": "古いカラーテレビのような見た目になります。",
+    "unlock": "パートナーと一緒に店を50軒襲う。"
+  },
+  "filter-pixel-art": {
+    "effect": "画面が粗いドット絵のようになります。",
+    "unlock": "収集品を売って25万ドル稼ぐ。"
+  },
+  "filter-hellscape": {
+    "effect": "赤とオレンジに染まり、熱気でゆらめきます。",
+    "unlock": "警察車両を100台盗む。"
+  }
+}

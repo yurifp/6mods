@@ -1,0 +1,17 @@
+---
+import { m } from "@6mods/i18n";
+import type { Talk } from "../lib/community.ts";
+import Comment from "./Comment.astro";
+
+type Props = Pick<Talk, "threads" | "path" | "canModerate" | "canResolve">;
+const { threads, path, canModerate, canResolve } = Astro.props;
+const options = { locale: Astro.locals.locale };
+---
+<ol class="talk">
+  {threads.map(({ comment, more }) => (
+    <Fragment>
+      <Comment comment={comment} path={path} canModerate={canModerate} canResolve={canResolve} />
+      {more > 0 && <li class="rest"><a href={`${path}?thread=${comment.id}#c${comment.id}`} rel="nofollow">{m.comments_more({ count: more, n: String(more) }, options)}</a></li>}
+    </Fragment>
+  ))}
+</ol>

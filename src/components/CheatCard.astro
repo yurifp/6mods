@@ -1,0 +1,25 @@
+---
+import { m } from "@6mods/i18n";
+import { type Cheat, cheatKeys, cheatText, spoken } from "../lib/cheats.ts";
+
+interface Props {
+  cheat: Cheat;
+}
+/** Um cheat. As setas são só para os olhos: o leitor de tela recebe a sequência por extenso. */
+const { cheat } = Astro.props;
+const { locale } = Astro.locals;
+const options = { locale };
+const { effect, unlock } = cheatText(cheat, locale);
+---
+<li class="cheat" id={cheat.id}>
+  <h3 lang="en">{cheat.name}</h3>
+  <p class="effect">{effect}</p>
+  <div class="code">
+    <p class="sr">{m.cheats_code({ keys: spoken(cheat.code, locale) }, options)}</p>
+    {cheatKeys(cheat.code, locale).map(({ name }) => <svg class={`to-${name}`} viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg>)}
+  </div>
+  <div class="unlock">
+    {cheat.disputed && <p class="doubt">{m.cheats_disputed({ keys: spoken(cheat.disputed, locale) }, options)}</p>}
+    <p><b>{m.cheats_unlock({}, options)}</b> {unlock}{cheat.storyMayBeEnough && ` ${m.cheats_unlock_story({}, options)}`}</p>
+  </div>
+</li>

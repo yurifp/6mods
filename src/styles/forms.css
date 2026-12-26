@@ -6,7 +6,7 @@
   padding-block: 2.75rem 1rem;
 }
 .narrow h1 {
-  font-size: clamp(2.1rem, 5vw, 3rem);
+  font-size: clamp(2.6rem, 6vw, 3.6rem);
 }
 .narrow > section {
   display: grid;
@@ -17,7 +17,83 @@
   border-block-start: 2px solid var(--line);
 }
 .narrow > section > h2 {
-  font-size: 1.5rem;
+  font-size: 1.8rem;
+}
+/* Entrar e criar conta: um cartão sobre a foto. */
+.card {
+  display: grid;
+  gap: 1.1rem;
+  width: min(100% - 2rem, 33rem);
+  margin: 2.5rem auto;
+  padding: 2rem clamp(1.1rem, 5vw, 2.25rem) 2.25rem;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--deep) 88%, transparent);
+}
+.card > :is(h1, .lead, .swap, .hint) {
+  text-align: center;
+}
+.card > h1 {
+  font-size: clamp(2.5rem, 6vw, 3.2rem);
+}
+.card > .lead {
+  margin-block-end: 0.5rem;
+  color: var(--muted);
+}
+.card .mark {
+  justify-self: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  fill: currentColor;
+  color: var(--lilac);
+}
+.card .form > .btn {
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+}
+.card > .others {
+  display: grid;
+  gap: 1.1rem;
+  padding-block-start: 1.4rem;
+  border-block-start: 2px solid var(--line);
+}
+.card > .others:not(:has(> :not([hidden]))) {
+  display: none;
+}
+.secret {
+  position: relative;
+}
+.secret input {
+  padding-inline-end: 3.25rem;
+}
+.secret button {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 2.9rem;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.secret button[hidden] {
+  display: none;
+}
+.secret svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.secret [aria-pressed="true"] .slash {
+  display: none;
 }
 .form {
   display: grid;
@@ -42,10 +118,9 @@
 .form legend {
   float: inline-start;
   padding: 0;
-  font-size: 1.4rem;
-  font-weight: 900;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
+  color: var(--pink);
+  font: 800 1.7rem / 1.1 var(--display);
+  text-transform: uppercase;
 }
 .field {
   display: grid;
@@ -68,9 +143,9 @@
   width: 100%;
   min-height: 2.9rem;
   margin-block-start: 0.15rem;
-  padding: 0.35rem 0.85rem 0.2rem;
+  padding: 0.3rem 0.85rem;
   border: 2px solid var(--muted);
-  border-radius: 8px;
+  border-radius: 12px;
   background: var(--field);
 }
 .field textarea {
@@ -89,8 +164,8 @@
 }
 .alert {
   width: 100%;
-  padding: 0.85rem 1rem 0.75rem;
-  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
   color: var(--danger);
   font-weight: 600;
   box-shadow: inset 0 0 0 2px currentColor;
@@ -107,13 +182,13 @@
   margin: 0.1rem 0 0;
   accent-color: var(--red);
 }
-.check .error {
+.check :is(.error, .hint) {
   padding-inline-start: 1.9rem;
 }
 .note {
   width: 100%;
-  padding: 0.9rem 1.1rem 0.8rem;
-  border-radius: 10px;
+  padding: 0.85rem 1.1rem;
+  border-radius: var(--radius);
   background: var(--panel);
 }
 .note ul {
@@ -171,8 +246,8 @@ blockquote.note {
 }
 .picks span {
   display: block;
-  padding: 0.45rem 0.85rem 0.3rem;
-  border-radius: 8px;
+  padding: 0.4rem 0.85rem;
+  border-radius: 12px;
   box-shadow: inset 0 0 0 2px var(--line);
 }
 .picks :checked + span {
@@ -198,8 +273,8 @@ blockquote.note {
   gap: 0.5rem;
 }
 .done {
-  padding: 0.85rem 1rem 0.75rem;
-  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
   background: var(--deep);
   color: #fff;
   font-weight: 600;
@@ -237,10 +312,11 @@ blockquote.note {
 }
 .preview[open] {
   padding: 1.1rem;
-  border-radius: 10px;
+  border-radius: var(--radius);
   box-shadow: inset 0 0 0 2px var(--line);
 }
-.preview .title {
+.preview .title,
+.note + .title {
   margin-block-start: 1rem;
 }
 .preview .modpage {
@@ -253,7 +329,7 @@ blockquote.note {
 }
 .field input[type="file"]::file-selector-button {
   margin-inline-end: 0.85rem;
-  padding: 0.4rem 0.85rem 0.25rem;
+  padding: 0.3rem 0.85rem;
   border: 0;
   border-radius: 6px;
   background: var(--deep);
@@ -261,6 +337,108 @@ blockquote.note {
   font: inherit;
   font-weight: 700;
   cursor: pointer;
+}
+/* Escolha de imagens: a área de soltar e um cartão por imagem. */
+.pics {
+  display: grid;
+  gap: 0.9rem;
+  width: 100%;
+}
+.pics > .error {
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.dropzone {
+  position: relative;
+  display: grid;
+  gap: 0.2rem;
+  place-content: center;
+  min-height: 6.5rem;
+  padding: 1rem;
+  border: 2px dashed var(--muted);
+  border-radius: var(--radius);
+  background: var(--field);
+  text-align: center;
+}
+.dropzone label {
+  font-weight: 700;
+}
+/* O campo cobre a área toda: clicar em qualquer ponto abre a escolha. */
+.dropzone input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.dropzone:is(:hover, .over) {
+  border-color: var(--lilac);
+}
+.dropzone:has(:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.shots {
+  display: grid;
+  gap: 0.75rem;
+}
+.shots:empty {
+  display: none;
+}
+.shots > li {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  gap: 0.35rem 1rem;
+  align-content: start;
+  padding: 0.85rem;
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: inset 0 0 0 2px var(--line);
+}
+.fold .shots > li {
+  background: var(--page);
+}
+.shot {
+  position: relative;
+  grid-row: span 2;
+}
+.shot img {
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  background: var(--deep);
+  object-fit: cover;
+}
+.shot b {
+  position: absolute;
+  inset-block-start: 0.35rem;
+  inset-inline-start: 0.35rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 4px;
+  background: var(--sign);
+  color: var(--ink);
+  font-size: 0.875rem;
+}
+.shots > :not(:first-child) .shot b {
+  display: none;
+}
+.shots .name {
+  align-self: end;
+  overflow-wrap: anywhere;
+}
+.shots .row {
+  align-content: start;
+}
+.shots .link {
+  min-height: 1.75rem;
+}
+.shots [aria-pressed="true"] {
+  color: var(--sign);
+  text-decoration: none;
+}
+.shots .field {
+  grid-column: 1 / -1;
+  margin-block-start: 0.35rem;
 }
 .sending {
   display: grid;
@@ -293,13 +471,85 @@ progress::-moz-progress-bar {
   background: var(--red);
 }
 .uploads > li {
-  align-items: start;
-  flex-wrap: nowrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.6rem;
 }
-.uploads > li > div {
+.uploads .item {
+  display: flex;
+  align-items: start;
+  gap: 0.5rem 1.25rem;
+}
+.uploads .item > div {
   flex: 1;
   min-width: 0;
   overflow-wrap: anywhere;
+}
+/* Onde o envio está: uma faixa por passo. A linha de cima diz o mesmo por extenso. */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.35rem;
+  font-size: 0.875rem;
+}
+.steps li {
+  padding-block-start: 0.4rem;
+  border-block-start: 4px solid var(--line);
+  color: var(--muted);
+}
+.steps .past {
+  border-color: var(--lilac);
+}
+.steps [aria-current] {
+  border-color: var(--sign);
+  color: var(--text);
+  font-weight: 700;
+}
+.steps .stopped {
+  border-color: var(--danger);
+}
+/* Formulário que só aparece quando a pessoa pede. */
+.fold {
+  width: 100%;
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+.fold > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.25rem;
+  padding: 0.7rem 1.1rem;
+  border-radius: inherit;
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+}
+.fold > summary::-webkit-details-marker {
+  display: none;
+}
+.fold > summary::after {
+  content: "";
+  flex: none;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-block-start: -0.35rem;
+  border: solid currentColor;
+  border-width: 0 2.4px 2.4px 0;
+  rotate: 45deg;
+}
+.fold[open] > summary::after {
+  margin-block-start: 0.2rem;
+  rotate: 225deg;
+}
+.fold > summary:hover {
+  background: var(--field);
+}
+.fold > div {
+  display: grid;
+  gap: 1rem;
+  padding: 0.5rem 1.1rem 1.25rem;
 }
 .uploads img {
   width: 8rem;

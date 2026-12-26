@@ -20,7 +20,7 @@ export async function getStaticPaths() {
 }
 
 type Props = News;
-const { entry, language, paths } = Astro.props;
+const { entry, language, languages, paths } = Astro.props;
 const { locale, origin } = Astro.locals;
 const options = { locale };
 const { title, description, date, updated, cover, sources } = entry.data;
@@ -40,7 +40,7 @@ const data = {
   publisher,
 };
 ---
-<Layout title={title} description={description} paths={paths}>
+<Layout title={title} description={description} paths={paths} languages={languages} type="article" image={`/photos/${cover}/l.webp`}>
   <script slot="head" is:inline type="application/ld+json" set:html={jsonLd(data)} />
   <article class="wrap narrow">
     <Crumbs items={[{ name: m.news({}, options), href: urls.page(locale, "news") }]} current={title} path={paths[locale]} />

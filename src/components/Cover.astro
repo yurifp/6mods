@@ -2,6 +2,7 @@
 import type { ModCard } from "@6mods/catalog";
 import { m } from "@6mods/i18n";
 import { getGames } from "../lib/catalog.ts";
+import { authorCover, themePhoto } from "../lib/external.ts";
 import { imageSource } from "../lib/outlets.ts";
 import NoCover from "./NoCover.astro";
 
@@ -11,17 +12,20 @@ interface Props {
   eager?: boolean | undefined;
   sizes?: string | undefined;
 }
-const { mod, href, eager = false, sizes = "(max-width: 40rem) 45vw, 19rem" } = Astro.props;
-const category = mod.coverKey
+const { mod, href, eager = false, sizes = "(max-width: 40rem) 43vw, 19rem" } = Astro.props;
+const picture = mod.coverKey
+  ? { bucketKey: mod.coverKey, width: mod.coverWidth ?? 0, height: mod.coverHeight }
+  : authorCover(mod);
+const category = picture
   ? undefined
   : (await getGames(Astro.locals.db)).flatMap((game) => game.categories).find((item) => item.id === mod.categoryId);
-const cover = mod.coverKey ? imageSource({ bucketKey: mod.coverKey, width: mod.coverWidth ?? 0 }) : null;
+const cover = picture && imageSource(picture);
 ---
-{/* Sem imagem, o link não tem o que dizer ao leitor de tela: o do título, ao lado, já leva ao mesmo lugar. */}
+{/* Sem texto que descreva a imagem, o link não tem o que dizer ao leitor de tela: o do título, ao lado, já leva ao mesmo lugar. */}
 <a class="pic" href={href} tabindex="-1" aria-hidden={mod.coverKey ? undefined : "true"}>
   {cover ? (
-    <img src={cover.src} srcset={cover.srcset} sizes={cover.srcset && sizes} alt={mod.coverAlt} lang={mod.originalLocale} width={mod.coverWidth} height={mod.coverHeight}
+    <img src={cover.src} srcset={cover.srcset} sizes={cover.srcset && sizes} alt={mod.coverAlt ?? ""} lang={mod.originalLocale} width={picture?.width} height={picture?.height}
       loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : undefined} decoding="async">
-  ) : <NoCover category={category?.key} />}
+  ) : <NoCover category={category?.key} title={mod.title} lang={mod.originalLocale} photo={themePhoto(mod)} sizes={sizes} eager={eager} />}
   {mod.contentRating === "mature" && <b class="r18" title={m.mature_switch({}, { locale: Astro.locals.locale })}>18+</b>}
 </a>

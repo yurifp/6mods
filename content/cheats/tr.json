@@ -1,0 +1,246 @@
+{
+  "money-250000": {
+    "effect": "Parana 250.000 $ ekler.",
+    "unlock": "Çalıntı mal satarak 250.000 $ kazan."
+  },
+  "unlimited-focus": {
+    "effect": "Odak göstergen hiç bitmez.",
+    "unlock": "100 düşmanı kafadan vurarak öldür."
+  },
+  "no-fall-damage": {
+    "effect": "Düşmek artık canını yakmaz.",
+    "unlock": "12 metreden (40 fit) serbest düşüşü 20 kez atlat."
+  },
+  "body-armor": {
+    "effect": "Sana çelik yelek verir.",
+    "unlock": "100 antrenman tamamla."
+  },
+  "parachute": {
+    "effect": "Sana paraşüt verir.",
+    "unlock": "En az 91 metreden (300 fit) 50 paraşüt ya da BASE atlayışı yap."
+  },
+  "drunk": {
+    "effect": "Seni ve partnerini sarhoş eder.",
+    "unlock": "Alkole 2.500 $ harca."
+  },
+  "repair-vehicle": {
+    "effect": "İçinde olduğun aracı tamamen onarır.",
+    "unlock": "Gellhorn Raceway, Thrillbilly Mud Club ve Boone Speedway’de 10 yarış kazan."
+  },
+  "unlimited-nitrous": {
+    "effect": "Nitro ve yakıt hiç bitmez.",
+    "unlock": "50 akrobatik atlayış yap."
+  },
+  "raise-heat-level": {
+    "effect": "Bütün haritada polis baskısını artırır.",
+    "unlock": "3 yıldızlı aranma seviyesinden 25 kez kaç."
+  },
+  "raise-wanted-level": {
+    "effect": "Aranma seviyeni yükseltir.",
+    "unlock": "3 yıldızlı aranma seviyesinden 50 kez kaç."
+  },
+  "max-ammo": {
+    "effect": "Taşıdığın bütün silahların mermisini doldurur.",
+    "unlock": "Atış poligonunda bronz veya daha iyi 25 madalya kazan."
+  },
+  "infinite-ammo": {
+    "effect": "Mermin hiç bitmez.",
+    "unlock": "Atış poligonunda gümüş veya daha iyi 25 madalya kazan."
+  },
+  "no-reload": {
+    "effect": "Şarjör değiştirmeden ve mermi harcamadan ateş edersin.",
+    "unlock": "Atış poligonunda 25 altın madalya kazan."
+  },
+  "all-explosive-weapons": {
+    "effect": "Bütün patlayıcı silahları dolu mermiyle verir.",
+    "unlock": "100 el bombası at."
+  },
+  "incendiary-ammo": {
+    "effect": "Atışların hedefleri ateşe verir.",
+    "unlock": "100 düşmanı yak."
+  },
+  "exploding-bottles": {
+    "effect": "Şişeler hasar alınca patlar.",
+    "unlock": "100 molotof at."
+  },
+  "explosive-shotgun": {
+    "effect": "Patlayıcı fişekli Shortstraw pompalı tüfeği verir.",
+    "unlock": "100 düşmana patlama hasarı ver."
+  },
+  "hauners-h-at": {
+    "effect": "Hauners H-AT roketatarını verir.",
+    "unlock": "100 araç yok et."
+  },
+  "attack-force": {
+    "effect": "Mermiler ve yakın dövüş darbeleri hedefleri savurur.",
+    "unlock": "100 düşmanı yakın dövüşte yen."
+  },
+  "exploding-balls": {
+    "effect": "Spor topları çarpınca patlar.",
+    "unlock": "20 düşmana patlama hasarı ver."
+  },
+  "vehicle-force": {
+    "effect": "Araçla çarptığın hedefler havaya savrulur.",
+    "unlock": "25 düşmanı araçla öldür."
+  },
+  "rhino-tank": {
+    "effect": "Bir tank çıkarır.",
+    "unlock": "Bütün hayatta kalma meydan okumalarını tamamla."
+  },
+  "p996-lazer": {
+    "effect": "P-996 Lazer’i çıkarır.",
+    "unlock": "Bütün kategorilerdeki bütün meydan okumaları tamamla."
+  },
+  "lapwing-mallard": {
+    "effect": "Lapwing Mallard’ı çıkarır.",
+    "unlock": "5 araç meydan okuması tamamla."
+  },
+  "sea-sparrow": {
+    "effect": "En yakın suda Sea Sparrow’u çıkarır.",
+    "unlock": "5 keşif meydan okuması tamamla."
+  },
+  "airboat-09": {
+    "effect": "En yakın suda bir bataklık teknesi çıkarır.",
+    "unlock": "5 hayatta kalma meydan okuması tamamla."
+  },
+  "speeder-700-gt": {
+    "effect": "En yakın suda Speeder 700 GT’yi çıkarır.",
+    "unlock": "5 dövüş meydan okuması tamamla."
+  },
+  "inflatable-flamingo": {
+    "effect": "En yakın suda şişme bir flamingo çıkarır.",
+    "unlock": "50 kokain flamingosunu yok et."
+  },
+  "progen-emerus": {
+    "effect": "Progen Emerus’u çıkarır.",
+    "unlock": "Bütün araç meydan okumalarını tamamla."
+  },
+  "truffade-thrax": {
+    "effect": "Truffade Thrax’ı çıkarır.",
+    "unlock": "Bütün alışveriş meydan okumalarını tamamla."
+  },
+  "bravado-banshee": {
+    "effect": "Bravado Banshee’yi çıkarır.",
+    "unlock": "Bütün dövüş meydan okumalarını tamamla."
+  },
+  "65-vapid-dominator": {
+    "effect": "’65 Vapid Dominator’ı çıkarır.",
+    "unlock": "Bütün fitness meydan okumalarını tamamla."
+  },
+  "stanier-g2-taxi": {
+    "effect": "Bir taksi çıkarır.",
+    "unlock": "5 spor meydan okuması tamamla."
+  },
+  "interstate-ambulance": {
+    "effect": "Bir ambulans çıkarır.",
+    "unlock": "Oyunda bir tane bul; ilerleme menüsünde görünsün."
+  },
+  "mtl-pumper": {
+    "effect": "Bir itfaiye aracı çıkarır.",
+    "unlock": "Oyunda bir tane bul; ilerleme menüsünde görünsün."
+  },
+  "hvy-bulldozer": {
+    "effect": "Bir buldozer çıkarır.",
+    "unlock": "Oyunda bir tane bul; ilerleme menüsünde görünsün."
+  },
+  "brimstone-golfer": {
+    "effect": "Bir golf arabası çıkarır.",
+    "unlock": "Bütün spor meydan okumalarını tamamla."
+  },
+  "carbon-rs": {
+    "effect": "Nagasaki Carbon RS’i çıkarır.",
+    "unlock": "Bütün keşif meydan okumalarını tamamla."
+  },
+  "zombie-bobber": {
+    "effect": "Western Zombie Bobber’ı çıkarır.",
+    "unlock": "Bütün suç meydan okumalarını tamamla."
+  },
+  "sanchez": {
+    "effect": "Maibatsu Sanchez’i çıkarır.",
+    "unlock": "5 suç meydan okuması tamamla."
+  },
+  "tuff-bmx": {
+    "effect": "Bir BMX bisiklet çıkarır.",
+    "unlock": "5 fitness meydan okuması tamamla."
+  },
+  "boomazoom": {
+    "effect": "Elektrikli bir market aracı çıkarır.",
+    "unlock": "5 alışveriş meydan okuması tamamla."
+  },
+  "move-time-forward": {
+    "effect": "Saati ileri alır.",
+    "unlock": "10 koleksiyon saati bul."
+  },
+  "pause-time-of-day": {
+    "effect": "Günün saatini durdurur.",
+    "unlock": "20 koleksiyon saati bul."
+  },
+  "cycle-weather": {
+    "effect": "Bir sonraki hava durumuna geçer.",
+    "unlock": "Haritanın tamamını aç."
+  },
+  "filter-golden-hour": {
+    "effect": "Geniş ekran çerçevede altın rengi ışık.",
+    "unlock": "Partnerinle toplam 4 saat el ele tutuş."
+  },
+  "filter-powdered-sugar": {
+    "effect": "Bembeyaz, ışıltılı bir dünya.",
+    "unlock": "Bütün uzay çöplerini WAiNK ile tara."
+  },
+  "filter-pinhole": {
+    "effect": "İğne deliği kamerasından görüntü.",
+    "unlock": "Partnerinle 25 çete operasyonunu bitir."
+  },
+  "filter-neon-jungle": {
+    "effect": "Her yerde neon vurgular.",
+    "unlock": "16 Girlypop aracının hepsini keşfet."
+  },
+  "filter-yesteryear": {
+    "effect": "Eski siyah beyaz televizyon görüntüsü.",
+    "unlock": "Ridgway’i keşfet."
+  },
+  "filter-cataclysm": {
+    "effect": "Her yerde bulanık duman.",
+    "unlock": "Martha’nın Vamos’unu keşfet; ilerleme menüsünde görünsün."
+  },
+  "filter-videotape": {
+    "effect": "Eski video kaset görüntüsü.",
+    "unlock": "Partnerinle 50 etkinlik yap."
+  },
+  "filter-dark-mirror": {
+    "effect": "Görüntüyü ters çevirir ve karartır.",
+    "unlock": "Araç satarak 500.000 $ kazan."
+  },
+  "filter-migraine": {
+    "effect": "Bulanık, bozulmuş görüntü.",
+    "unlock": "6 yıldızla aranırken 6 dakika hayatta kal."
+  },
+  "filter-dollhouse": {
+    "effect": "Dar bir çerçevede canlı renkler.",
+    "unlock": "Partnerinle 8 saat geçir."
+  },
+  "filter-bubblegum": {
+    "effect": "Işıltılı mor ve sarı.",
+    "unlock": "24 Vice City Flamingos kartının hepsini bul."
+  },
+  "filter-fast-forward": {
+    "effect": "Hareket bulanıklığı ve hızla akan bulutlar.",
+    "unlock": "50 meditasyon tamamla."
+  },
+  "filter-fisheye": {
+    "effect": "Balık gözü lensten görüntü.",
+    "unlock": "100 balık tut."
+  },
+  "filter-faded-glory": {
+    "effect": "Eski renkli televizyon görüntüsü.",
+    "unlock": "Partnerinle 50 dükkân soy."
+  },
+  "filter-pixel-art": {
+    "effect": "Görüntüyü iri piksellere çevirir.",
+    "unlock": "Koleksiyon parçaları satarak 250.000 $ kazan."
+  },
+  "filter-hellscape": {
+    "effect": "Sıcaktan dalgalanan havayla kırmızı ve turuncu.",
+    "unlock": "100 polis aracı çal."
+  }
+}

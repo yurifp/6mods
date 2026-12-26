@@ -4,7 +4,10 @@ import { format, m } from "@6mods/i18n";
 import { statIcon } from "../lib/icons.ts";
 
 interface Props {
-  mod: Pick<ModCard, "version" | "ratingAvg" | "ratingCount" | "likesCount" | "downloadsTotal">;
+  mod: Pick<
+    ModCard,
+    "version" | "ratingAvg" | "ratingCount" | "likesCount" | "downloadsTotal" | "external" | "repoStars"
+  >;
   game: Pick<Game, "hostingMode">;
 }
 const { mod, game } = Astro.props;
@@ -13,6 +16,8 @@ const options = { locale };
 const hosted = game.hostingMode === "hosted";
 const count = (value: number) => ({ count: value, n: format.number(locale, value) });
 const average = format.rating(locale, mod.ratingAvg);
+/** Em mod externo que ainda não teve movimento aqui, o zero só ocuparia espaço. */
+const shows = (value: number) => value > 0 || !mod.external;
 // O ícone é para bater o olho; o texto completo vai para o leitor de tela.
 const items = [
   ...(mod.ratingCount
@@ -24,12 +29,27 @@ const items = [
         },
       ]
     : []),
-  { icon: "heart", text: format.number(locale, mod.likesCount), full: m.likes_count(count(mod.likesCount), options) },
-  {
-    icon: hosted ? "download" : "visit",
-    text: format.number(locale, mod.downloadsTotal),
-    full: (hosted ? m.downloads_count : m.clicks_count)(count(mod.downloadsTotal), options),
-  },
+  ...(mod.repoStars
+    ? [{ icon: "repo", text: format.number(locale, mod.repoStars), full: m.repo_stars(count(mod.repoStars), options) }]
+    : []),
+  ...(shows(mod.likesCount)
+    ? [
+        {
+          icon: "heart",
+          text: format.number(locale, mod.likesCount),
+          full: m.likes_count(count(mod.likesCount), options),
+        },
+      ]
+    : []),
+  ...(shows(mod.downloadsTotal)
+    ? [
+        {
+          icon: hosted ? "download" : "visit",
+          text: format.number(locale, mod.downloadsTotal),
+          full: (hosted ? m.downloads_count : m.clicks_count)(count(mod.downloadsTotal), options),
+        },
+      ]
+    : []),
 ];
 ---
 <ul class="stats">

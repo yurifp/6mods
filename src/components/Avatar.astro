@@ -1,0 +1,26 @@
+---
+import { seedOf } from "../lib/seed.ts";
+
+interface Props {
+  handle: string;
+  class?: string;
+}
+const { handle, class: name } = Astro.props;
+/** Céu, sol e letra. Cada par vem da paleta do site, com a letra sempre legível sobre os dois. */
+const SKIES = [
+  ["#5b2a86", "#c2447a"],
+  ["#7a2f6f", "#c94a4a"],
+  ["#3b2a7a", "#8a3f9e"],
+  ["#8f2d56", "#b8501f"],
+  ["#2f3f86", "#7a45cf"],
+  ["#6b2737", "#b0482f"],
+] as const;
+const seed = seedOf(handle);
+const [sky, sun] = SKIES[seed % SKIES.length] ?? SKIES[0];
+const [x, y] = [8 + (seed % 25), 26 + (seed % 9)];
+---
+<svg class:list={["avatar", name]} viewBox="0 0 40 40" aria-hidden="true">
+  <rect width="40" height="40" fill={sky} />
+  <circle cx={x} cy={y} r="17" fill={sun} />
+  <text x="20" y="27.4" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">{handle.charAt(0).toUpperCase()}</text>
+</svg>

@@ -1,42 +1,87 @@
-/* Fonte: Overpass (SIL OFL 1.1), servida por nós. */
+/* Fontes, todas SIL OFL 1.1 e servidas por nós: Big Shoulders nos títulos, Outfit no texto. Título só usa o peso 800:
+   o arquivo de um peso tem 15 KB, e o de todos, 36. */
 @font-face {
-  font-family: Overpass;
-  font-weight: 100 900;
+  font-family: "Big Shoulders";
+  font-weight: 800;
   font-display: swap;
-  src: url("@fontsource-variable/overpass/files/overpass-latin-wght-normal.woff2") format("woff2");
+  src: url("@fontsource/big-shoulders/files/big-shoulders-latin-800-normal.woff2") format("woff2");
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: Overpass;
-  font-weight: 100 900;
+  font-family: "Big Shoulders";
+  font-weight: 800;
   font-display: swap;
-  src: url("@fontsource-variable/overpass/files/overpass-latin-ext-wght-normal.woff2") format("woff2");
+  src: url("@fontsource/big-shoulders/files/big-shoulders-latin-ext-800-normal.woff2") format("woff2");
   unicode-range:
     U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
-
-/* Um tema só, escuro: as fotos são o que tem cor na página. */
+@font-face {
+  font-family: Outfit;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: Outfit;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("@fontsource-variable/outfit/files/outfit-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* As duas não têm cirílico. Nome próprio: assim só a página em russo baixa estes arquivos, e não toda página que cita
+   "Русский" no menu. */
+@font-face {
+  font-family: "Title Cyrillic";
+  font-weight: 800;
+  /* A maiúscula dela é mais baixa: assim fica da altura do "GTA 6" ao lado. */
+  size-adjust: 122%;
+  font-display: swap;
+  src: url("@fontsource/sofia-sans-extra-condensed/files/sofia-sans-extra-condensed-cyrillic-800-normal.woff2")
+    format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Text Cyrillic";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("@fontsource-variable/overpass/files/overpass-cyrillic-wght-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* Um tema só, escuro: as fotos são o que tem cor na página, e a letra clara muda de cor conforme o papel. */
 :root {
-  --lilac: #cba6ff;
-  --deep: #140c1d;
-  --ink: #1d1028;
+  --font: Outfit, "Segoe UI", system-ui, sans-serif;
+  --display: "Big Shoulders", "Arial Narrow", Impact, system-ui, sans-serif;
+  /* Título de página e o que está ativo. */
+  --cream: #fff6c9;
+  /* Título de seção e botão principal. */
+  --pink: #ffb3c8;
+  /* Menu e enfeite. */
+  --lilac: #cbb9ff;
+  /* Botão que leva a baixar. */
+  --peach: #ffcf9e;
   --sign: #ffc233;
-  --red: #d92b45;
+  --red: #e2476a;
+  /* Letra escura, sobre qualquer uma das claras acima. */
+  --ink: #2b1233;
 
-  --page: #1e1429;
-  --text: #faf4fb;
-  --muted: #c5b6d1;
-  --line: #4b3863;
-  --field: #35264a;
-  --panel: #2a1d39;
+  --page: #110d20;
+  --deep: #0b0918;
+  --panel: #1f1a38;
+  --field: #2b2549;
+  --line: #3d3565;
+  --text: #fbf7ff;
+  --muted: #b9b1dc;
   --focus: var(--sign);
   --danger: #ff9d9a;
-  /* Do roxo pastel ao amarelo: contorno da barra de categorias e céu da linha do tempo. */
-  --dusk: #cba6ff, #ff6f91 45%, #ff6a4d 72%, #ffc233;
+  --radius: 16px;
+  /* Do lilás ao amarelo: contorno, faixa de progresso e céu da linha do tempo. */
+  --dusk: #cbb9ff, #ff8fb1 45%, #ff9a76 72%, #ffc233;
   color-scheme: dark;
 }
-
 *,
 *::before,
 *::after {
@@ -49,11 +94,7 @@ body {
   margin: 0;
   background: var(--page);
   color: var(--text);
-  font:
-    400 1.0625rem / 1.55 Overpass,
-    "Segoe UI",
-    system-ui,
-    sans-serif;
+  font: 400 1.0625rem / 1.5 var(--font);
 }
 h1,
 h2,
@@ -103,73 +144,125 @@ select {
   overflow: hidden;
   clip-path: inset(50%);
 }
-
 h1,
 h2 {
-  font-weight: 900;
-  letter-spacing: -0.02em;
-  line-height: 1.05;
+  color: var(--cream);
+  font-family: var(--display);
+  font-weight: 800;
+  letter-spacing: 0.005em;
+  line-height: 1.02;
+  text-transform: uppercase;
   text-wrap: balance;
 }
 h2 {
-  font-size: 1.75rem;
+  color: var(--pink);
+  font-size: 2rem;
 }
-
+/* Escritas que as duas fontes não têm usam a do aparelho: uma fonte de japonês ou chinês pesaria megabytes. */
+:root:lang(ru) {
+  --font: Outfit, "Text Cyrillic", "Segoe UI", system-ui, sans-serif;
+  --display: "Big Shoulders", "Title Cyrillic", "Arial Narrow", system-ui, sans-serif;
+}
+:root:lang(ja) {
+  --asian:
+    "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", Meiryo, "Noto Sans JP", "Noto Sans CJK JP", sans-serif;
+}
+:root:lang(ko) {
+  --asian: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+  /* Em coreano a linha quebra no espaço, não no meio da palavra. */
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+:root:lang(zh) {
+  --asian: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", sans-serif;
+}
+:root:is(:lang(ja), :lang(ko), :lang(zh)) {
+  --font: Outfit, var(--asian);
+  --display: "Big Shoulders", var(--asian);
+}
+/* Letra larga e alta: título um pouco menor, e a linha quebra entre expressões onde o navegador souber. */
+:root:is(:lang(ja), :lang(ko), :lang(zh)) :is(h1, h2, h3) {
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+:root:is(:lang(ja), :lang(ko), :lang(zh)) h2 {
+  font-size: 1.6rem;
+}
+:root:lang(ja) :is(h1, h2, h3) {
+  word-break: auto-phrase;
+}
+/* Palavra comprida, comum em alemão, polonês e russo: só ela pode ganhar hífen. */
+h1,
+h2,
+h3 {
+  overflow-wrap: break-word;
+  hyphenate-limit-chars: 14 5 5;
+}
+:root:is(:lang(de), :lang(pl), :lang(ru), :lang(tr)) :is(h1, h2, h3) {
+  hyphens: auto;
+}
 /* Topo */
-.warning {
-  --focus: var(--ink);
-}
 .top {
   background: var(--deep);
-  color: #fff;
+  color: var(--text);
 }
 .top .wrap {
   display: flex;
   align-items: center;
-  gap: 1.75rem;
-  min-height: 4rem;
+  gap: 1.1rem;
+  min-height: 4.5rem;
 }
 .logo {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-weight: 900;
-  font-size: 1.5rem;
-  letter-spacing: -0.03em;
-  text-decoration: none;
+  flex: none;
 }
 .logo svg {
-  width: 2.5rem;
-  height: 2.5rem;
+  display: block;
+  width: auto;
+  height: 2.75rem;
 }
 .top nav {
   display: flex;
-  gap: 1.5rem;
-  font-weight: 600;
+  gap: 0.95rem;
+  font: 800 1.35rem / 1 var(--display);
+  text-transform: uppercase;
 }
 .top nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--lilac);
   text-decoration: none;
-  padding-block: 0.5rem;
-  border-block-end: 4px solid transparent;
+  white-space: nowrap;
+  transition: color 0.12s;
 }
-.top nav a:hover {
-  border-color: #ffffff66;
+.top nav a:is(:hover, [aria-current]) {
+  color: var(--cream);
 }
 .top nav a[aria-current] {
-  border-color: var(--sign);
+  box-shadow: inset 0 -3px var(--cream);
+}
+:root:is(:lang(ja), :lang(ko), :lang(zh)) .top nav {
+  font-size: 1.1rem;
+}
+/* Os nomes franceses são os mais compridos, e cabem ao lado do botão de cadastro. */
+@media (min-width: 80rem) {
+  :root:lang(fr) .top nav {
+    gap: 0.8rem;
+    font-size: 1.25rem;
+  }
 }
 .tools {
   margin-inline-start: auto;
   display: flex;
   align-items: center;
-  gap: 1.4rem;
-  font-weight: 600;
+  gap: 0.8rem;
+  font-weight: 500;
   white-space: nowrap;
 }
 .more {
   display: flex;
   align-items: center;
-  gap: 1.4rem;
+  gap: 0.8rem;
 }
 .more :is(a, button),
 .find {
@@ -180,7 +273,7 @@ h2 {
   border: 0;
   background: none;
   color: inherit;
-  font-weight: 600;
+  font-weight: 500;
   text-decoration: none;
   cursor: pointer;
 }
@@ -188,15 +281,10 @@ h2 {
 .find:hover {
   text-decoration: underline;
 }
-.find svg {
-  display: none;
-}
-.btn.join {
-  background: #fff;
-  color: var(--ink);
-}
-.btn.join:hover {
-  background: #eadff5;
+.find {
+  flex: none;
+  justify-content: center;
+  width: 2.5rem;
 }
 .burger {
   display: none;
@@ -210,7 +298,6 @@ h2 {
   color: inherit;
   cursor: pointer;
 }
-
 /* Botões */
 .btn {
   display: inline-flex;
@@ -218,22 +305,24 @@ h2 {
   justify-content: center;
   gap: 0.5rem;
   min-height: 2.75rem;
-  padding: 0.45rem 1.15rem 0.35rem;
+  padding: 0.4rem 1.35rem;
   border: 0;
-  border-radius: 8px;
-  background: var(--red);
-  color: #fff;
-  font-weight: 700;
+  border-radius: 999px;
+  background: var(--pink);
+  color: var(--ink);
+  font-weight: 600;
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
+  transition: background-color 0.12s;
 }
 .btn:hover {
-  background: #b81f38;
+  background: #ffcddb;
 }
 .btn.quiet {
   background: transparent;
   color: inherit;
-  box-shadow: inset 0 0 0 2px currentColor;
+  box-shadow: inset 0 0 0 1.5px var(--lilac);
 }
 .btn.quiet:hover {
   background: color-mix(in srgb, currentColor 12%, transparent);
@@ -243,141 +332,52 @@ h2 {
   width: 100%;
   font-size: 1.25rem;
 }
-
-/* Busca */
+/* Busca: o botão fica dentro da cápsula do campo */
 .search {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.4rem;
   margin-block-start: 1.25rem;
-  max-width: 40rem;
+  max-width: 44rem;
+  padding: 0.4rem;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+}
+.search:focus-within {
+  border-color: var(--lilac);
 }
 .search input {
   flex: 1;
   min-width: 0;
-  min-height: 3.5rem;
-  padding: 0.3rem 1.1rem 0;
+  min-height: 2.9rem;
+  padding: 0 1.1rem;
   border: 0;
-  border-radius: 8px;
-  background: #fff;
-  color: var(--ink);
+  border-radius: 999px;
+  background: none;
+  color: var(--text);
   font-size: 1.125rem;
 }
 .search input::placeholder {
-  color: #6f5d7e;
+  color: var(--muted);
+  opacity: 1;
 }
 .search .btn {
-  background: var(--lilac);
-  color: var(--ink);
+  padding-inline: 1.6rem;
 }
-.search .btn:hover {
-  background: #dfc8ff;
-}
-
-/* Barra de categorias: dez placas de serviço lado a lado */
-.hotbar {
-  position: relative;
-  z-index: 2;
-  padding: 0.5rem;
-  border: 2.5px solid transparent;
-  border-radius: 14px;
-  background:
-    linear-gradient(var(--deep) 0 0) padding-box,
-    linear-gradient(90deg, var(--dusk)) border-box;
-  color: #fff;
-  --focus: var(--sign);
-}
-.hotbar ul {
-  display: grid;
-  grid-template-columns: repeat(10, minmax(0, 1fr));
-  gap: 0.3rem;
-}
-.hotbar a {
-  --slot: var(--deep);
-  --support: var(--lilac);
-  display: grid;
-  justify-items: center;
-  gap: 0.5rem;
-  padding: 0.85rem 0.2rem 0.55rem;
-  border-radius: 8px;
-  background: var(--slot);
-  font-size: 0.975rem;
-  font-weight: 700;
-  line-height: 1.2;
-  text-decoration: none;
-  transition: background-color 0.12s;
-}
-.hotbar svg {
-  width: 2.75rem;
-  height: 2.75rem;
-  transition: translate 0.16s cubic-bezier(0.3, 1.6, 0.6, 1);
-}
-.hotbar a:hover {
-  --slot: #3b2656;
-}
-.hotbar a:hover svg {
-  translate: 0 -3px;
-}
-.hotbar a:active svg {
-  translate: 0 1px;
-}
-.hotbar a[aria-current] {
-  --slot: #fff;
-  --support: #7a45cf;
-  color: var(--ink);
-}
-:is(.hotbar, .blank, .kind) .c {
-  fill: currentColor;
-}
-:is(.hotbar, .blank, .kind) .a {
-  fill: var(--support);
-}
-:is(.hotbar, .blank, .kind) .s {
-  fill: var(--slot);
-}
-:is(.hotbar, .blank, .kind) .ring {
-  stroke: var(--slot);
-  stroke-width: 2.4;
-}
-:is(.hotbar, .blank, .kind) :is(.lc, .la, .ls) {
-  fill: none;
-  stroke-width: 3.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-:is(.hotbar, .blank, .kind) .lc {
-  stroke: currentColor;
-}
-:is(.hotbar, .blank, .kind) .la {
-  stroke: var(--support);
-}
-:is(.hotbar, .blank, .kind) .ls {
-  stroke: var(--slot);
-}
-.hotbar.slim {
-  margin-block-start: 1.25rem;
-}
-.hotbar.slim a {
-  gap: 0.35rem;
-  padding-block: 0.6rem 0.4rem;
-}
-.hotbar.slim svg {
-  width: 2.15rem;
-  height: 2.15rem;
-}
-
 /* Selo e filtro de conteúdo adulto */
 .r18 {
   display: inline-block;
-  padding: 0.12rem 0.4rem 0;
-  border-radius: 4px;
+  padding: 0.05rem 0.45rem;
+  border-radius: 6px;
   background: var(--sign);
   color: var(--ink);
   font-size: 0.875rem;
-  font-weight: 900;
+  font-weight: 700;
   line-height: 1.35;
 }
 .pic {
   position: relative;
+  text-decoration: none;
 }
 /* Imagem enviada pode ter qualquer formato. No cartão, todas ocupam o mesmo espaço. */
 .pic img {
@@ -385,29 +385,106 @@ h2 {
   aspect-ratio: 16 / 9;
   object-fit: cover;
 }
-/* Mod sem imagem: o desenho da categoria ocupa o lugar dela. */
+/* Mod sem imagem ganha uma capa: faixas na cor do tipo, o desenho dele e o nome, com a inclinação do logo. */
 .blank {
-  --slot: var(--deep);
-  --support: var(--lilac);
+  position: relative;
   display: grid;
-  place-items: center;
+  align-items: end;
+  overflow: hidden;
   aspect-ratio: 16 / 9;
-  background: var(--slot);
-  color: #fff;
+  container-type: inline-size;
+  background: linear-gradient(
+    99deg,
+    var(--deep) 52%,
+    color-mix(in srgb, var(--slot) 35%, var(--deep)) 52.3% 60%,
+    color-mix(in srgb, var(--slot) 65%, var(--deep)) 60.3% 65%,
+    var(--slot) 65.3%
+  );
 }
 .blank svg {
-  width: min(28%, 6rem);
+  position: absolute;
+  inset-block-end: 7%;
+  inset-inline-end: 3%;
+  width: 30%;
   height: auto;
+  color: var(--glyph);
 }
-.media > .blank {
-  border-radius: 8px;
+/* Mod externo: uma foto do site no lugar do desenho, com a faixa na cor do tipo atrás do nome */
+.blank.themed {
+  background: var(--deep);
+}
+.blank.themed > * {
+  grid-area: 1 / 1;
+}
+.blank.themed img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.blank.themed::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    99deg,
+    var(--deep) 38%,
+    color-mix(in srgb, var(--slot) 65%, var(--deep)) 38.3% 41%,
+    var(--slot) 41.3% 43%,
+    #0000 43.3%
+  );
+  opacity: 0.92;
+}
+.blank.themed b {
+  z-index: 1;
+  width: 36%;
+  margin-inline-end: 0;
+  font-size: 9.5cqi;
+}
+.blank b {
+  display: -webkit-box;
+  overflow: hidden;
+  width: 50%;
+  margin: 5cqi;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  color: var(--cream);
+  font-family: var(--display);
+  font-size: 11.5cqi;
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+  transform: skewX(-9deg);
+}
+/* A maior palavra do nome define o tamanho, para nenhuma quebrar no meio */
+.blank .long {
+  font-size: 10cqi;
+}
+.blank .longer {
+  font-size: 7.2cqi;
+}
+.blank.themed .long {
+  font-size: 7.4cqi;
+}
+.blank.themed .longer {
+  font-size: 5.3cqi;
 }
 .pic .r18 {
   position: absolute;
   inset-block-start: 0.45rem;
   inset-inline-start: 0.45rem;
 }
+.index > .feed {
+  margin-block-start: 2rem;
+}
+/* Linhas discretas no fim da lista: mods 18+ escondidos e o convite para o feed. */
 .adult-note {
+  margin-block-start: 1.5rem;
+}
+.adult-note,
+.feed {
   padding-block: 1.1rem;
   border-block-start: 2px solid var(--line);
   color: var(--muted);
@@ -440,7 +517,6 @@ h2 {
   background: radial-gradient(circle at 1.85rem 50%, var(--ink) 0.45rem, var(--sign) 0.5rem);
   box-shadow: none;
 }
-
 /* Idioma */
 .lang {
   position: relative;
@@ -459,13 +535,52 @@ h2 {
   content: "";
   width: 0.5rem;
   height: 0.5rem;
-  margin: -0.3rem 0 0 0.5rem;
+  margin: -0.2rem 0 0 0.5rem;
   border: solid currentColor;
   border-width: 0 2.4px 2.4px 0;
   rotate: 45deg;
 }
 .lang summary:hover {
   text-decoration: underline;
+}
+/* Os doze idiomas, em duas colunas. As bandeiras só carregam quando o menu abre. */
+.pick ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(8.5rem, 1fr));
+  gap: 0.15rem;
+}
+.pick a {
+  gap: 0.65rem;
+  width: 100%;
+  padding-inline: 0.6rem;
+  border-radius: 6px;
+}
+.pick a:hover {
+  background: var(--field);
+}
+.pick [aria-current] {
+  background: var(--panel);
+  font-weight: 800;
+}
+.pick [aria-current]::after {
+  content: "";
+  width: 0.45rem;
+  height: 0.8rem;
+  margin-inline-start: auto;
+  margin-block-start: -0.2rem;
+  border: solid var(--sign);
+  border-width: 0 3px 3px 0;
+  rotate: 45deg;
+}
+.top .pick ul {
+  inset-inline: auto 0;
+}
+.pick img {
+  flex: none;
+  width: 1.5rem;
+  height: 1rem;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px #ffffff40;
 }
 .lang ul {
   position: absolute;
@@ -477,7 +592,89 @@ h2 {
   background: var(--deep);
   box-shadow: 0 0 0 2px #ffffff40;
 }
-
+/* Conta de quem entrou: fica à vista em qualquer largura. */
+.avatar {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 10px;
+}
+.account summary {
+  gap: 0.6rem;
+}
+.account summary::after {
+  order: 1;
+  margin-inline-start: 0;
+}
+.account .avatar {
+  order: 2;
+}
+/* No topo não cabe um apelido em todos os idiomas: ele abre o menu, inteiro. */
+.drop .me {
+  padding: 0.8rem 1.25rem;
+  border-block-end: 2px solid #ffffff26;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+.drop {
+  position: absolute;
+  z-index: 9;
+  inset-block-start: calc(100% + 0.6rem);
+  inset-inline-end: 0;
+  min-width: 15.5rem;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--deep);
+  box-shadow:
+    0 0 0 2px #ffffff40,
+    0 18px 40px #0009;
+}
+.drop ul {
+  position: static;
+  padding: 0.5rem;
+  box-shadow: none;
+}
+.drop a {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 2.75rem;
+  padding: 0 0.8rem;
+  border-radius: 8px;
+  text-decoration: none;
+}
+.drop a:hover {
+  background: var(--field);
+}
+.drop a[aria-current] {
+  background: var(--panel);
+}
+.drop svg {
+  flex: none;
+  width: 1.35rem;
+  height: 1.35rem;
+  fill: var(--lilac);
+}
+.drop .send {
+  display: none;
+}
+.drop button {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0 1rem;
+  border: 0;
+  background: linear-gradient(90deg, var(--dusk));
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+.drop button:hover {
+  text-decoration: underline;
+}
+.drop :is(a, button):focus-visible {
+  outline-offset: -4px;
+  border-radius: 10px;
+}
 /* Avisos e páginas simples */
 .skip {
   position: absolute;
@@ -495,8 +692,8 @@ h2 {
   translate: 0 0;
 }
 .notice {
-  padding: 0.45rem 1.25rem 0.35rem;
-  background: var(--ink);
+  padding: 0.4rem 1.25rem;
+  background: #3a1b4d;
   color: #fff;
   font-size: 0.95rem;
   line-height: 1.35;
@@ -511,6 +708,7 @@ h2 {
 }
 .message {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
   justify-items: start;
   padding-block: 4rem 2rem;
@@ -520,7 +718,7 @@ h2 {
 }
 .message h1,
 .results h1 {
-  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  font-size: clamp(2.6rem, 6vw, 4.25rem);
 }
 .message .search {
   width: 100%;
@@ -556,74 +754,33 @@ h2 {
 .results .rows {
   margin-block-start: 1.25rem;
 }
-.search input {
-  border: 2px solid transparent;
-}
-.results .search input,
-.message .search input {
-  border-color: var(--muted);
-}
 .down {
   padding: 1.1rem;
-  border-radius: 10px;
+  border-radius: var(--radius);
   box-shadow: inset 0 0 0 2px var(--muted);
 }
 .down b {
   display: block;
   font-size: 1.1rem;
 }
-.chooser main {
-  position: relative;
-  display: grid;
-  gap: 2rem;
-  align-content: center;
-  padding-block: 4rem;
-}
-.chooser .logo {
-  font-size: 3rem;
-}
-.chooser .logo svg {
-  width: 5rem;
-  height: 5rem;
-}
-.chooser ul {
-  display: grid;
-  gap: 0.75rem;
-  max-width: 36rem;
-}
-.chooser li a {
-  display: block;
-  padding: 1rem 1.25rem 0.8rem;
-  border-radius: 8px;
-  background: var(--panel);
-  text-decoration: none;
-}
-.chooser li a:hover {
-  background: var(--field);
-}
-.chooser li b {
-  display: block;
-  font-size: 1.35rem;
-}
-
 /* Janelas */
 dialog {
   width: min(27rem, 100% - 2rem);
   max-height: calc(100% - 2rem);
   padding: 1.75rem;
   border: 0;
-  border-radius: 14px;
+  border-radius: 20px;
   background: var(--panel);
   color: var(--text);
   overflow: auto;
-  box-shadow: 0 0 0 2px var(--muted);
+  box-shadow: 0 0 0 1.5px var(--line);
 }
 dialog input::placeholder {
   color: var(--muted);
   opacity: 1;
 }
 dialog::backdrop {
-  background: #0d0716d9;
+  background: #07050fd9;
 }
 dialog[open] {
   display: grid;
@@ -647,9 +804,9 @@ dialog label {
 }
 dialog input {
   min-height: 2.75rem;
-  padding: 0.2rem 0.9rem 0;
+  padding: 0 0.9rem;
   border: 2px solid var(--muted);
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--field);
 }
 dialog .terms {
@@ -696,7 +853,6 @@ dialog .btn {
   stroke-width: 2.6;
   stroke-linecap: round;
 }
-
 /* Foto atrás do começo da página */
 main {
   position: relative;
@@ -727,23 +883,37 @@ main {
   filter: blur(28px) saturate(1.3);
   scale: 1.15;
 }
-
 /* Cartões de mod */
 .head {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: 0.75rem 1.5rem;
+  gap: 0.6rem 1.5rem;
   margin-block-end: 1.25rem;
 }
-.head > a {
-  font-weight: 600;
+/* "Ver todos" no fim do título de cada seção */
+.head > a,
+.all {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0.2rem 1.1rem;
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--lilac);
+  font-weight: 500;
+  text-decoration: none;
+}
+.head > a:hover,
+.all:hover {
+  background: var(--field);
+  color: var(--cream);
 }
 .tiles {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 2rem 1.25rem;
+  gap: 1.1rem;
 }
 .mod {
   position: relative;
@@ -751,19 +921,18 @@ main {
 .mod .pic {
   display: block;
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: var(--radius);
 }
 .mod .pic img {
-  transition: filter 0.15s;
+  transition: scale 0.35s cubic-bezier(0.2, 0.7, 0.3, 1);
 }
 .mod:hover .pic img {
-  filter: brightness(1.12);
+  scale: 1.045;
 }
 .mod h3 {
-  font-size: 1.2rem;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.25;
 }
 .mod h3 a {
   text-decoration: none;
@@ -771,74 +940,66 @@ main {
 .mod h3 a:hover {
   text-decoration: underline;
 }
+/* Quadro inteiro: foto em cima, e quem fez com os números sempre na última linha */
+.tile {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--panel);
+  transition: background-color 0.15s;
+}
+.tile:hover {
+  background: var(--field);
+}
+.tile .pic {
+  flex: none;
+  border-radius: 0;
+}
 .tile .info {
-  padding-block-start: 0.7rem;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.85rem 1rem 1rem;
 }
-.tile .stats {
-  margin-block-start: 0.35rem;
+.tile .sum {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--muted);
+  font-size: 0.975rem;
+  line-height: 1.4;
 }
-/* Categoria, com o mesmo desenho da barra */
+.tile .by {
+  margin-block-start: auto;
+  padding-block-start: 0.35rem;
+  font-size: 0.975rem;
+}
+/* Tipo do mod, com o desenho e a cor da barra */
 .kind {
-  --slot: var(--deep);
-  --support: var(--lilac);
   position: absolute;
   z-index: 2;
-  inset-block-start: 0.5rem;
-  inset-inline-end: 0.5rem;
+  inset-block-start: 0.6rem;
+  inset-inline-end: 0.6rem;
   display: grid;
   place-items: center;
   width: 2.25rem;
   height: 2.25rem;
-  border-radius: 6px;
-  background: #140c1de0;
-  color: #fff;
 }
 .kind svg {
-  width: 1.5rem;
-  height: 1.5rem;
+  width: 1.65rem;
+  height: 1.65rem;
 }
-/* Destaque: o texto fica sobre a foto, e o cartão inteiro leva ao mod */
-.poster {
-  display: grid;
-  overflow: hidden;
-  border-radius: 8px;
+/* Nome de mod, tópico, coleção ou notícia: texto de pessoa fica como foi escrito, na fonte do texto. */
+:is(.mod, .topics, .set, .news, .cases) :is(h2, h3) {
+  color: var(--text);
+  font-family: var(--font);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
 }
-.poster > :is(.pic, .info) {
-  grid-area: 1 / 1;
-}
-.poster .pic {
-  height: 100%;
-  border-radius: 0;
-}
-.poster .pic :is(img, .blank) {
-  height: 100%;
-}
-.poster .pic::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(0deg, #0f0817f2, #0f0817b8 38%, #0f081700 72%);
-}
-.poster .info {
-  z-index: 1;
-  align-self: end;
-  padding: 1rem;
-}
-.poster h3 a::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-.poster .by a {
-  position: relative;
-}
-.poster :is(.by, .stats) {
-  color: #e6dcee;
-}
-.poster .stats {
-  margin-block-start: 0.3rem;
-}
-
 /* Números de um mod */
 .stats {
   display: flex;
@@ -858,15 +1019,14 @@ main {
 .stats svg {
   width: 1rem;
   height: 1rem;
-  margin-block-start: -0.15rem;
   fill: currentColor;
 }
 .stats .version {
-  padding: 0.1rem 0.45rem 0;
-  border-radius: 4px;
+  padding: 0.05rem 0.5rem;
+  border-radius: 6px;
   background: var(--line);
   color: var(--text);
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.35;
 }
 .numbers {
@@ -876,7 +1036,6 @@ main {
   gap: 0.25rem 0.85rem;
   margin-block-start: 0.5rem;
 }
-
 .by {
   color: var(--muted);
 }
@@ -892,8 +1051,13 @@ footer a {
   min-height: 1.5rem;
 }
 .by a {
-  color: var(--text);
-  font-weight: 700;
+  color: var(--lilac);
+  font-weight: 500;
+  text-decoration: none;
+}
+.by a:hover {
+  color: var(--cream);
+  text-decoration: underline;
 }
 .compat {
   display: flex;
@@ -917,82 +1081,16 @@ footer a {
   background: var(--sign);
   box-shadow: 0 0 0 1.5px var(--ink);
 }
-
-.ad {
-  display: grid;
-  place-items: center;
-  min-height: 7rem;
-  margin-block: 3.5rem;
-  border: 2px dashed var(--line);
-  border-radius: 6px;
-  color: var(--muted);
-  text-align: center;
-  padding: 1rem;
-}
-
-.news {
-  display: grid;
-  gap: 1.5rem;
-}
-.news li {
-  display: grid;
-  grid-template-columns: 11.5rem minmax(0, 1fr);
-  gap: 1.1rem;
-  align-items: start;
-}
-.news .pic {
-  display: block;
-  overflow: hidden;
-  border-radius: 8px;
-}
-.news :is(h2, h3) {
-  font-size: 1.2rem;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-}
-.news :is(h2, h3) a {
-  text-decoration: none;
-}
-.news :is(h2, h3) a:hover {
-  text-decoration: underline;
-}
-.news p {
-  margin-block-start: 0.35rem;
-  color: var(--muted);
-  line-height: 1.4;
-}
-.news time {
-  font-size: 0.925rem;
-}
-.news.featured {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem 2rem;
-}
-.news.featured > :first-child {
-  grid-row: span 4;
-  grid-template-columns: minmax(0, 1fr);
-  align-content: start;
-}
-.news.featured > :first-child :is(h2, h3) {
-  font-size: 1.75rem;
-  font-weight: 900;
-  letter-spacing: -0.02em;
-}
-.news.featured > :not(:first-child) .sum {
-  display: none;
-}
 .index {
   padding-block-start: 2.75rem;
 }
 .index h1 {
   margin-block-end: 1.5rem;
-  font-size: clamp(2.1rem, 5vw, 3rem);
+  font-size: clamp(2.6rem, 6vw, 4rem);
 }
 .cover {
-  border-radius: 8px;
+  border-radius: var(--radius);
 }
-
 /* Lista */
 .crumbs {
   padding-block: 1.5rem 0.5rem;
@@ -1016,108 +1114,19 @@ footer a {
   padding-block-end: 1.75rem;
 }
 .list-head h1 {
-  font-size: clamp(2.5rem, 5vw, 3.75rem);
+  font-size: clamp(2.9rem, 7vw, 5.25rem);
 }
 .list-head p {
   color: var(--muted);
   max-width: 46ch;
   margin-block-start: 0.5rem;
 }
-.listing {
-  display: grid;
-  grid-template-columns: 14.5rem minmax(0, 1fr);
-  gap: 3rem;
-  align-items: start;
-}
-.filters fieldset {
-  border: 0;
-  margin: 0 0 1.6rem;
-  padding: 0;
-}
-.filters legend {
-  font-weight: 700;
-  padding: 0;
-  margin-block-end: 0.4rem;
-}
-.filters fieldset > label {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  min-height: 2rem;
-}
-.filters input {
-  flex: none;
-  width: 1.15rem;
-  height: 1.15rem;
-  accent-color: var(--red);
-  margin: 0;
-}
-.filters summary {
-  display: none;
-}
-.filters::details-content {
-  content-visibility: visible;
-  block-size: auto;
-}
-.filters .select {
-  width: 100%;
-}
-.filters .btn {
-  width: 100%;
-}
-.filters form > p {
-  margin-block-start: 0.75rem;
-}
-.sort {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  max-width: 100%;
-}
-.sort .select {
-  min-width: 0;
-}
 .select {
   min-height: 2.75rem;
-  padding: 0.3rem 0.8rem 0;
-  border: 2px solid var(--muted);
-  border-radius: 8px;
-  background: var(--field);
-}
-.rows > li {
-  display: grid;
-  grid-template-columns: 17rem minmax(0, 1fr);
-  gap: 1.5rem;
-  padding-block: 1.4rem;
-  border-block-start: 2px solid var(--line);
-}
-.rows .mod h2 {
-  margin: 0;
-  font-size: 1.45rem;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-}
-.rows .mod h2 a {
-  display: inline-block;
-  min-height: 1.5rem;
-  text-decoration: none;
-}
-.rows .mod h2 a:hover {
-  text-decoration: underline;
-}
-.rows .ad {
-  grid-column: 1 / -1;
-  margin: 0;
-}
-.rows .pic {
-  align-self: start;
-  overflow: hidden;
-  border-radius: 8px;
-}
-.rows .sum {
-  margin-block-start: 0.45rem;
-  max-width: 52ch;
+  padding: 0 0.9rem;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
 }
 .pages {
   display: flex;
@@ -1127,130 +1136,9 @@ footer a {
   padding-block: 2rem;
   border-block-start: 2px solid var(--line);
 }
-
-/* Página de mod */
-.title {
-  padding-block-end: 1.5rem;
-}
-.title h1 {
-  font-size: clamp(2.6rem, 6vw, 4.5rem);
-}
-.title .r18 {
-  margin-inline-start: 0.75rem;
-  font-size: 1.25rem;
-  letter-spacing: 0;
-  vertical-align: middle;
-}
-.title .by {
-  font-size: 1.2rem;
-  margin-block-start: 0.5rem;
-}
-.modpage {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 22rem;
-  grid-template-areas: "media act" "body act";
-  gap: 2.25rem 3rem;
-  align-items: start;
-}
-.media {
-  grid-area: media;
-}
-.act {
-  grid-area: act;
-  display: grid;
-  gap: 1.5rem;
-  padding: 1.25rem;
-  border-radius: 10px;
-  background: var(--panel);
-}
-.body {
-  grid-area: body;
-}
-.media > img {
-  width: 100%;
-  max-height: 80vh;
-  border-radius: 8px;
-  object-fit: contain;
-}
-.thumbs {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 0.6rem;
-  margin-block-start: 0.6rem;
-}
-.thumbs img {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  border-radius: 4px;
-  object-fit: cover;
-}
-.thumbs [aria-current] img {
-  outline: 3px solid var(--red);
-  outline-offset: 2px;
-}
-.dest {
-  margin-block-start: 0.6rem;
-  color: var(--muted);
-  overflow-wrap: anywhere;
-}
-.dest b {
-  color: var(--text);
-}
-.warning {
-  display: grid;
-  grid-template-columns: 3.5rem 1fr;
-  gap: 1rem;
-  padding: 1.1rem;
-  background: var(--sign);
-  color: var(--ink);
-  border-radius: 10px;
-  box-shadow:
-    inset 0 0 0 4px var(--sign),
-    inset 0 0 0 6.5px var(--ink);
-}
-.warning svg {
-  width: 3.5rem;
-}
-.warning b {
-  display: block;
-  line-height: 1.25;
-  margin-block-end: 0.25rem;
-  font-size: 1.1rem;
-}
-.warning p {
-  line-height: 1.4;
-  font-size: 1rem;
-}
-.scan {
-  padding-block: 1.25rem;
-  border-block: 2px solid var(--line);
-}
-.scan b {
-  display: block;
-  font-size: 1.1rem;
-}
-.scan p {
-  color: var(--muted);
-  font-size: 1rem;
-  line-height: 1.45;
-  margin-block: 0.25rem 0.5rem;
-}
-.scan code {
-  display: block;
-  font:
-    400 0.9rem / 1.4 Overpass,
-    sans-serif;
-  font-feature-settings: "tnum";
-  overflow-wrap: anywhere;
-  margin-block-end: 0.5rem;
-}
-.act h2 {
-  font-size: 1.25rem;
-  margin-block-end: 0.5rem;
-}
 .facts {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: fit-content(50%) minmax(0, 1fr);
   gap: 0.3rem 1.25rem;
 }
 .facts dt {
@@ -1260,10 +1148,6 @@ footer a {
   font-weight: 600;
   overflow-wrap: anywhere;
   text-align: end;
-}
-.needs li {
-  padding-block: 0.4rem;
-  border-block-start: 2px solid var(--line);
 }
 .tabs {
   display: flex;
@@ -1276,15 +1160,15 @@ footer a {
 }
 .tabs a {
   flex: none;
-  padding-block: 0.6rem 0.5rem;
-  font-weight: 700;
+  padding-block: 0.55rem;
+  font-weight: 600;
   text-decoration: none;
   color: var(--muted);
-  border-block-end: 5px solid transparent;
+  border-block-end: 4px solid transparent;
 }
 .tabs a:is(:hover, [aria-current]) {
-  color: var(--text);
-  border-color: var(--lilac);
+  color: var(--cream);
+  border-color: var(--pink);
 }
 [hidden] {
   display: none !important;
@@ -1296,7 +1180,7 @@ footer a {
   margin-block-start: 1rem;
 }
 .prose h2 {
-  font-size: 1.4rem;
+  font-size: 1.75rem;
   margin-block-start: 2rem;
 }
 .prose .lead {
@@ -1326,75 +1210,16 @@ footer a {
   border-radius: 4px;
   background: var(--panel);
   font-size: 0.95em;
+  overflow-wrap: anywhere;
 }
-.body section + section {
-  margin-block-start: 2.5rem;
-}
-.body section {
-  scroll-margin-block-start: 1rem;
-}
-.body section > h2 {
-  margin-block-end: 0.75rem;
-  font-size: 1.4rem;
-}
-.versions li {
-  display: grid;
-  grid-template-columns: 5rem 1fr;
-  gap: 0 1rem;
-  padding-block: 0.75rem;
-  border-block-start: 2px solid var(--line);
-}
-.versions h3 {
-  font-size: 1.0625rem;
-}
-.versions time {
-  color: var(--muted);
-}
-.versions p {
-  grid-column: 2;
-}
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-.tags a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.25rem;
-  padding: 0.1rem 0.8rem 0;
-  border-radius: 6px;
-  box-shadow: inset 0 0 0 2px var(--line);
-  font-weight: 600;
-  text-decoration: none;
-}
-.tags a:hover {
-  box-shadow: inset 0 0 0 2px currentColor;
-}
-.social {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-}
-.social .btn {
-  flex: 1;
-  padding-inline: 0.8rem;
-}
-.sticky {
-  display: none;
-}
-
 main {
   flex: 1 0 auto;
-}
-.also {
-  margin-block-start: 3.5rem;
 }
 footer {
   margin-block-start: 4rem;
   padding-block: 2.5rem;
   background: var(--deep);
-  color: #d9cde2;
+  color: var(--muted);
 }
 footer .wrap {
   display: grid;
@@ -1405,10 +1230,15 @@ footer li {
   padding-block: 0.2rem;
 }
 footer h2 {
-  margin-block-end: 0.4rem;
-  font-size: 1.0625rem;
-  font-weight: 700;
-  letter-spacing: 0;
+  margin-block-end: 0.5rem;
+  font-size: 1.4rem;
+}
+footer a {
+  text-decoration: none;
+}
+footer a:hover {
+  color: var(--cream);
+  text-decoration: underline;
 }
 footer p + p {
   margin-block-start: 1rem;
@@ -1416,8 +1246,38 @@ footer p + p {
 footer p {
   max-width: 44ch;
 }
-
-@media (max-width: 72rem) {
+footer .languages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr));
+  column-gap: 1rem;
+}
+footer .auto {
+  color: var(--muted);
+}
+/* Notebook de 1280 px: letras um pouco menores antes de dobrar */
+@media (min-width: 80rem) and (max-width: 84rem) {
+  .top nav {
+    gap: 0.75rem;
+    font-size: 1.25rem;
+  }
+  :root:lang(fr) .top nav {
+    gap: 0.7rem;
+    font-size: 1.15rem;
+  }
+}
+/* Com conta, o topo leva também o sino e o apelido: o menu cede o lugar. */
+@media (min-width: 66rem) {
+  .top:has(.account) nav {
+    gap: 0.65rem;
+    font-size: 1.18rem;
+  }
+  :root:is(:lang(fr), :lang(pl)) .top:has(.account) nav {
+    gap: 0.6rem;
+    font-size: 1.1rem;
+  }
+}
+/* O cabeçalho dobra antes de faltar lugar: com conta e em francês, ele é o mais largo. */
+@media (max-width: 79.99rem) {
   .top .wrap {
     position: relative;
   }
@@ -1443,73 +1303,31 @@ footer p {
     background: var(--deep);
     box-shadow: 0 0 0 2px #ffffff40;
   }
-  .lang ul {
+  .more .lang ul {
     position: static;
-    padding-block: 0;
+    padding: 0;
     box-shadow: none;
   }
-  .hotbar a {
-    padding-inline: 0;
-    font-size: 0.9rem;
-  }
+}
+@media (max-width: 72rem) {
   .tiles {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
-@media (max-width: 60rem) {
-  .news.featured {
-    grid-template-columns: minmax(0, 1fr);
+@media (max-width: 66rem) {
+  .top nav {
+    gap: 1.1rem;
   }
-  .filters:not([open])::details-content {
-    content-visibility: hidden;
-    block-size: 0;
+  .btn.join.send,
+  .account summary::after {
+    display: none;
   }
-  .hotbar ul {
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(6.1rem, max-content);
-    overflow: auto hidden;
-    scroll-snap-type: x proximity;
-    scrollbar-width: none;
-    border-radius: 8px;
-  }
-  .hotbar li {
-    scroll-snap-align: start;
-  }
-  .hotbar a {
-    outline-offset: -3px;
-  }
-  .listing,
-  .modpage {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .modpage {
-    grid-template-areas: "media" "act" "body";
-  }
-  .filters summary {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 2.75rem;
-    font-weight: 700;
-    border-radius: 8px;
-    box-shadow: inset 0 0 0 2px currentColor;
-    cursor: pointer;
-  }
-  .filters[open] summary {
-    margin-block-end: 1.25rem;
-  }
-  .listing {
-    gap: 1.5rem;
-  }
-  .rows > li {
-    grid-template-columns: 11rem minmax(0, 1fr);
+  .drop .send {
+    display: block;
   }
 }
-@media (max-width: 44rem) {
-  .wrap {
-    width: calc(100% - 2rem);
-  }
+/* O menu desce para uma linha só dele. */
+@media (max-width: 54rem) {
   .top .wrap {
     flex-wrap: wrap;
     gap: 0 0.5rem;
@@ -1518,6 +1336,11 @@ footer p {
   .top nav {
     order: 3;
     width: 100%;
+  }
+}
+@media (max-width: 44rem) {
+  .wrap {
+    width: calc(100% - 2rem);
   }
   .tools {
     gap: 0.15rem;
@@ -1530,47 +1353,36 @@ footer p {
   .burger {
     width: 2.5rem;
   }
-  .hotbar ul {
-    grid-auto-columns: minmax(5.3rem, max-content);
-  }
-  .find {
-    justify-content: center;
-    width: 2.5rem;
-  }
-  .find svg {
-    display: block;
-  }
-  .find span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-  .hotbar a {
-    font-size: 0.9rem;
-    padding-block: 0.6rem 0.4rem;
-    gap: 0.35rem;
-  }
-  .hotbar svg {
-    width: 2.3rem;
-    height: 2.3rem;
-  }
   .search {
     margin-block-start: 1rem;
   }
   .search input {
-    min-height: 3rem;
+    min-height: 2.75rem;
+    padding-inline: 0.9rem 0.3rem;
+    font-size: 1rem;
+  }
+  .search .btn {
+    padding-inline: 1.1rem;
   }
   .tiles {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem 0.9rem;
+    gap: 0.75rem;
+  }
+  h2 {
+    font-size: 1.75rem;
+  }
+  .tile .info {
+    padding: 0.7rem 0.75rem 0.8rem;
   }
   .tile h3 {
-    font-size: 1.05rem;
+    font-size: 1rem;
   }
   .tile :is(.stats, .by, .compat) {
     font-size: 0.875rem;
+  }
+  /* Dois por linha: sobra lugar só para o nome, quem fez e os números. */
+  .tile .sum {
+    display: none;
   }
   .stats {
     gap: 0.2rem 0.65rem;
@@ -1580,6 +1392,7 @@ footer p {
     margin: 0;
     padding: 0;
     border: 0;
+    white-space: normal;
   }
   .tile .heart,
   :is(.tile, .rows) .version {
@@ -1593,76 +1406,52 @@ footer p {
     width: 1.25rem;
     height: 1.25rem;
   }
-  .news li {
-    grid-template-columns: 7.5rem minmax(0, 1fr);
-    gap: 0.9rem;
-  }
-  .news .sum {
-    display: none;
-  }
   footer .wrap {
     grid-template-columns: 1fr;
     gap: 1.75rem;
   }
-  .rows > li {
-    grid-template-columns: 8rem minmax(0, 1fr);
-    gap: 0.9rem;
+}
+/* O nome aparece inteiro até em 320 px, com o botão de cadastro mais comprido, o russo. A busca desce para o menu. */
+@media (max-width: 30rem) {
+  .top .find {
+    position: absolute;
+    inset-block-end: 0.5rem;
+    inset-inline-end: 0;
   }
-  .rows .mod h2 {
-    font-size: 1.15rem;
+  .top .wrap:has(.find) nav {
+    width: calc(100% - 2.5rem);
+    margin-inline-end: auto;
   }
-  .rows .sum {
-    display: none;
-  }
-  .title {
-    padding-block-end: 1rem;
-  }
-  .title .by {
-    font-size: 1.05rem;
-  }
-  .modpage {
-    gap: 1.25rem;
-  }
-  .thumbs {
-    display: none;
-  }
-  .act {
-    gap: 1.1rem;
-    padding: 0;
-    background: none;
-  }
-  .sticky {
-    position: fixed;
-    inset: auto 0 0;
-    z-index: 5;
-    display: block;
-    padding: 0.6rem 1rem;
-    background: var(--page);
-    border-block-start: 2px solid var(--line);
-    translate: 0 110%;
-    visibility: hidden;
-    transition:
-      translate 0.2s,
-      visibility 0.2s;
-  }
-  .sticky.on {
-    translate: 0 0;
-    visibility: visible;
+  /* Em idioma de nomes compridos, a linha rola de lado. */
+  .top nav {
+    gap: 0.8rem;
+    overflow: auto hidden;
+    font-size: 0.95rem;
+    scrollbar-width: none;
   }
 }
 @media (max-width: 25rem) {
-  .logo {
-    font-size: 1.3rem;
-    gap: 0.35rem;
-  }
   .logo svg {
-    width: 2rem;
-    height: 2rem;
+    height: 2.4rem;
   }
 }
-@media (max-width: 22.5rem) {
-  .logo span {
-    display: none;
+@media (max-width: 21.9rem) {
+  .top nav {
+    gap: 0.65rem;
+    font-size: 0.95rem;
+  }
+  .logo svg {
+    height: 2.15rem;
+  }
+  .btn.join {
+    padding-inline: 0.5rem;
+    margin-inline: 0;
+    font-size: 0.85rem;
+  }
+}
+@media (max-width: 21rem) {
+  .pick ul {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1672,4 +1461,81 @@ footer p {
     animation: none !important;
     transition: none !important;
   }
+}
+/* Uma cor por tipo de mod, na barra, no cartão e no mod sem foto. De onde vêm: docs/design/README.md.
+   --slot é o quadrado e --glyph, o desenho: branco ou escuro, o que contrastar mais.
+   A primeira é a de misc e vale também para tipo que não estiver aqui. */
+[data-kind] {
+  --slot: #546e7a;
+  --glyph: #fff;
+  --support: color-mix(in srgb-linear, var(--glyph) 82%, var(--slot));
+}
+[data-kind="sounds"] {
+  --slot: #6c5ce7;
+}
+[data-kind="vehicles"] {
+  --slot: #52caf5;
+  --glyph: var(--deep);
+}
+[data-kind="scripts"] {
+  --slot: #78d777;
+  --glyph: var(--deep);
+}
+[data-kind="maps"] {
+  --slot: #ef6c00;
+  --glyph: var(--deep);
+}
+[data-kind="graphics"] {
+  --slot: #c6a1f6;
+  --glyph: var(--deep);
+}
+[data-kind="characters"] {
+  --slot: #fedad4;
+  --glyph: var(--deep);
+}
+[data-kind="weapons"] {
+  --slot: #ffd463;
+  --glyph: var(--deep);
+}
+[data-kind="paint"] {
+  --slot: #ff3d9a;
+  --glyph: var(--deep);
+}
+[data-kind="tools"] {
+  --slot: #22e8cc;
+  --glyph: var(--deep);
+}
+:is(.hotbar svg, .kind) {
+  border-radius: 26%;
+  background: var(--slot);
+  box-shadow: 0 0 0 1.5px #0b0918b3;
+  color: var(--glyph);
+}
+[data-kind] .c {
+  fill: currentColor;
+}
+[data-kind] .a {
+  fill: var(--support);
+}
+[data-kind] .s {
+  fill: var(--slot);
+}
+[data-kind] .ring {
+  stroke: var(--slot);
+  stroke-width: 2.4;
+}
+[data-kind] :is(.lc, .la, .ls) {
+  fill: none;
+  stroke-width: 3.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[data-kind] .lc {
+  stroke: currentColor;
+}
+[data-kind] .la {
+  stroke: var(--support);
+}
+[data-kind] .ls {
+  stroke: var(--slot);
 }

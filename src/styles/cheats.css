@@ -1,0 +1,403 @@
+/* Cheats de GTA 6. A pessoa está com o controle na mão e o celular do lado: as setas mandam na página. */
+.cheats {
+  /* Altura da barra presa no topo, para o título do grupo não parar embaixo dela. */
+  --bar: 7.5rem;
+}
+.cheats [data-hue="player"] {
+  --hue: var(--peach);
+}
+.cheats [data-hue="wanted"] {
+  --hue: var(--lilac);
+}
+.cheats [data-hue="weapons"] {
+  --hue: var(--pink);
+}
+.cheats [data-hue="vehicles"] {
+  --hue: var(--cream);
+}
+.cheats [data-hue="world"] {
+  --hue: var(--peach);
+}
+.cheats [data-hue="screen-filters"] {
+  --hue: var(--lilac);
+}
+
+/* Começo: a resposta, como digitar e o que se perde */
+.cheats-head {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  max-width: 46rem;
+  padding-block-end: 2.25rem;
+}
+.cheats-head h1 {
+  font-size: clamp(2.9rem, 9vw, 5.25rem);
+}
+.cheats-head > p {
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+.cheats-head > .checked {
+  font-size: 1rem;
+}
+.checked time {
+  white-space: nowrap;
+}
+.hold {
+  white-space: nowrap;
+}
+.hold kbd {
+  display: inline-block;
+  min-width: 2.4em;
+  padding: 0.02em 0.5em;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  background: var(--field);
+  color: var(--cream);
+  font: 600 0.95em / 1.45 var(--font);
+  text-align: center;
+}
+.cheats-start {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+.cheats-start > section {
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+.cheats-start h2 {
+  margin-block-end: 1rem;
+}
+.steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 1.75rem;
+  counter-reset: step;
+}
+.steps li {
+  position: relative;
+  min-height: 2.25rem;
+  padding-inline-start: 2.75rem;
+  counter-increment: step;
+}
+.steps li::before {
+  position: absolute;
+  inset-block-start: 0.1rem;
+  inset-inline-start: 0;
+  content: counter(step);
+  color: var(--pink);
+  font: 800 2.5rem / 0.9 var(--display);
+}
+.cheats-start > .care {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--peach) 60%, var(--page));
+}
+.care h2 {
+  color: var(--peach);
+}
+.care ul {
+  display: grid;
+  gap: 0.75rem;
+  padding-inline-start: 1.1rem;
+  list-style: disc;
+}
+.care li::marker {
+  color: var(--peach);
+}
+
+/* Barra presa no topo: busca e grupos */
+.codes {
+  margin-block-start: 1.5rem;
+}
+.cheat-bar {
+  position: sticky;
+  z-index: 2;
+  inset-block-start: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.6rem;
+  padding-block: 0.6rem;
+  background: var(--page);
+  /* O fundo vai de ponta a ponta da tela sem criar rolagem lateral. */
+  box-shadow: 0 0 0 100vmax var(--page);
+  clip-path: inset(0 -100vmax);
+}
+#cheat-find {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+#cheat-find label {
+  flex: none;
+  max-width: 45%;
+  font-weight: 600;
+}
+#cheat-find input {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 1.5px solid var(--muted);
+  border-radius: 999px;
+  background: var(--field);
+}
+/* Guarda o lugar da busca enquanto o script não chega, para a página não pular. */
+@media (scripting: enabled) {
+  #cheat-find[hidden] {
+    display: flex !important;
+    visibility: hidden;
+  }
+}
+.cheat-bar ul {
+  display: flex;
+  gap: 0.5rem;
+  overflow: auto hidden;
+  scrollbar-width: none;
+}
+.cheat-bar li {
+  flex: none;
+}
+.cheat-bar a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--hue);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  outline-offset: -3px;
+}
+.cheat-bar a:focus-visible {
+  border-radius: 999px;
+}
+.cheat-bar a:hover {
+  background: var(--field);
+}
+.cheat-bar a span {
+  color: var(--muted);
+  font-weight: 400;
+}
+.cheat-bar a[aria-current] {
+  background: var(--hue);
+  color: var(--ink);
+}
+.cheat-bar a[aria-current] span {
+  color: inherit;
+}
+#cheat-found:not(:empty) {
+  padding-block: 0.6rem;
+  font-weight: 600;
+}
+
+/* Um grupo por bloco, cada um com a sua cor */
+.cheat-group {
+  padding-block: 1.5rem 1.25rem;
+  scroll-margin-block-start: calc(var(--bar) - 0.75rem);
+}
+.cheat-group h2 {
+  margin-block-end: 1rem;
+  color: var(--hue);
+  font-size: 2.5rem;
+}
+.cheat-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));
+  gap: 1rem;
+}
+/* As quatro partes ficam na mesma altura nos cartões da mesma linha. */
+.cheat {
+  position: relative;
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  row-gap: 0.4rem;
+  align-items: start;
+  padding: 1.1rem 1.1rem 1.2rem;
+  border-radius: var(--radius);
+  background: var(--panel);
+  scroll-margin-block-start: calc(var(--bar) + 0.75rem);
+}
+.cheat:target {
+  outline: 2px solid var(--hue);
+}
+.cheat h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+/* Cinco por linha: dá para guardar de cabeça um pedaço de cada vez, e a seta fica grande até em tela de 320. */
+.code {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 4rem));
+  gap: 0.4rem;
+  margin-block: 0.45rem 0.55rem;
+}
+.code svg {
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 15%;
+  border: 1.5px solid color-mix(in srgb, var(--hue) 38%, var(--field));
+  border-radius: 24%;
+  background: var(--field);
+  color: var(--hue);
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+.code .to-right {
+  rotate: 90deg;
+}
+.code .to-down {
+  rotate: 180deg;
+}
+.code .to-left {
+  rotate: -90deg;
+}
+.unlock {
+  display: grid;
+  gap: 0.5rem;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.unlock b {
+  color: var(--text);
+  font-weight: 600;
+}
+.unlock .doubt {
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--peach) 14%, var(--panel));
+  color: var(--peach);
+}
+
+/* Perguntas e o convite para os mods */
+.cheat-faq {
+  margin-block-start: 2rem;
+}
+.cheat-faq > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 2.5rem;
+  margin-block-start: 1.25rem;
+}
+.cheat-faq h3 {
+  margin-block-end: 0.35rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.cheat-faq p {
+  max-width: 62ch;
+}
+.cheat-mods {
+  display: grid;
+  gap: 0.75rem;
+  margin-block-start: 3rem;
+  padding: 1.75rem;
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+.cheat-mods .actions {
+  margin-block-start: 0.5rem;
+}
+
+@media (min-width: 60.01rem) {
+  .cheats {
+    --bar: 4.25rem;
+  }
+  .cheat-bar {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 1.25rem;
+    padding-block: 0.75rem;
+  }
+  #cheat-find input {
+    width: 15rem;
+  }
+  /* Sem script, os atalhos ficam com a linha toda. */
+  #cheat-find[hidden] + nav {
+    grid-column: 1 / -1;
+  }
+}
+@media (scripting: enabled) and (min-width: 60.01rem) {
+  #cheat-find[hidden] + nav {
+    grid-column: 2;
+  }
+}
+@media (max-width: 60rem) {
+  .cheats-start {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 44rem) {
+  .cheats-start > section {
+    padding: 1.25rem 1.1rem;
+  }
+  .steps,
+  .cheat-faq > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .steps {
+    gap: 1rem;
+  }
+  .cheat-faq > div {
+    gap: 1.5rem;
+  }
+  .cheat-group h2 {
+    font-size: 2.1rem;
+  }
+}
+/* Celular deitado: a barra presa cobriria metade da tela. */
+@media (max-height: 30rem) and (max-width: 60rem) {
+  .cheats {
+    --bar: 0.75rem;
+  }
+  .cheat-bar {
+    position: static;
+  }
+}
+/* No papel: preto no branco, só os códigos. */
+@media print {
+  :root {
+    --page: #fff;
+    --panel: #fff;
+    --field: #fff;
+    --text: #000;
+    --muted: #333;
+    --cream: #000;
+    --pink: #000;
+    --lilac: #000;
+    --peach: #000;
+    --line: #999;
+    color-scheme: light;
+  }
+  .top,
+  footer,
+  .backdrop,
+  .crumbs,
+  .cheat-bar,
+  .cheat-mods,
+  .cheats-head .btn {
+    display: none;
+  }
+  .cheat-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .cheat {
+    border: 1px solid var(--line);
+    break-inside: avoid;
+  }
+  .code {
+    grid-template-columns: repeat(5, 2rem);
+  }
+}

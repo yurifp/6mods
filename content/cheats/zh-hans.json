@@ -1,0 +1,246 @@
+{
+  "money-250000": {
+    "effect": "为你增加 25 万美元。",
+    "unlock": "靠出售赃物赚到 25 万美元。"
+  },
+  "unlimited-focus": {
+    "effect": "专注条永远不会耗尽。",
+    "unlock": "用爆头击杀 100 名敌人。"
+  },
+  "no-fall-damage": {
+    "effect": "从高处落下不再受伤。",
+    "unlock": "从约 12 米（40 英尺）高处自由落体并存活 20 次。"
+  },
+  "body-armor": {
+    "effect": "给你一件防弹衣。",
+    "unlock": "完成 100 次健身。"
+  },
+  "parachute": {
+    "effect": "给你一个降落伞。",
+    "unlock": "从约 91 米（300 英尺）以上高处完成 50 次跳伞或定点跳伞。"
+  },
+  "drunk": {
+    "effect": "让你和搭档喝醉。",
+    "unlock": "在酒上花费 2,500 美元。"
+  },
+  "repair-vehicle": {
+    "effect": "完全修好你正在驾驶的载具。",
+    "unlock": "在 Gellhorn Raceway、Thrillbilly Mud Club 和 Boone Speedway 的比赛中拿到 10 次第一。"
+  },
+  "unlimited-nitrous": {
+    "effect": "氮气和燃油永远用不完。",
+    "unlock": "完成 50 次特技跳跃。"
+  },
+  "raise-heat-level": {
+    "effect": "提高全地图的警方关注度。",
+    "unlock": "从 3 星通缉中逃脱 25 次。"
+  },
+  "raise-wanted-level": {
+    "effect": "提高你的通缉等级。",
+    "unlock": "从 3 星通缉中逃脱 50 次。"
+  },
+  "max-ammo": {
+    "effect": "补满你所有武器的弹药。",
+    "unlock": "在靶场拿到 25 枚铜牌或更好的奖牌。"
+  },
+  "infinite-ammo": {
+    "effect": "弹药永远用不完。",
+    "unlock": "在靶场拿到 25 枚银牌或更好的奖牌。"
+  },
+  "no-reload": {
+    "effect": "射击无需换弹，也不消耗弹药。",
+    "unlock": "在靶场拿到 25 枚金牌。"
+  },
+  "all-explosive-weapons": {
+    "effect": "给你全部爆炸类武器，弹药全满。",
+    "unlock": "投掷 100 枚手榴弹。"
+  },
+  "incendiary-ammo": {
+    "effect": "你的子弹会点燃目标。",
+    "unlock": "烧伤 100 名敌人。"
+  },
+  "exploding-bottles": {
+    "effect": "瓶子受到伤害就会爆炸。",
+    "unlock": "投掷 100 个燃烧瓶。"
+  },
+  "explosive-shotgun": {
+    "effect": "给你一把装有爆炸弹的 Shortstraw 霰弹枪。",
+    "unlock": "用爆炸伤害击中 100 名敌人。"
+  },
+  "hauners-h-at": {
+    "effect": "给你 Hauners H-AT 火箭筒。",
+    "unlock": "摧毁 100 辆载具。"
+  },
+  "attack-force": {
+    "effect": "子弹和近战攻击会把目标打飞。",
+    "unlock": "用近战击败 100 名敌人。"
+  },
+  "exploding-balls": {
+    "effect": "运动用球撞到东西就会爆炸。",
+    "unlock": "用爆炸伤害击中 20 名敌人。"
+  },
+  "vehicle-force": {
+    "effect": "用载具撞到的目标会飞出去。",
+    "unlock": "用载具击杀 25 名敌人。"
+  },
+  "rhino-tank": {
+    "effect": "召唤一辆坦克。",
+    "unlock": "完成全部生存挑战。"
+  },
+  "p996-lazer": {
+    "effect": "召唤 P-996 Lazer。",
+    "unlock": "完成所有类别的全部挑战。"
+  },
+  "lapwing-mallard": {
+    "effect": "召唤 Lapwing Mallard。",
+    "unlock": "完成 5 个载具挑战。"
+  },
+  "sea-sparrow": {
+    "effect": "在最近的水域召唤 Sea Sparrow。",
+    "unlock": "完成 5 个探索挑战。"
+  },
+  "airboat-09": {
+    "effect": "在最近的水域召唤一艘风力艇。",
+    "unlock": "完成 5 个生存挑战。"
+  },
+  "speeder-700-gt": {
+    "effect": "在最近的水域召唤 Speeder 700 GT。",
+    "unlock": "完成 5 个战斗挑战。"
+  },
+  "inflatable-flamingo": {
+    "effect": "在最近的水域召唤一只充气火烈鸟。",
+    "unlock": "摧毁 50 个可卡因火烈鸟。"
+  },
+  "progen-emerus": {
+    "effect": "召唤 Progen Emerus。",
+    "unlock": "完成全部载具挑战。"
+  },
+  "truffade-thrax": {
+    "effect": "召唤 Truffade Thrax。",
+    "unlock": "完成全部购物挑战。"
+  },
+  "bravado-banshee": {
+    "effect": "召唤 Bravado Banshee。",
+    "unlock": "完成全部战斗挑战。"
+  },
+  "65-vapid-dominator": {
+    "effect": "召唤 ’65 Vapid Dominator。",
+    "unlock": "完成全部健身挑战。"
+  },
+  "stanier-g2-taxi": {
+    "effect": "召唤一辆出租车。",
+    "unlock": "完成 5 个运动挑战。"
+  },
+  "interstate-ambulance": {
+    "effect": "召唤一辆救护车。",
+    "unlock": "在游戏中发现一辆，让它出现在进度菜单里。"
+  },
+  "mtl-pumper": {
+    "effect": "召唤一辆消防车。",
+    "unlock": "在游戏中发现一辆，让它出现在进度菜单里。"
+  },
+  "hvy-bulldozer": {
+    "effect": "召唤一辆推土机。",
+    "unlock": "在游戏中发现一辆，让它出现在进度菜单里。"
+  },
+  "brimstone-golfer": {
+    "effect": "召唤一辆高尔夫球车。",
+    "unlock": "完成全部运动挑战。"
+  },
+  "carbon-rs": {
+    "effect": "召唤 Nagasaki Carbon RS。",
+    "unlock": "完成全部探索挑战。"
+  },
+  "zombie-bobber": {
+    "effect": "召唤 Western Zombie Bobber。",
+    "unlock": "完成全部犯罪挑战。"
+  },
+  "sanchez": {
+    "effect": "召唤 Maibatsu Sanchez。",
+    "unlock": "完成 5 个犯罪挑战。"
+  },
+  "tuff-bmx": {
+    "effect": "召唤一辆 BMX 自行车。",
+    "unlock": "完成 5 个健身挑战。"
+  },
+  "boomazoom": {
+    "effect": "召唤一辆电动购物车。",
+    "unlock": "完成 5 个购物挑战。"
+  },
+  "move-time-forward": {
+    "effect": "让时钟快进。",
+    "unlock": "找到 10 块收藏手表。"
+  },
+  "pause-time-of-day": {
+    "effect": "让一天中的时间停住。",
+    "unlock": "找到 20 块收藏手表。"
+  },
+  "cycle-weather": {
+    "effect": "切换到下一种天气。",
+    "unlock": "揭开整张地图。"
+  },
+  "filter-golden-hour": {
+    "effect": "宽银幕画面，洒满金色光线。",
+    "unlock": "和搭档牵手累计 4 小时。"
+  },
+  "filter-powdered-sugar": {
+    "effect": "世界变成闪闪发光的白色。",
+    "unlock": "用 WAiNK 扫描全部太空垃圾。"
+  },
+  "filter-pinhole": {
+    "effect": "像针孔相机拍出的画面。",
+    "unlock": "和搭档一起清除 25 个帮派行动。"
+  },
+  "filter-neon-jungle": {
+    "effect": "整个世界多了霓虹光彩。",
+    "unlock": "发现全部 16 辆 Girlypop 载具。"
+  },
+  "filter-yesteryear": {
+    "effect": "像老式黑白电视的画面。",
+    "unlock": "发现 Ridgway。"
+  },
+  "filter-cataclysm": {
+    "effect": "整个世界弥漫着浑浊的烟雾。",
+    "unlock": "发现 Martha 的 Vamos，让它出现在进度菜单里。"
+  },
+  "filter-videotape": {
+    "effect": "像老录像带的画面。",
+    "unlock": "和搭档一起进行 50 次活动。"
+  },
+  "filter-dark-mirror": {
+    "effect": "画面上下颠倒并变暗。",
+    "unlock": "靠出售载具赚到 50 万美元。"
+  },
+  "filter-migraine": {
+    "effect": "画面模糊、扭曲。",
+    "unlock": "在 6 星通缉下存活 6 分钟。"
+  },
+  "filter-dollhouse": {
+    "effect": "窄框里的鲜艳色彩。",
+    "unlock": "和搭档一起度过 8 小时。"
+  },
+  "filter-bubblegum": {
+    "effect": "紫色和黄色，带着闪光。",
+    "unlock": "找到全部 24 张 Vice City Flamingos 卡片。"
+  },
+  "filter-fast-forward": {
+    "effect": "动态模糊，云朵飞快流动。",
+    "unlock": "完成 50 次冥想。"
+  },
+  "filter-fisheye": {
+    "effect": "鱼眼镜头的画面。",
+    "unlock": "钓到 100 条鱼。"
+  },
+  "filter-faded-glory": {
+    "effect": "像老式彩色电视的画面。",
+    "unlock": "和搭档一起抢劫 50 家商店。"
+  },
+  "filter-pixel-art": {
+    "effect": "把画面变成大块像素。",
+    "unlock": "靠出售收藏品赚到 25 万美元。"
+  },
+  "filter-hellscape": {
+    "effect": "红橙色调，热浪翻腾。",
+    "unlock": "偷走 100 辆警车。"
+  }
+}

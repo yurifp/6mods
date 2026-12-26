@@ -1,9 +1,8 @@
 ---
-import { render } from "astro:content";
 import { urls } from "@6mods/core";
 import { format, m } from "@6mods/i18n";
 import Layout from "../layouts/Layout.astro";
-import { getPage, type PageName } from "../lib/content.ts";
+import { getPage, type PageName, withContact } from "../lib/content.ts";
 import { alternates } from "../lib/request.ts";
 import "../styles/forms.css";
 
@@ -14,15 +13,25 @@ interface Props {
 const { name, photo } = Astro.props;
 const { locale } = Astro.locals;
 const options = { locale };
-const { entry, language } = await getPage(name, locale);
-const { Content } = await render(entry);
-const { title, description, updated, draft } = entry.data;
+const { entry, language, languages } = await getPage(name, locale);
+const { updated, draft } = entry.data;
+const names = {
+  about: m.about,
+  "content-policy": m.content_policy,
+  terms: m.terms,
+  privacy: m.privacy,
+  developers: m.open_developers,
+};
+// Sem tradução, só o texto fica em inglês: o título e o aviso são no idioma da pessoa.
+const notice = language === locale ? null : m.english_only({}, options);
+const title = notice ? names[name]({}, options) : entry.data.title;
 ---
-<Layout title={title} description={description} paths={alternates((l) => urls.page(l, name))} photo={photo}>
+<Layout title={title} description={notice ?? entry.data.description} paths={alternates((l) => urls.page(l, name))} languages={languages} photo={photo}>
   <div class="wrap narrow">
-    <h1 lang={language}>{title}</h1>
+    <h1>{title}</h1>
+    {notice && <p class="note">{notice}</p>}
     {draft && <p class="note">{m.draft_notice({}, options)}</p>}
-    <div class="prose" lang={language}><Content /></div>
+    <div class="prose" lang={language}><Fragment set:html={withContact(entry)} /></div>
     <p class="hint">{m.updated_on({ date: format.date(locale, updated.getTime()) }, options)}</p>
   </div>
 </Layout>

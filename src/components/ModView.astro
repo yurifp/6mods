@@ -3,18 +3,25 @@ import type { Game, ModPage } from "@6mods/catalog";
 import { LINK_DOWN_AFTER, safeExternalUrl, urls } from "@6mods/core";
 import { around, format, m, permissionText } from "@6mods/i18n";
 import { getTags } from "../lib/catalog.ts";
+import { authorCover, themePhoto } from "../lib/external.ts";
+import { statIcon } from "../lib/icons.ts";
 import { downloadPath, imageSource, previewSource, visitPath } from "../lib/outlets.ts";
+import Avatar from "./Avatar.astro";
 import Compat from "./Compat.astro";
 import Creator from "./Creator.astro";
+import Kind from "./Kind.astro";
 import NoCover from "./NoCover.astro";
+import "../styles/mod.css";
 
 interface Props {
   page: ModPage;
   game: Game;
   /** Prévia para quem enviou e para a moderação, dentro de outra página. */
   preview?: boolean;
+  /** Abre nos comentários, e não na descrição. */
+  isTalking?: boolean;
 }
-const { page, game, preview = false } = Astro.props;
+const { page, game, preview = false, isTalking = false } = Astro.props;
 const { mod, creator, images, credits, requirements, versions, links, tagIds } = page;
 const { locale, db } = Astro.locals;
 const options = { locale };
@@ -25,7 +32,10 @@ const tags = (await getTags(db)).filter((tag) => tagIds.includes(tag.id));
 const gameLabels = game.labels[locale];
 const lang = mod.originalLocale;
 const pictures = images.map((image) => ({ ...image, ...(preview ? previewSource(image) : imageSource(image)) }));
-const [cover] = pictures;
+/** Mod externo não tem imagem enviada: vale a do autor, quando a licença deixa, e senão uma foto do site. */
+const borrowed = pictures[0] ? null : authorCover(mod);
+const cover = pictures[0] ?? (borrowed && { ...borrowed, ...imageSource(borrowed), alt: mod.title });
+const photo = cover ? null : themePhoto(mod);
 const latest = versions[0];
 // Versão nova sem arquivo aqui não esconde o arquivo da anterior.
 const current = versions.find((item) => item.file?.isReady);
@@ -44,46 +54,78 @@ const isDown = (main?.failCount ?? 0) >= LINK_DOWN_AFTER;
 /** Passa pelo contador só quando o mod está no ar. Na prévia, o link abre direto. */
 const visit = main && (isLive ? visitPath(main) : main.url.href);
 const [goesBefore, goesAfter] = around((url) => m.goes_to({ url }, options));
+// Conceito não tem arquivo, e o que roda no navegador não se baixa: o botão não promete o que não há.
+const hasFile = mod.compatLabel !== "concept" && mod.compatLabel !== "standalone";
+const open = (hasFile ? m.download_creator : m.open_creator_page)({}, options);
+
+const count = (
+  value: number,
+  text: (inputs: { count: number; n: string }, options: { locale: typeof locale }) => string,
+) => {
+  const [before, after] = around((n) => text({ count: value, n }, options));
+  return { before, strong: format.number(locale, value), after };
+};
+/** Em mod externo que ainda não teve movimento aqui, o zero só ocuparia espaço. */
+const shows = (value: number) => value > 0 || !mod.external;
+const day = (name: string, date: number) => ({ before: "", strong: name, after: ` ${format.date(locale, date)}` });
+const numbers: { icon: string; before: string; strong: string; after: string; href?: string }[] = [
+  ...(mod.repoStars ? [{ icon: "repo", ...count(mod.repoStars, m.repo_stars) }] : []),
+  ...(shows(mod.downloadsTotal)
+    ? [
+        file
+          ? { icon: "download", ...count(mod.downloadsTotal, m.downloads_count) }
+          : { icon: "visit", ...count(mod.downloadsTotal, m.clicks_count) },
+      ]
+    : []),
+  ...(shows(mod.likesCount) ? [{ icon: "heart", ...count(mod.likesCount, m.likes_count) }] : []),
+  ...(Astro.slots.has("comments")
+    ? [{ icon: "comment", ...count(mod.commentsCount, m.comments_number), href: "#comments" }]
+    : []),
+  ...(mod.publishedAt ? [{ icon: "calendar", ...day(m.fact_published({}, options), mod.publishedAt) }] : []),
+  { icon: "update", ...day(m.fact_updated({}, options), mod.updatedAt) },
+];
 
 const facts = [
-  [m.fact_version({}, options), latest?.version.version],
-  [m.fact_updated({}, options), format.date(locale, mod.updatedAt)],
-  [m.fact_published({}, options), mod.publishedAt && format.date(locale, mod.publishedAt)],
-  [
-    m.fact_rating({}, options),
-    mod.ratingCount
-      ? m.rating_long(
-          {
-            count: mod.ratingCount,
-            n: format.number(locale, mod.ratingCount),
-            average: format.rating(locale, mod.ratingAvg),
-          },
-          options,
-        )
-      : m.rating_none({}, options),
-  ],
-  [file ? m.fact_downloads({}, options) : m.fact_clicks({}, options), format.number(locale, mod.downloadsTotal)],
   [m.fact_game_version({}, options), mod.gameVersion],
-  [m.fact_language({}, options), format.language(locale, lang)],
+  // Em mod externo, o idioma é o do nosso texto, e não o do mod.
+  [m.fact_language({}, options), !mod.external && format.language(locale, lang)],
   [m.fact_permission({}, options), permissionText[mod.permission]({}, options)],
 ].filter(([, value]) => value);
-const sections = [
-  ["description", m.description({}, options)],
-  ...(mod.installHtml ? [["installation", m.installation({}, options)]] : []),
-  ["versions", m.versions({}, options)],
-  ...(Astro.slots.has("comments") ? [["comments", m.comments({}, options)]] : []),
-];
+const sections: [id: string, name: string, count?: number][] = [["description", m.description({}, options)]];
+if (mod.installHtml) sections.push(["installation", m.installation({}, options)]);
+if (versions.length > 0) sections.push(["versions", m.versions({}, options)]);
+if (Astro.slots.has("comments")) sections.push(["comments", m.comments({}, options), mod.commentsCount]);
+/** A parte que abre com a página. As outras abrem pela aba ou pelo endereço (styles/global.css, .parts). */
+const first = isTalking ? "comments" : "description";
 ---
 <div class="title">
-  <Title lang={lang}>{mod.title}{isMature && <b class="r18">18+</b>}</Title>
+  <div class="name">
+    <Kind mod={mod} game={game} />
+    <Title lang={lang}>{mod.title}{isMature && <b class="r18">18+</b>}</Title>
+    {latest && <p class="version"><span class="sr">{m.fact_version({}, options)} </span>{latest.version.version}</p>}
+  </div>
   <Creator slug={creator.slug} name={creator.name} verified={creator.verifiedAt !== null} />
+  <ul class="scores">
+    {Astro.slots.has("score") && <li><slot name="score" /></li>}
+    {numbers.map(({ icon, before, strong, after, href }) => {
+      const Tag = href ? "a" : "p";
+      return (
+        <li class={icon}>
+          <svg viewBox="0 0 24 24" aria-hidden="true" set:html={statIcon[icon]} />
+          <Tag href={href}>{before}<b>{strong}</b>{after}</Tag>
+        </li>
+      );
+    })}
+  </ul>
 </div>
 <div class="modpage">
   <section class="media" aria-label={m.images({}, options)}>
     {cover ? (
       <img src={cover.src} srcset={cover.srcset} sizes={cover.srcset && "(max-width: 44rem) 85vw, (max-width: 60rem) 100vw, 49rem"} width={cover.width} height={cover.height}
         alt={cover.alt} lang={lang} fetchpriority="high">
-    ) : <NoCover category={category?.key} />}
+    ) : <NoCover category={category?.key} title={mod.title} lang={lang} photo={photo} sizes="(max-width: 44rem) 85vw, (max-width: 60rem) 100vw, 49rem" eager />}
+    {borrowed && <p class="caption">{m.external_image({ creator: creator.name }, options)}</p>}
+    {photo && <p class="caption">{m.external_photo({}, options)}</p>}
     {pictures.length > 1 && (
       <div class="thumbs">
         {pictures.map((image, index) => (
@@ -98,7 +140,7 @@ const sections = [
   <aside class="act">
     {file && download && (
       <div class="primary">
-        <a class="btn big" href={download} rel="nofollow">{m.download({}, options)}</a>
+        <a class="btn big" href={download} rel="nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={statIcon.tray} />{m.download({}, options)}</a>
         <p class="dest"><b>{file.name}</b> {current?.version.version}, {format.size(locale, file.size)}</p>
       </div>
     )}
@@ -108,19 +150,24 @@ const sections = [
           <p class="down"><b>{m.link_down({}, options)}</b> {m.link_down_body({ date: format.date(locale, main.lastCheckedAt ?? mod.updatedAt) }, options)}</p>
         ) : (
           <Fragment>
-            <a class:list={["btn", "big", { quiet: download }]} href={visit} rel="nofollow ugc noopener">{m.open_creator_page({}, options)}</a>
+            <a class:list={["btn", "big", { quiet: download }]} href={visit} rel="nofollow ugc noopener"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={statIcon[hasFile && !download ? "tray" : "visit"]} />{download ? m.open_creator_page({}, options) : open}</a>
             <p class="dest">{goesBefore}<b>{main.label}</b>{goesAfter}</p>
           </Fragment>
         )}
       </div>
     )}
-    <slot name="reactions" />
-    {mod.compatLabel === "unofficial_pc" ? (
-      <div class="warning">
-        <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="10" y="10" width="36" height="36" rx="5" transform="rotate(45 28 28)" fill="#ffc233" stroke="#1d1028" stroke-width="3"/><path d="M28 16v15" stroke="#1d1028" stroke-width="5" stroke-linecap="round"/><circle cx="28" cy="39" r="3.2" fill="#1d1028"/></svg>
-        <div><b>{m.compat_unofficial_pc({}, options)}</b><p>{m.warning_body({}, options)}</p></div>
+    <div class="author">
+      <Avatar handle={creator.name} />
+      <div>
+        <p>{(creator.verifiedAt === null ? m.fact_creator : m.creator_verified)({}, options)}</p>
+        <a href={urls.creator(locale, creator.slug)}>{creator.name}</a>
       </div>
-    ) : <Compat label={mod.compatLabel} />}
+    </div>
+    {mod.external && !preview && (
+      <p class="outside">{m.external_note({}, options)} <a href={`${urls.page(locale, "report")}?mod=${mod.id}`} rel="nofollow">{m.external_claim({}, options)}</a></p>
+    )}
+    <slot name="reactions" />
+    {mod.compatLabel !== "unofficial_pc" && <Compat label={mod.compatLabel} />}
     {file && (
       <div class="scan">
         {downloadPath(file) ? <b>{m.scan_title({}, options)}</b> : (
@@ -136,7 +183,7 @@ const sections = [
       </div>
     )}
     {requirements.length > 0 && (
-      <div>
+      <div class="needed">
         <h2>{m.before_install({}, options)}</h2>
         <ul class="needs" lang={lang}>
           {requirements.map(({ name, optional, requiredModId, url }) => {
@@ -156,23 +203,41 @@ const sections = [
     {!preview && <p><a href={`${urls.page(locale, "report")}?mod=${mod.id}`} rel="nofollow">{m.report_link({}, options)}</a></p>}
   </aside>
 
-  <div class="body">
-    <nav class="tabs" aria-label={m.mod_sections({}, options)}>{sections.map(([id, name]) => <a href={`#${id}`}>{name}</a>)}</nav>
-    <section id="description">
+  <div class:list={["body", { parts: !preview }]}>
+    {mod.compatLabel === "unofficial_pc" && (
+      <div class="warning">
+        <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="10" y="10" width="36" height="36" rx="5" transform="rotate(45 28 28)" fill="#ffc233" stroke="#1d1028" stroke-width="3"/><path d="M28 16v15" stroke="#1d1028" stroke-width="5" stroke-linecap="round"/><circle cx="28" cy="39" r="3.2" fill="#1d1028"/></svg>
+        <div><b>{m.compat_unofficial_pc({}, options)}</b><p>{m.warning_body({}, options)}</p></div>
+      </div>
+    )}
+    <nav class="tabs" aria-label={m.mod_sections({}, options)}>{sections.map(([id, name, count]) => <a href={`#${id}`} aria-current={!preview && id === first ? "true" : undefined}>{name}{count ? <Fragment> <span class="count">{format.number(locale, count)}</span></Fragment> : null}</a>)}</nav>
+    <section id="description" class:list={{ on: first === "description" }}>
       <h2 class="sr">{m.description({}, options)}</h2>
       <div class="prose" lang={lang}>
         <p class="lead">{mod.summary}</p>
         <Fragment set:html={mod.descriptionHtml} />
       </div>
+      {credits.length > 0 && (
+        <section>
+          <h2>{m.credits({}, options)}</h2>
+          <ul lang={lang}>{credits.map(({ name, role }) => <li>{role ? m.credit_line({ name, role }, options) : name}</li>)}</ul>
+        </section>
+      )}
+      {tags.length > 0 && (
+        <section>
+          <h2>{m.tags({}, options)}</h2>
+          <ul class="tags">{tags.map(({ labels }) => <li><a href={urls.tag(locale, gameLabels.slug, labels[locale].slug)}>{labels[locale].name}</a></li>)}</ul>
+        </section>
+      )}
     </section>
     {mod.installHtml && (
       <section id="installation">
-        <h2>{m.installation({}, options)}</h2>
+        <h2 class:list={{ sr: !preview }}>{m.installation({}, options)}</h2>
         <div class="prose" lang={lang} set:html={mod.installHtml} />
       </section>
     )}
-    <section id="versions">
-      <h2>{m.versions({}, options)}</h2>
+    {versions.length > 0 && <section id="versions">
+      <h2 class:list={{ sr: !preview }}>{m.versions({}, options)}</h2>
       <ol class="versions">
         {versions.map(({ version, file: old }) => {
           const path = isLive && old?.isReady ? downloadPath(old) : null;
@@ -186,22 +251,10 @@ const sections = [
           );
         })}
       </ol>
-    </section>
-    {credits.length > 0 && (
-      <section>
-        <h2>{m.credits({}, options)}</h2>
-        <ul lang={lang}>{credits.map(({ name, role }) => <li>{role ? m.credit_line({ name, role }, options) : name}</li>)}</ul>
-      </section>
-    )}
-    {tags.length > 0 && (
-      <section>
-        <h2>{m.tags({}, options)}</h2>
-        <ul class="tags">{tags.map(({ labels }) => <li><a href={urls.tag(locale, gameLabels.slug, labels[locale].slug)}>{labels[locale].name}</a></li>)}</ul>
-      </section>
-    )}
+    </section>}
     <slot name="comments" />
   </div>
 </div>
 {!preview && (download
   ? <div class="sticky"><a class="btn big" href={download} rel="nofollow">{m.download({}, options)}</a></div>
-  : main && !isDown && <div class="sticky"><a class="btn big" href={visit} rel="nofollow ugc noopener">{m.open_creator_page({}, options)}</a></div>)}
+  : main && !isDown && <div class="sticky"><a class="btn big" href={visit} rel="nofollow ugc noopener">{open}</a></div>)}

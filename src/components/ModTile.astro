@@ -1,10 +1,11 @@
 ---
 import type { Game, ModCard } from "@6mods/catalog";
 import { urls } from "@6mods/core";
-import { categoryIcon } from "../lib/icons.ts";
+import { localized } from "../lib/external.ts";
 import Compat from "./Compat.astro";
 import Cover from "./Cover.astro";
 import Creator from "./Creator.astro";
+import Kind from "./Kind.astro";
 import Stats from "./Stats.astro";
 
 interface Props {
@@ -12,27 +13,26 @@ interface Props {
   game: Game;
   /** `tile`: texto embaixo da foto. `poster`: texto por cima dela, para os destaques. */
   look?: "tile" | "poster";
+  /** Nome do jogo, só em listas que misturam jogos. */
+  showGame?: boolean;
   /** Largura que a foto ocupa na tela, para o navegador escolher o tamanho. */
   sizes?: string;
   eager?: boolean;
 }
-const { mod, game, look = "tile", sizes, eager } = Astro.props;
+const { game, look = "tile", showGame = false, sizes, eager } = Astro.props;
 const { locale } = Astro.locals;
-const href = urls.mod(locale, game.labels[locale].slug, mod.slug);
-const category = game.categories.find((item) => item.id === mod.categoryId);
+const mod = localized(Astro.props.mod, locale);
+const labels = game.labels[locale];
+const href = urls.mod(locale, labels.slug, mod.slug);
 ---
 <li class:list={["mod", look]}>
   <Cover mod={mod} href={href} sizes={sizes} eager={eager} />
-  {category && (
-    <span class="kind" title={category.labels[locale].name}>
-      <svg viewBox="0 0 48 48" aria-hidden="true" set:html={categoryIcon(category.key)} />
-      <span class="sr">{category.labels[locale].name}</span>
-    </span>
-  )}
+  <Kind mod={mod} game={game} />
   <div class="info">
     <h3><a href={href} lang={mod.originalLocale}>{mod.title}</a></h3>
+    {look === "tile" && <p class="sum" lang={mod.originalLocale}>{mod.summary}</p>}
     <Creator slug={mod.creatorSlug} name={mod.creatorName} original={look === "tile" ? mod.originalLocale : undefined} />
-    <Stats mod={mod} game={game} />
+    {showGame ? <div class="numbers"><b>{labels.name}</b><Stats mod={mod} game={game} /></div> : <Stats mod={mod} game={game} />}
     {look === "tile" && <Compat label={mod.compatLabel} />}
   </div>
 </li>

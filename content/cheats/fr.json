@@ -1,0 +1,246 @@
+{
+  "money-250000": {
+    "effect": "Ajoute 250 000 $ à votre argent.",
+    "unlock": "Gagnez 250 000 $ en revendant des objets volés."
+  },
+  "unlimited-focus": {
+    "effect": "La jauge de concentration ne se vide jamais.",
+    "unlock": "Tuez 100 ennemis d’un tir à la tête."
+  },
+  "no-fall-damage": {
+    "effect": "Les chutes ne vous blessent plus.",
+    "unlock": "Survivez 20 fois à une chute libre de 12 mètres (40 pieds)."
+  },
+  "body-armor": {
+    "effect": "Vous donne un gilet pare-balles.",
+    "unlock": "Terminez 100 entraînements."
+  },
+  "parachute": {
+    "effect": "Vous donne un parachute.",
+    "unlock": "Faites 50 sauts en parachute ou BASE jumps d’au moins 91 mètres (300 pieds)."
+  },
+  "drunk": {
+    "effect": "Vous et votre partenaire êtes ivres.",
+    "unlock": "Dépensez 2 500 $ en alcool."
+  },
+  "repair-vehicle": {
+    "effect": "Répare entièrement le véhicule où vous êtes.",
+    "unlock": "Gagnez 10 courses à Gellhorn Raceway, au Thrillbilly Mud Club et à Boone Speedway."
+  },
+  "unlimited-nitrous": {
+    "effect": "La nitro et l’essence ne s’épuisent jamais.",
+    "unlock": "Réussissez 50 sauts de cascade."
+  },
+  "raise-heat-level": {
+    "effect": "Augmente la pression policière sur toute la carte.",
+    "unlock": "Échappez 25 fois à un indice de recherche de 3 étoiles."
+  },
+  "raise-wanted-level": {
+    "effect": "Augmente votre indice de recherche.",
+    "unlock": "Échappez 50 fois à un indice de recherche de 3 étoiles."
+  },
+  "max-ammo": {
+    "effect": "Remplit les munitions de toutes vos armes.",
+    "unlock": "Gagnez 25 médailles au stand de tir, bronze ou mieux."
+  },
+  "infinite-ammo": {
+    "effect": "Vos munitions ne s’épuisent jamais.",
+    "unlock": "Gagnez 25 médailles au stand de tir, argent ou mieux."
+  },
+  "no-reload": {
+    "effect": "Tirez sans recharger ni consommer de munitions.",
+    "unlock": "Gagnez 25 médailles d’or au stand de tir."
+  },
+  "all-explosive-weapons": {
+    "effect": "Vous donne toutes les armes explosives, munitions pleines.",
+    "unlock": "Lancez 100 grenades."
+  },
+  "incendiary-ammo": {
+    "effect": "Vos tirs mettent le feu aux cibles.",
+    "unlock": "Brûlez 100 ennemis."
+  },
+  "exploding-bottles": {
+    "effect": "Les bouteilles explosent quand elles sont touchées.",
+    "unlock": "Lancez 100 cocktails Molotov."
+  },
+  "explosive-shotgun": {
+    "effect": "Vous donne un fusil à pompe Shortstraw à cartouches explosives.",
+    "unlock": "Touchez 100 ennemis avec des dégâts explosifs."
+  },
+  "hauners-h-at": {
+    "effect": "Vous donne le lance-roquettes Hauners H-AT.",
+    "unlock": "Détruisez 100 véhicules."
+  },
+  "attack-force": {
+    "effect": "Les balles et les coups projettent les cibles au loin.",
+    "unlock": "Battez 100 ennemis au corps à corps."
+  },
+  "exploding-balls": {
+    "effect": "Les ballons de sport explosent à l’impact.",
+    "unlock": "Touchez 20 ennemis avec des dégâts explosifs."
+  },
+  "vehicle-force": {
+    "effect": "Percuter une cible avec un véhicule l’envoie voler.",
+    "unlock": "Tuez 25 ennemis avec un véhicule."
+  },
+  "rhino-tank": {
+    "effect": "Fait apparaître un char.",
+    "unlock": "Terminez tous les défis de survie."
+  },
+  "p996-lazer": {
+    "effect": "Fait apparaître le P-996 Lazer.",
+    "unlock": "Terminez tous les défis de toutes les catégories."
+  },
+  "lapwing-mallard": {
+    "effect": "Fait apparaître le Lapwing Mallard.",
+    "unlock": "Terminez 5 défis de véhicules."
+  },
+  "sea-sparrow": {
+    "effect": "Fait apparaître le Sea Sparrow sur l’eau la plus proche.",
+    "unlock": "Terminez 5 défis d’exploration."
+  },
+  "airboat-09": {
+    "effect": "Fait apparaître un hydroglisseur sur l’eau la plus proche.",
+    "unlock": "Terminez 5 défis de survie."
+  },
+  "speeder-700-gt": {
+    "effect": "Fait apparaître le Speeder 700 GT sur l’eau la plus proche.",
+    "unlock": "Terminez 5 défis de combat."
+  },
+  "inflatable-flamingo": {
+    "effect": "Fait apparaître un flamant rose gonflable sur l’eau la plus proche.",
+    "unlock": "Détruisez 50 flamants à la cocaïne."
+  },
+  "progen-emerus": {
+    "effect": "Fait apparaître la Progen Emerus.",
+    "unlock": "Terminez tous les défis de véhicules."
+  },
+  "truffade-thrax": {
+    "effect": "Fait apparaître la Truffade Thrax.",
+    "unlock": "Terminez tous les défis de shopping."
+  },
+  "bravado-banshee": {
+    "effect": "Fait apparaître la Bravado Banshee.",
+    "unlock": "Terminez tous les défis de combat."
+  },
+  "65-vapid-dominator": {
+    "effect": "Fait apparaître la ’65 Vapid Dominator.",
+    "unlock": "Terminez tous les défis de remise en forme."
+  },
+  "stanier-g2-taxi": {
+    "effect": "Fait apparaître un taxi.",
+    "unlock": "Terminez 5 défis de sport."
+  },
+  "interstate-ambulance": {
+    "effect": "Fait apparaître une ambulance.",
+    "unlock": "Trouvez-en une dans le jeu, pour qu’elle figure dans le menu de progression."
+  },
+  "mtl-pumper": {
+    "effect": "Fait apparaître un camion de pompiers.",
+    "unlock": "Trouvez-en un dans le jeu, pour qu’il figure dans le menu de progression."
+  },
+  "hvy-bulldozer": {
+    "effect": "Fait apparaître un bulldozer.",
+    "unlock": "Trouvez-en un dans le jeu, pour qu’il figure dans le menu de progression."
+  },
+  "brimstone-golfer": {
+    "effect": "Fait apparaître une voiturette de golf.",
+    "unlock": "Terminez tous les défis de sport."
+  },
+  "carbon-rs": {
+    "effect": "Fait apparaître la Nagasaki Carbon RS.",
+    "unlock": "Terminez tous les défis d’exploration."
+  },
+  "zombie-bobber": {
+    "effect": "Fait apparaître la Western Zombie Bobber.",
+    "unlock": "Terminez tous les défis criminels."
+  },
+  "sanchez": {
+    "effect": "Fait apparaître la Maibatsu Sanchez.",
+    "unlock": "Terminez 5 défis criminels."
+  },
+  "tuff-bmx": {
+    "effect": "Fait apparaître un vélo BMX.",
+    "unlock": "Terminez 5 défis de remise en forme."
+  },
+  "boomazoom": {
+    "effect": "Fait apparaître un chariot de courses électrique.",
+    "unlock": "Terminez 5 défis de shopping."
+  },
+  "move-time-forward": {
+    "effect": "Avance l’horloge.",
+    "unlock": "Trouvez 10 montres à collectionner."
+  },
+  "pause-time-of-day": {
+    "effect": "Fige l’heure de la journée.",
+    "unlock": "Trouvez 20 montres à collectionner."
+  },
+  "cycle-weather": {
+    "effect": "Passe au type de météo suivant.",
+    "unlock": "Révélez toute la carte."
+  },
+  "filter-golden-hour": {
+    "effect": "Lumière dorée au format panoramique.",
+    "unlock": "Tenez-vous la main avec votre partenaire pendant 4 heures au total."
+  },
+  "filter-powdered-sugar": {
+    "effect": "Un monde blanc et scintillant.",
+    "unlock": "Scannez tous les débris spatiaux avec WAiNK."
+  },
+  "filter-pinhole": {
+    "effect": "L’image d’un sténopé.",
+    "unlock": "Venez à bout de 25 opérations de gang avec votre partenaire."
+  },
+  "filter-neon-jungle": {
+    "effect": "Des touches de néon partout.",
+    "unlock": "Découvrez les 16 véhicules Girlypop."
+  },
+  "filter-yesteryear": {
+    "effect": "Aspect d’une vieille télé en noir et blanc.",
+    "unlock": "Découvrez le Ridgway."
+  },
+  "filter-cataclysm": {
+    "effect": "Une fumée trouble partout.",
+    "unlock": "Découvrez la Vamos de Martha, pour qu’elle figure dans le menu de progression."
+  },
+  "filter-videotape": {
+    "effect": "Aspect d’une vieille cassette vidéo.",
+    "unlock": "Faites 50 activités avec votre partenaire."
+  },
+  "filter-dark-mirror": {
+    "effect": "Met l’image à l’envers et l’assombrit.",
+    "unlock": "Gagnez 500 000 $ en vendant des véhicules."
+  },
+  "filter-migraine": {
+    "effect": "Image floue et déformée.",
+    "unlock": "Survivez 6 minutes avec 6 étoiles de recherche."
+  },
+  "filter-dollhouse": {
+    "effect": "Couleurs vives dans un cadre étroit.",
+    "unlock": "Passez 8 heures avec votre partenaire."
+  },
+  "filter-bubblegum": {
+    "effect": "Violet et jaune avec des paillettes.",
+    "unlock": "Trouvez les 24 cartes des Vice City Flamingos."
+  },
+  "filter-fast-forward": {
+    "effect": "Flou de mouvement et nuages en accéléré.",
+    "unlock": "Terminez 50 méditations."
+  },
+  "filter-fisheye": {
+    "effect": "La vue d’un objectif fisheye.",
+    "unlock": "Attrapez 100 poissons."
+  },
+  "filter-faded-glory": {
+    "effect": "Aspect d’une vieille télé couleur.",
+    "unlock": "Braquez 50 magasins avec votre partenaire."
+  },
+  "filter-pixel-art": {
+    "effect": "Change l’image en gros pixels.",
+    "unlock": "Gagnez 250 000 $ en vendant des objets de collection."
+  },
+  "filter-hellscape": {
+    "effect": "Rouge et orange avec l’air qui ondule de chaleur.",
+    "unlock": "Volez 100 véhicules de police."
+  }
+}

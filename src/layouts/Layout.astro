@@ -1,7 +1,8 @@
 ---
-import { DEFAULT_LOCALE, LOCALES } from "@6mods/core";
+import { DEFAULT_LOCALE, LOCALES, type Locale } from "@6mods/core";
 import { m } from "@6mods/i18n";
-import latin from "@fontsource-variable/overpass/files/overpass-latin-wght-normal.woff2?url";
+import display from "@fontsource/big-shoulders/files/big-shoulders-latin-800-normal.woff2?url";
+import latin from "@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2?url";
 import Backdrop from "../components/Backdrop.astro";
 import Dialogs from "../components/Dialogs.astro";
 import Footer from "../components/Footer.astro";
@@ -16,6 +17,10 @@ interface Props {
   description: string;
   /** Esta página em cada idioma. Define canonical, hreflang e o seletor de idioma. */
   paths: Alternates;
+  /** Idiomas em que o texto existe, se não forem todos. Nos outros, a página mostra o inglês e aponta para ele (ADR 0019). */
+  languages?: readonly Locale[] | undefined;
+  /** Idioma do texto que nunca é traduzido, como um tópico do fórum. Só a página neste idioma vai para os buscadores (ADR 0023). */
+  original?: Locale;
   game?: string;
   /** Fora dos buscadores: busca, filtros, conteúdo adulto e erros. */
   noindex?: boolean;
@@ -26,12 +31,33 @@ interface Props {
   showSearch?: boolean;
   /** Foto atrás do começo da página: uma pasta de public/photos. */
   photo?: string | undefined;
+  /** Imagem do cartão quando alguém compartilha o link. Sem valor, a foto da página ou a do site. Nunca a de um mod 18+. */
+  image?: string | undefined;
+  /** Notícia é `article`. O resto é página de site. */
+  type?: "website" | "article";
 }
-const { title, description, paths, game, query = "", defaultPath, showSearch = true, photo } = Astro.props;
+const {
+  title,
+  description,
+  paths,
+  languages,
+  original,
+  game,
+  query = "",
+  defaultPath,
+  showSearch = true,
+  photo,
+  image = photo ? `/photos/${photo}/l.webp` : "/og.jpg",
+  type = "website",
+} = Astro.props;
 const { locale, origin } = Astro.locals;
+const isCopy = original !== undefined && original !== locale;
 // Fora dos buscadores, o servidor pede "noindex" em um cabeçalho. Página estática leva o pedido nela mesma.
-const noindex = Astro.props.noindex || (Astro.isPrerendered && !indexedOrigin);
+const noindex = Astro.props.noindex || isCopy || (Astro.isPrerendered && !indexedOrigin);
 const url = (path: string) => origin + path + query;
+const isTranslated = !languages || languages.includes(locale);
+const canonical = url(paths[original ?? (isTranslated ? locale : DEFAULT_LOCALE)]);
+const versions = original ? [] : LOCALES.filter(({ code }) => !languages || languages.includes(code));
 const fullTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
 ---
 <!doctype html>
@@ -43,21 +69,22 @@ const fullTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
     <meta name="description" content={description}>
     {noindex ? <meta name="robots" content="noindex"> : (
       <Fragment>
-        <link rel="canonical" href={url(paths[locale])}>
-        {LOCALES.map(({ code }) => <link rel="alternate" hreflang={code} href={url(paths[code])}>)}
-        <link rel="alternate" hreflang="x-default" href={url(defaultPath ?? paths[DEFAULT_LOCALE])}>
+        <link rel="canonical" href={canonical}>
+        {isTranslated && versions.map(({ code }) => <link rel="alternate" hreflang={code} href={url(paths[code])}>)}
+        {isTranslated && !original && <link rel="alternate" hreflang="x-default" href={url(defaultPath ?? paths[DEFAULT_LOCALE])}>}
       </Fragment>
     )}
     <meta property="og:site_name" content={SITE.name}>
-    <meta property="og:type" content="website">
+    <meta property="og:type" content={type}>
     <meta property="og:title" content={title}>
     <meta property="og:description" content={description}>
-    <meta property="og:url" content={url(paths[locale])}>
+    <meta property="og:url" content={canonical}>
     <meta property="og:locale" content={locale.replace("-", "_")}>
-    <meta property="og:image" content={`${origin}/og.jpg`}>
+    <meta property="og:image" content={new URL(image, origin).href}>
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="theme-color" content="#140c1d">
+    <meta name="theme-color" content="#0b0918">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href={display} as="font" type="font/woff2" crossorigin>
     <link rel="preload" href={latin} as="font" type="font/woff2" crossorigin>
     <slot name="head" />
   </head>

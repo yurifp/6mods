@@ -41,6 +41,7 @@ const SECRET_PATTERNS = [
   ["chave AWS ou R2", /\b(?:AKIA|ASIA)[A-Z0-9]{16}\b/],
   ["chave do Google", /\bAIza[A-Za-z0-9_-]{35}\b/],
   ["segredo OAuth do Google", /\bGOCSPX-[A-Za-z0-9_-]{20,}\b/],
+  ["chave da Brevo", /\bxkeysib-[A-Za-z0-9]{20,}/],
   ["chave do Resend", /\bre_[A-Za-z0-9]{6,}_[A-Za-z0-9]{16,}\b/],
   ["webhook do Discord", /discord(?:app)?\.com\/api\/webhooks\/\d+\/[\w-]{20,}/],
   [

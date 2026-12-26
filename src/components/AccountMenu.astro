@@ -2,6 +2,11 @@
 import { m } from "@6mods/i18n";
 import { signInPath } from "../lib/gate.ts";
 
+interface Props {
+  part: "link" | "menu";
+  /** Sem contas, não há para onde voltar. */
+  back?: string;
+}
 const { locale } = Astro.locals;
 ---
-<a href={signInPath(locale, "")}>{m.sign_in({}, { locale })}</a>
+{Astro.props.part === "link" && <a href={signInPath(locale, "")}>{m.sign_in({}, { locale })}</a>}

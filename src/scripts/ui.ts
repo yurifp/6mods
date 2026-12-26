@@ -126,6 +126,49 @@ for (const root of document.querySelectorAll("[data-tabs]")) {
   if (tabs[0]) select(tabs[0]);
 }
 
+// Destaques: a lista ao lado troca o grande. Quem marca o tempo é a animação da faixa, no CSS: com o mouse em cima, com
+// o botão de pausa ou com menos movimento pedido no aparelho, ela para, e a troca também.
+const featured = $<HTMLElement>(".spotlight");
+const hold = featured?.querySelector<HTMLButtonElement>(".hold");
+if (featured && hold) {
+  const slides = [...featured.querySelectorAll<HTMLElement>(".slides > li")];
+  const picks = [...featured.querySelectorAll<HTMLAnchorElement>(".pick-link")];
+  const show = (index: number) => {
+    for (const [place, slide] of slides.entries()) slide.hidden = place !== index;
+    for (const [place, pick] of picks.entries()) pick.classList.toggle("on", place === index);
+    // A foto seguinte já vai chegando.
+    const next = slides[(index + 1) % slides.length]?.querySelector("img");
+    if (next) next.loading = "eager";
+  };
+  for (const [index, pick] of picks.entries()) {
+    const isOn = () => pick.classList.contains("on");
+    pick.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "mouse" && !isOn()) show(index);
+    });
+    pick.addEventListener("focus", () => !isOn() && show(index));
+    // Em tela estreita só aparece a miniatura: o toque mostra o mod, e o nome dele leva à página.
+    pick.addEventListener("click", (event) => {
+      if (!matchMedia("(max-width: 60rem)").matches || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      show(index);
+    });
+    pick.addEventListener("animationend", () => show((index + 1) % picks.length));
+  }
+  const names = [hold.querySelector("span")?.textContent ?? "", hold.dataset.play ?? ""];
+  hold.addEventListener("click", () => {
+    const isHeld = featured.classList.toggle("held");
+    const name = hold.querySelector("span");
+    if (name) name.textContent = names[Number(isHeld)] ?? "";
+  });
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    hold.hidden = false;
+    addEventListener("load", () => {
+      show(0);
+      featured.classList.add("playing");
+    });
+  }
+}
+
 // Galeria: a miniatura troca a imagem grande. Sem script, o link abre a imagem.
 const stage = $<HTMLImageElement>(".media > img");
 $(".thumbs")?.addEventListener("click", (event) => {
@@ -139,7 +182,59 @@ $(".thumbs")?.addEventListener("click", (event) => {
   link.setAttribute("aria-current", "true");
 });
 
-// Curtir e dar nota sem recarregar: a resposta é a página inteira, e só este bloco é trocado.
+// Partes da página do mod. Sem script, a aba é um link e o CSS abre a parte do endereço. Daqui em diante, a tela não pula.
+const parts = $(".parts");
+if (parts) {
+  const tabs = [...parts.querySelectorAll<HTMLAnchorElement>(".tabs a")];
+  const first = tabs.find((tab) => tab.hasAttribute("aria-current"));
+  const targetOf = (hash: string) => document.getElementById(hash.slice(1));
+  const partOf = (hash: string) => targetOf(hash)?.closest<HTMLElement>(".parts > section");
+  const show = (part: Element | null | undefined) => {
+    if (!part) return;
+    for (const item of parts.querySelectorAll(":scope > section")) item.classList.toggle("on", item === part);
+    for (const tab of tabs) {
+      if (tab.hash === `#${part.id}`) tab.setAttribute("aria-current", "true");
+      else tab.removeAttribute("aria-current");
+    }
+  };
+  const fromAddress = () => {
+    const part = partOf(location.hash);
+    // Ponto fora das partes, como o da nota, não troca o que está aberto.
+    if (part || !targetOf(location.hash)) show(part ?? (first && partOf(first.hash)));
+  };
+  fromAddress();
+  parts.classList.add("moving");
+  addEventListener("popstate", fromAddress);
+  document.addEventListener("click", (event) => {
+    const link = (event.target as Element).closest<HTMLAnchorElement>("a[href^='#']");
+    const part = link && partOf(link.hash);
+    if (!part || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    show(part);
+    // Link de outro ponto da página segue o caminho normal e rola até a parte, que agora está à vista.
+    if (!tabs.includes(link)) return;
+    event.preventDefault();
+    if (location.hash !== link.hash) history.pushState(null, "", link.hash);
+  });
+}
+
+// Compartilhar: o menu do aparelho ou, onde não há, copiar o endereço.
+document.addEventListener("click", async (event) => {
+  const button = (event.target as Element).closest<HTMLButtonElement>("[data-share]");
+  const label = button?.querySelector("span");
+  if (!button || !label) return;
+  const url = location.origin + location.pathname;
+  try {
+    if (navigator.share) await navigator.share({ title: button.dataset.title ?? document.title, url });
+    else {
+      await navigator.clipboard.writeText(url);
+      label.textContent = button.dataset.share ?? "";
+    }
+  } catch {
+    // A pessoa fechou o menu ou o navegador não deixou copiar: nada mudou.
+  }
+});
+
+// Curtir e dar nota sem recarregar: a resposta é a página inteira, e só este bloco e a média no título são trocados.
 document.addEventListener("submit", async (event) => {
   const form = event.target as HTMLFormElement;
   const block = form.closest("#react");
@@ -150,10 +245,16 @@ document.addEventListener("submit", async (event) => {
   block.setAttribute("aria-busy", "true");
   try {
     const response = await fetch(form.action, { method: "POST", body });
-    const next = new DOMParser().parseFromString(await response.text(), "text/html").querySelector("#react");
+    const answer = new DOMParser().parseFromString(await response.text(), "text/html");
+    const next = answer.querySelector("#react");
     // Sem o bloco na resposta, é a página de entrada: vai para lá.
     if (!next) return location.assign(response.url);
+    // A lista de coleções continua aberta: dá para pôr o mod em mais de uma.
+    const list = next.querySelector("details");
+    if (list && block.querySelector("details[open]")) list.open = true;
     block.replaceWith(next);
+    const score = answer.querySelector(".scores");
+    if (score) $(".scores")?.replaceWith(score);
     const [same] = [`[name="${button.name}"][value="${button.value}"]`, `[name="${button.name}"]`]
       .map((selector) => next.querySelector<HTMLElement>(selector))
       .filter((item) => item !== null);

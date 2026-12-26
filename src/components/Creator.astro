@@ -1,5 +1,5 @@
 ---
-import { urls } from "@6mods/core";
+import { baseLanguage, urls } from "@6mods/core";
 import { around, format, m } from "@6mods/i18n";
 
 interface Props {
@@ -13,6 +13,8 @@ const { slug, name, verified, original } = Astro.props;
 const { locale } = Astro.locals;
 const [before, after] = around((creator) => m.by_creator({ creator }, { locale }));
 const foreign =
-  original && original !== locale ? m.written_in({ language: format.language(locale, original) }, { locale }) : null;
+  original && baseLanguage(original) !== baseLanguage(locale)
+    ? m.written_in({ language: format.language(locale, original) }, { locale })
+    : null;
 ---
 <p class="by">{before}<a href={urls.creator(locale, slug)}>{name}</a>{after}{verified && `, ${m.creator_verified({}, { locale })}`}{foreign && <span class="origin">{foreign}</span>}</p>

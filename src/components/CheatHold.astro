@@ -1,0 +1,13 @@
+---
+import { pieces } from "@6mods/i18n";
+
+interface Props {
+  /** Texto com os botões de cima do PS5 em `{ps}` e os do Xbox em `{xbox}`. */
+  text: (slots: { ps: string; xbox: string }) => string;
+}
+const BUTTONS = { ps: ["L1", "R1"], xbox: ["LB", "RB"] };
+const parts = pieces(["ps", "xbox"], Astro.props.text).map((part) =>
+  typeof part === "string" ? { text: part, buttons: [] } : { text: "", buttons: BUTTONS[part.slot] },
+);
+---
+{parts.map(({ text, buttons: [first, second] }) => first ? <span class="hold"><kbd>{first}</kbd> + <kbd>{second}</kbd></span> : text)}

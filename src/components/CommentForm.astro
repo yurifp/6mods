@@ -1,14 +1,17 @@
 ---
 import { m } from "@6mods/i18n";
-import type { Board } from "../lib/community.ts";
+import type { Talk } from "../lib/community.ts";
 import { signInPath } from "../lib/gate.ts";
 
 // Escrever depende de conta, que não faz parte deste repositório.
-type Props = Board;
+type Props = Talk;
 const { kind, path, isSingle } = Astro.props;
 const { locale } = Astro.locals;
 const options = { locale };
 ---
 {!isSingle && (
-  <p><a class="btn" href={signInPath(locale, path)} rel="nofollow">{kind === "bug" ? m.bug_sign_in({}, options) : m.comment_sign_in({}, options)}</a></p>
+  <div class="invite">
+    {kind === "comment" && <p>{m.comment_invite({}, options)}</p>}
+    <p><a class="btn" href={signInPath(locale, path)} rel="nofollow">{kind === "bug" ? m.bug_sign_in({}, options) : m.comment_sign_in({}, options)}</a></p>
+  </div>
 )}

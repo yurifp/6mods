@@ -2,19 +2,14 @@
 import { urls } from "@6mods/core";
 import ModPage from "../../../../components/ModPage.astro";
 import Removed from "../../../../components/Removed.astro";
-import { react } from "../../../../lib/community.ts";
+import { openCommunity } from "../../../../lib/community.ts";
 import { findMod } from "../../../../lib/mod.ts";
 
 const found = await findMod(Astro, urls.mod);
 if (found instanceof Response) return found;
 const { game, page, removed } = found;
-let error: string | undefined;
-if (page && Astro.request.method === "POST") {
-  const result = await react(Astro, page.mod.id);
-  if (result instanceof Response) return result;
-  error = result;
-  Astro.response.status = 422;
-}
+const community = found.page && (await openCommunity(Astro, found));
+if (community instanceof Response) return community;
 if (removed) Astro.response.status = 410;
 ---
-{page ? <ModPage page={page} game={game} error={error} /> : <Removed reason={removed.reason} at={removed.at} />}
+{page ? <ModPage page={page} game={game} community={community} /> : <Removed reason={removed.reason} at={removed.at} />}

@@ -1,6 +1,6 @@
 ---
 import { localeFromPath, urls } from "@6mods/core";
-import { m } from "@6mods/i18n";
+import { categoryMeta, m } from "@6mods/i18n";
 import Crumbs from "../../../components/Crumbs.astro";
 import Hotbar from "../../../components/Hotbar.astro";
 import Listing from "../../../components/Listing.astro";
@@ -25,12 +25,16 @@ if (foundGame.moved || found.moved) return Astro.redirect(path + Astro.url.searc
 const data = await loadListing(Astro.locals, Astro.url, { gameId: game.id, categoryId: category.id });
 const gameName = game.labels[locale].name;
 const title = m.category_title({ category: labels.name, game: gameName }, { locale });
+const metaTitle = categoryMeta[category.key]?.({ game: gameName }, { locale }) ?? title;
+// Sem mod nenhum, ou só com 18+, que os buscadores não veem.
+const isEmpty = countMods([category], false) === 0;
 ---
-<Layout title={title} description={`${title}. ${labels.description ?? ""}`} game={game.key} photo={GAME_PHOTOS[game.key]}
-  paths={alternates((l) => urls.category(l, game.labels[l].slug, category.labels[l].slug))} noindex={data.noindex} query={data.query}>
+<Layout title={metaTitle} description={`${title}. ${labels.description ?? ""}`} game={game.key} photo={GAME_PHOTOS[game.key]}
+  paths={alternates((l) => urls.category(l, game.labels[l].slug, category.labels[l].slug))} noindex={data.noindex || isEmpty} query={data.query}>
   <div class="wrap">
-    <Hotbar game={game} current={category.key} slim />
     <Crumbs items={[{ name: gameName, href: urls.game(locale, game.labels[locale].slug) }]} current={labels.name} />
-    <Listing title={title} intro={labels.description} count={countMods([category], mature)} hidden={countMature([category])} games={games} data={data} path={path} />
+    <Listing title={title} intro={labels.description} count={countMods([category], mature)} hidden={countMature([category])} games={games} data={data} path={path}>
+      <Hotbar slot="tabs" game={game} current={category.key} slim />
+    </Listing>
   </div>
 </Layout>

@@ -1,0 +1,183 @@
+/* Categorias. Na página inicial, dez placas com foto; nas listas, etiquetas com a contagem. */
+.hotbar ul {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+.hotbar a {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  overflow: hidden;
+  color: var(--cream);
+  text-decoration: none;
+}
+.hotbar svg {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0.3rem;
+}
+.hotbar:not(.slim) a {
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: start;
+  aspect-ratio: 16 / 9;
+  padding: 0.75rem 0.9rem 0.8rem;
+  border-radius: var(--radius);
+}
+.hotbar:not(.slim) b {
+  min-width: 0;
+  font: 800 clamp(1rem, 2.2vw, 2.1rem) / 0.95 var(--display);
+  text-transform: uppercase;
+  text-shadow: 0 1px 8px #07050f;
+  overflow-wrap: anywhere;
+}
+.hotbar img {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 0.35s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.hotbar a:hover img {
+  scale: 1.06;
+}
+.hotbar:not(.slim) a::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(0deg, #07050ff0, #07050f8c 38%, #07050f1a 70%);
+}
+/* A cor do tipo sublinha a placa quando ela está sob o mouse */
+.hotbar:not(.slim) a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: var(--slot);
+  scale: 0 1;
+  transform-origin: 0 50%;
+  transition: scale 0.25s;
+}
+.hotbar:not(.slim) a:hover::after {
+  scale: 1 1;
+}
+:root:is(:lang(ja), :lang(ko), :lang(zh)) .hotbar:not(.slim) b {
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+
+/* Nas listas */
+.hotbar.slim {
+  margin-block-end: 1.75rem;
+}
+.hotbar.slim ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.hotbar.slim a {
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  padding: 0.3rem 1rem 0.3rem 0.4rem;
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--lilac);
+  transition: background-color 0.12s;
+}
+.hotbar.slim a:hover {
+  background: var(--field);
+  color: var(--cream);
+}
+.hotbar.slim a[aria-current] {
+  background: var(--cream);
+  color: var(--ink);
+}
+.hotbar.slim svg {
+  width: 2rem;
+  height: 2rem;
+  padding: 0.25rem;
+  border-radius: 50%;
+}
+.hotbar.slim b {
+  font-weight: 500;
+  white-space: nowrap;
+}
+.hotbar.slim span {
+  color: var(--muted);
+  font-size: 0.925rem;
+  font-feature-settings: "tnum";
+}
+.hotbar.slim [aria-current] span {
+  color: inherit;
+}
+@media (max-width: 60rem) {
+  /* Uma linha que se arrasta */
+  .hotbar.slim ul {
+    flex-wrap: nowrap;
+    overflow: auto hidden;
+    margin-inline: -1.25rem;
+    padding-inline: 1.25rem;
+    scrollbar-width: none;
+  }
+  .hotbar.slim li {
+    flex: none;
+  }
+  .hotbar.slim a {
+    outline-offset: -3px;
+  }
+}
+@media (max-width: 44rem) {
+  .hotbar.slim {
+    margin-block-end: 1.25rem;
+  }
+  .hotbar.slim ul {
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+  }
+  /* As dez de uma vez, em duas colunas */
+  .hotbar:not(.slim) ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+  .hotbar:not(.slim) a {
+    flex-direction: row;
+    justify-content: start;
+    align-items: center;
+    gap: 0.5rem;
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 3rem;
+    padding: 0.35rem 0.55rem;
+    border-radius: 12px;
+  }
+  .hotbar:not(.slim) a::before {
+    background: linear-gradient(90deg, #07050feb, #07050f80);
+  }
+  .hotbar:not(.slim) b {
+    font-size: 1.15rem;
+  }
+  .hotbar:not(.slim) svg {
+    width: 2.1rem;
+    height: 2.1rem;
+    padding: 0.25rem;
+  }
+}
+@media (max-width: 22rem) {
+  .hotbar:not(.slim) a {
+    gap: 0.4rem;
+    padding-inline: 0.4rem;
+  }
+  .hotbar:not(.slim) b {
+    font-size: 0.92rem;
+  }
+  .hotbar:not(.slim) svg {
+    width: 1.8rem;
+    height: 1.8rem;
+  }
+}

@@ -3,6 +3,8 @@ import {
   decodeCursor,
   encodeCursor,
   type ListFilters,
+  type Locale,
+  levelOf,
   MAX_QUERY_LENGTH,
   type Sort,
 } from "@6mods/core";
@@ -12,7 +14,7 @@ import type { CommentView, Creator, Db, ModCard, ModPage, Removed, Thread } from
 export * from "./daily.ts";
 export type * from "./types.ts";
 
-/** Catálogo de exemplo. No site completo, estas mesmas consultas vão ao banco. */
+/** Mods da comunidade, só com link e crédito. No site completo, estas mesmas consultas vão ao banco. */
 export const catalog = data as unknown as Db;
 
 export const PAGE_SIZE = 20;
@@ -41,6 +43,8 @@ export interface ListScope {
   categoryId?: number;
   creatorId?: number;
   tagId?: number;
+  /** Verdadeiro: só mods que o criador não cadastrou aqui. Falso: só os cadastrados. */
+  external?: boolean;
 }
 export interface ListInput {
   scope: ListScope;
@@ -56,12 +60,13 @@ const sortValue = (card: ModCard, sort: Sort) =>
     week: card.downloadsWeek,
     top: card.downloadsTotal,
     rating: card.ratingScore,
+    stars: card.repoStars,
     featured: card.featuredAt,
   })[sort] ?? 0;
 
 /** Uma página de mods, por cursor. */
 export async function listMods(db: Db, { scope, filters, mature, limit = PAGE_SIZE }: ListInput) {
-  const { sort, compat, openSource } = filters;
+  const { sort, compat, openSource, github } = filters;
   const cursor = decodeCursor(filters.cursor);
   const rows = db.mods
     .filter(
@@ -73,7 +78,9 @@ export async function listMods(db: Db, { scope, filters, mature, limit = PAGE_SI
         (mature || mod.contentRating === "general") &&
         (sort !== "featured" || mod.featuredAt !== null) &&
         (!compat.length || compat.includes(mod.compatLabel)) &&
-        (!openSource || mod.openSource),
+        (!openSource || mod.openSource) &&
+        (!github || mod.onGithub) &&
+        (scope.external === undefined || mod.external === scope.external),
     )
     .map((page) => {
       const card = toCard(page);
@@ -87,6 +94,12 @@ export async function listMods(db: Db, { scope, filters, mature, limit = PAGE_SI
     items: page.map(({ card }) => card),
     next: rows.length > limit && last ? encodeCursor({ value: last.value, id: last.card.id }) : null,
   };
+}
+
+/** Quantos mods externos o jogo tem, e quantos deles são 18+. */
+export async function countExternal(db: Db, gameId: number) {
+  const own = db.mods.filter(({ mod }) => mod.external && mod.gameId === gameId);
+  return { all: own.length, mature: own.filter(({ mod }) => mod.contentRating === "mature").length };
 }
 
 export const getMod = async (db: Db, gameId: number, slug: string): Promise<ModPage | null> =>
@@ -107,10 +120,10 @@ export function listThreads(
   const views = comments
     .filter((row) => row.kind === kind)
     .map(
-      ({ handle, role, isModAuthor, ...row }): CommentView => ({
+      ({ handle, role, xp, isModAuthor, ...row }): CommentView => ({
         ...row,
         // Sem contas, o apelido não leva a perfil nenhum.
-        author: { handle, role, hasProfile: false, isModAuthor },
+        author: { handle, role, level: levelOf(xp), hasProfile: false, isModAuthor },
         reason: null,
         isOwn: false,
         replies: [],
@@ -172,7 +185,15 @@ export const sitemapMods = async (db: Db) =>
       slug: mod.slug,
       updatedAt: mod.updatedAt,
       creator: creator.slug,
+      external: mod.external,
+      summary: mod.summary,
     }));
+
+/** Esta versão não tem fórum. */
+export const sitemapTopics = async (
+  _db: Db,
+  _locale: Locale,
+): Promise<{ id: number; board: string; title: string; updatedAt: number }[]> => [];
 
 export const listPublicLog = async (db: Db, before?: number) =>
   db.log.filter((entry) => !before || entry.id < before).slice(0, LOG_SIZE);

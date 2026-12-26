@@ -1,6 +1,7 @@
 ---
-import { urls } from "@6mods/core";
+import { FEED_TYPE, urls } from "@6mods/core";
 import { m } from "@6mods/i18n";
+import FeedLink from "../../../components/FeedLink.astro";
 import NewsList from "../../../components/NewsList.astro";
 import Layout from "../../../layouts/Layout.astro";
 import { listNews, localeParams } from "../../../lib/content.ts";
@@ -11,10 +12,13 @@ export const getStaticPaths = localeParams;
 
 const { locale } = Astro.locals;
 const options = { locale };
+const feed = urls.newsFeed(locale);
 ---
 <Layout title={m.news({}, options)} description={m.news_description({}, options)} paths={alternates((l) => urls.page(l, "news"))}>
+  <link slot="head" rel="alternate" type={FEED_TYPE} title={m.news({}, options)} href={feed}>
   <div class="wrap index">
     <h1>{m.news({}, options)}</h1>
     <NewsList items={await listNews(locale)} level={2} featured />
+    <FeedLink href={feed} />
   </div>
 </Layout>

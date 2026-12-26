@@ -1,0 +1,21 @@
+---
+import { urls } from "@6mods/core";
+import { m } from "@6mods/i18n";
+import { signUpPath } from "../lib/gate.ts";
+import AccountMenu from "./AccountMenu.astro";
+
+// O canto da conta no cabeçalho. `data-guest` marca o que só existe para quem não entrou: page-cache troca essas peças
+// na página guardada, e pede este canto pronto a account/menu.astro.
+interface Props {
+  /** Página em que a pessoa está, para voltar a ela depois de entrar. */
+  back: string;
+}
+const { back } = Astro.props;
+const { locale, user } = Astro.locals;
+---
+{user || Astro.isPrerendered ? (
+  <a class:list={["btn join", { send: user }]} href={urls.page(locale, "submit")}>{m.submit_mod({}, { locale })}</a>
+) : (
+  <a class="btn join" href={signUpPath(locale, back)} data-guest="tools">{m.sign_up({}, { locale })}</a>
+)}
+<AccountMenu part="menu" back={back} />

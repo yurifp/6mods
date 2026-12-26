@@ -1,0 +1,62 @@
+.news {
+  display: grid;
+  gap: 1.5rem;
+}
+.news li {
+  display: grid;
+  grid-template-columns: 11.5rem minmax(0, 1fr);
+  gap: 1.1rem;
+  align-items: start;
+}
+.news .pic {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+.news :is(h2, h3) {
+  font-size: 1.2rem;
+  line-height: 1.25;
+}
+.news :is(h2, h3) a {
+  text-decoration: none;
+}
+.news :is(h2, h3) a:hover {
+  text-decoration: underline;
+}
+.news p {
+  margin-block-start: 0.35rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.news time {
+  font-size: 0.925rem;
+}
+.news.featured {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 2rem;
+}
+.news.featured > :first-child {
+  grid-row: span 4;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+}
+.news.featured > :first-child :is(h2, h3) {
+  font-size: 1.75rem;
+}
+.news.featured > :not(:first-child) .sum {
+  display: none;
+}
+@media (max-width: 60rem) {
+  .news.featured {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 44rem) {
+  .news li {
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+  .news .sum {
+    display: none;
+  }
+}

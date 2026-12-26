@@ -1,0 +1,246 @@
+{
+  "money-250000": {
+    "effect": "Adds $250,000 to your money.",
+    "unlock": "Earn $250,000 by selling stolen goods."
+  },
+  "unlimited-focus": {
+    "effect": "Your Focus meter never runs down.",
+    "unlock": "Get 100 headshot kills."
+  },
+  "no-fall-damage": {
+    "effect": "Falls no longer hurt you.",
+    "unlock": "Survive a 40-foot freefall 20 times."
+  },
+  "body-armor": {
+    "effect": "Gives you body armor.",
+    "unlock": "Complete 100 workouts."
+  },
+  "parachute": {
+    "effect": "Gives you a parachute.",
+    "unlock": "Make 50 skydives or BASE jumps from 300 feet or higher."
+  },
+  "drunk": {
+    "effect": "Gets you and your partner drunk.",
+    "unlock": "Spend $2,500 on alcohol."
+  },
+  "repair-vehicle": {
+    "effect": "Fully repairs the vehicle you are in.",
+    "unlock": "Win 10 races at Gellhorn Raceway, Thrillbilly Mud Club and Boone Speedway."
+  },
+  "unlimited-nitrous": {
+    "effect": "Nitrous and fuel never run out.",
+    "unlock": "Land 50 stunt jumps."
+  },
+  "raise-heat-level": {
+    "effect": "Raises police heat across the whole map.",
+    "unlock": "Escape a 3-star wanted level 25 times."
+  },
+  "raise-wanted-level": {
+    "effect": "Raises your wanted level.",
+    "unlock": "Escape a 3-star wanted level 50 times."
+  },
+  "max-ammo": {
+    "effect": "Fills the ammo of every weapon you carry.",
+    "unlock": "Win 25 shooting range medals, bronze or better."
+  },
+  "infinite-ammo": {
+    "effect": "Your ammo never runs out.",
+    "unlock": "Win 25 shooting range medals, silver or better."
+  },
+  "no-reload": {
+    "effect": "Shoot without reloading or using ammo.",
+    "unlock": "Win 25 gold medals at the shooting range."
+  },
+  "all-explosive-weapons": {
+    "effect": "Gives you every explosive weapon with full ammo.",
+    "unlock": "Throw 100 grenades."
+  },
+  "incendiary-ammo": {
+    "effect": "Your shots set targets on fire.",
+    "unlock": "Burn 100 enemies."
+  },
+  "exploding-bottles": {
+    "effect": "Bottles blow up when they take damage.",
+    "unlock": "Throw 100 Molotovs."
+  },
+  "explosive-shotgun": {
+    "effect": "Gives you a Shortstraw shotgun with explosive shells.",
+    "unlock": "Hit 100 enemies with explosive damage."
+  },
+  "hauners-h-at": {
+    "effect": "Gives you the Hauners H-AT rocket launcher.",
+    "unlock": "Destroy 100 vehicles."
+  },
+  "attack-force": {
+    "effect": "Bullets and melee hits send targets flying.",
+    "unlock": "Beat 100 enemies with melee attacks."
+  },
+  "exploding-balls": {
+    "effect": "Sports balls explode on impact.",
+    "unlock": "Hit 20 enemies with explosive damage."
+  },
+  "vehicle-force": {
+    "effect": "Hitting targets with a vehicle sends them flying.",
+    "unlock": "Kill 25 enemies with a vehicle."
+  },
+  "rhino-tank": {
+    "effect": "Spawns a tank.",
+    "unlock": "Complete every survival challenge."
+  },
+  "p996-lazer": {
+    "effect": "Spawns the P-996 Lazer.",
+    "unlock": "Complete every challenge in every category."
+  },
+  "lapwing-mallard": {
+    "effect": "Spawns the Lapwing Mallard.",
+    "unlock": "Complete 5 vehicle challenges."
+  },
+  "sea-sparrow": {
+    "effect": "Spawns the Sea Sparrow at the nearest water.",
+    "unlock": "Complete 5 exploration challenges."
+  },
+  "airboat-09": {
+    "effect": "Spawns an airboat at the nearest water.",
+    "unlock": "Complete 5 survival challenges."
+  },
+  "speeder-700-gt": {
+    "effect": "Spawns the Speeder 700 GT at the nearest water.",
+    "unlock": "Complete 5 combat challenges."
+  },
+  "inflatable-flamingo": {
+    "effect": "Spawns an inflatable flamingo at the nearest water.",
+    "unlock": "Destroy 50 cocaine flamingos."
+  },
+  "progen-emerus": {
+    "effect": "Spawns the Progen Emerus.",
+    "unlock": "Complete every vehicle challenge."
+  },
+  "truffade-thrax": {
+    "effect": "Spawns the Truffade Thrax.",
+    "unlock": "Complete every shopping challenge."
+  },
+  "bravado-banshee": {
+    "effect": "Spawns the Bravado Banshee.",
+    "unlock": "Complete every combat challenge."
+  },
+  "65-vapid-dominator": {
+    "effect": "Spawns the ’65 Vapid Dominator.",
+    "unlock": "Complete every fitness challenge."
+  },
+  "stanier-g2-taxi": {
+    "effect": "Spawns a taxi.",
+    "unlock": "Complete 5 sports challenges."
+  },
+  "interstate-ambulance": {
+    "effect": "Spawns an ambulance.",
+    "unlock": "Come across one in the game, so it shows in the Progress menu."
+  },
+  "mtl-pumper": {
+    "effect": "Spawns a fire truck.",
+    "unlock": "Come across one in the game, so it shows in the Progress menu."
+  },
+  "hvy-bulldozer": {
+    "effect": "Spawns a bulldozer.",
+    "unlock": "Come across one in the game, so it shows in the Progress menu."
+  },
+  "brimstone-golfer": {
+    "effect": "Spawns a golf cart.",
+    "unlock": "Complete every sports challenge."
+  },
+  "carbon-rs": {
+    "effect": "Spawns the Nagasaki Carbon RS.",
+    "unlock": "Complete every exploration challenge."
+  },
+  "zombie-bobber": {
+    "effect": "Spawns the Western Zombie Bobber.",
+    "unlock": "Complete every criminal challenge."
+  },
+  "sanchez": {
+    "effect": "Spawns the Maibatsu Sanchez.",
+    "unlock": "Complete 5 criminal challenges."
+  },
+  "tuff-bmx": {
+    "effect": "Spawns a BMX bike.",
+    "unlock": "Complete 5 fitness challenges."
+  },
+  "boomazoom": {
+    "effect": "Spawns an electric shopping scooter.",
+    "unlock": "Complete 5 shopping challenges."
+  },
+  "move-time-forward": {
+    "effect": "Moves the clock forward.",
+    "unlock": "Find 10 collectible watches."
+  },
+  "pause-time-of-day": {
+    "effect": "Freezes the time of day.",
+    "unlock": "Find 20 collectible watches."
+  },
+  "cycle-weather": {
+    "effect": "Changes to the next type of weather.",
+    "unlock": "Reveal the entire map."
+  },
+  "filter-golden-hour": {
+    "effect": "Golden light in a widescreen frame.",
+    "unlock": "Hold hands with your partner for 4 hours in total."
+  },
+  "filter-powdered-sugar": {
+    "effect": "A white, sparkling world.",
+    "unlock": "Scan all the space debris with WAiNK."
+  },
+  "filter-pinhole": {
+    "effect": "The view of a pinhole camera.",
+    "unlock": "Clear 25 gang operations with your partner."
+  },
+  "filter-neon-jungle": {
+    "effect": "Neon highlights all over the world.",
+    "unlock": "Discover all 16 Girlypop vehicles."
+  },
+  "filter-yesteryear": {
+    "effect": "The look of an old black-and-white TV.",
+    "unlock": "Discover the Ridgway."
+  },
+  "filter-cataclysm": {
+    "effect": "Murky smoke all over the world.",
+    "unlock": "Discover Martha’s Vamos, so it shows in the Progress menu."
+  },
+  "filter-videotape": {
+    "effect": "The look of an old videotape.",
+    "unlock": "Do 50 activities with your partner."
+  },
+  "filter-dark-mirror": {
+    "effect": "Turns the view upside down and darkens it.",
+    "unlock": "Earn $500,000 by selling vehicles."
+  },
+  "filter-migraine": {
+    "effect": "A blurred, distorted view.",
+    "unlock": "Survive 6 minutes at a 6-star wanted level."
+  },
+  "filter-dollhouse": {
+    "effect": "Vivid colors in a narrow frame.",
+    "unlock": "Spend 8 hours with your partner."
+  },
+  "filter-bubblegum": {
+    "effect": "Purple and yellow with sparkles.",
+    "unlock": "Find all 24 Vice City Flamingos cards."
+  },
+  "filter-fast-forward": {
+    "effect": "Motion blur and clouds that race by.",
+    "unlock": "Complete 50 meditations."
+  },
+  "filter-fisheye": {
+    "effect": "The view through a fisheye lens.",
+    "unlock": "Catch 100 fish."
+  },
+  "filter-faded-glory": {
+    "effect": "The look of an old color TV.",
+    "unlock": "Rob 50 stores with your partner."
+  },
+  "filter-pixel-art": {
+    "effect": "Turns the picture into big pixels.",
+    "unlock": "Earn $250,000 by selling collectibles."
+  },
+  "filter-hellscape": {
+    "effect": "Red and orange with heat haze.",
+    "unlock": "Steal 100 police vehicles."
+  }
+}

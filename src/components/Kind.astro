@@ -1,0 +1,19 @@
+---
+import type { Game, ModCard } from "@6mods/catalog";
+import { categoryIcon } from "../lib/icons.ts";
+
+interface Props {
+  mod: Pick<ModCard, "categoryId">;
+  game: Game;
+}
+/** Tipo do mod, no canto da foto: o mesmo desenho e a mesma cor da barra de categorias. */
+const { mod, game } = Astro.props;
+const category = game.categories.find((item) => item.id === mod.categoryId);
+const name = category?.labels[Astro.locals.locale].name;
+---
+{category && (
+  <span class="kind" data-kind={category.key} title={name}>
+    <svg viewBox="0 0 48 48" aria-hidden="true" set:html={categoryIcon(category.key)} />
+    <span class="sr">{name}</span>
+  </span>
+)}

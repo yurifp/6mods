@@ -1,0 +1,594 @@
+/* Página de mod, na prévia também. */
+.warning {
+  --focus: var(--ink);
+}
+.media > .blank {
+  border-radius: var(--radius);
+}
+.media > .caption {
+  margin-block-start: 0.4rem;
+  color: var(--muted);
+  font-size: 0.925rem;
+}
+.outside {
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--muted);
+}
+/* Página de mod */
+.title {
+  padding-block-end: 1.5rem;
+}
+.title h1 {
+  font-size: clamp(2.9rem, 7vw, 5.25rem);
+}
+.title .name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1rem;
+}
+.title .name h1 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.title .kind {
+  position: static;
+  width: 3.25rem;
+  height: 3.25rem;
+}
+.title .kind svg {
+  width: 2.4rem;
+  height: 2.4rem;
+}
+.title .version {
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--lilac);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.title .r18 {
+  margin-inline-start: 0.75rem;
+  font-size: 1.25rem;
+  letter-spacing: 0;
+  vertical-align: middle;
+}
+/* Na tela larga, quem fez aparece no quadro ao lado das fotos. */
+.title .by {
+  display: none;
+}
+/* Média em estrelas, embaixo do título e para quem fez o mod. */
+.scores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 0;
+  margin-block-start: 1.25rem;
+}
+.scores li {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 2.75rem;
+  color: var(--muted);
+  line-height: 1.3;
+}
+.scores li + li {
+  margin-inline-start: 1.4rem;
+  padding-inline-start: 1.4rem;
+  border-inline-start: 2px solid var(--line);
+}
+.scores li > svg {
+  flex: none;
+  width: 1.9rem;
+  height: 1.9rem;
+  color: var(--lilac);
+  fill: currentColor;
+}
+.scores b {
+  display: block;
+  color: var(--text);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.scores .score {
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 15rem;
+}
+.scores .score b {
+  display: inline;
+  font-size: inherit;
+}
+.modpage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22rem;
+  grid-template-areas: "media act" "body act";
+  grid-template-rows: auto 1fr;
+  gap: 1.25rem 2rem;
+  align-items: start;
+}
+.media {
+  grid-area: media;
+}
+.act {
+  grid-area: act;
+  display: grid;
+  gap: 1rem;
+}
+/* Cada assunto em um quadro. O botão principal fica solto, e por isso é o primeiro que se vê. */
+.act > :is(.author, .scan, .needed, .facts) {
+  padding: 1.1rem 1.25rem;
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+.act .big {
+  min-height: 5.25rem;
+  gap: 1rem;
+  padding-inline: 1.5rem;
+  border-radius: 20px;
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: start;
+}
+.act .big:not(.quiet) {
+  background: linear-gradient(100deg in oklab, var(--peach), var(--pink));
+}
+.act .big:not(.quiet):hover {
+  background: linear-gradient(100deg in oklab, #ffdcb8, #ffcddb);
+}
+.act .big.quiet {
+  min-height: 3.75rem;
+  font-size: 1.15rem;
+}
+.act .big svg {
+  flex: none;
+  width: 2.6rem;
+  height: 2.6rem;
+  fill: currentColor;
+}
+.act .big.quiet svg {
+  width: 1.7rem;
+  height: 1.7rem;
+}
+.author {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.author .avatar {
+  flex: none;
+  width: 3.75rem;
+  height: 3.75rem;
+  border-radius: var(--radius);
+}
+.author div {
+  min-width: 0;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.author p {
+  color: var(--muted);
+}
+.author p::first-letter {
+  text-transform: uppercase;
+}
+.author a {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+.body {
+  grid-area: body;
+}
+.media > img {
+  width: 100%;
+  max-height: 80vh;
+  border-radius: var(--radius);
+  object-fit: contain;
+}
+.thumbs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.6rem;
+  margin-block-start: 0.6rem;
+}
+.thumbs img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  object-fit: cover;
+}
+.thumbs [aria-current] img {
+  outline: 3px solid var(--lilac);
+  outline-offset: 2px;
+}
+.dest {
+  margin-block-start: 0.6rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.dest b {
+  color: var(--text);
+}
+.warning {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr;
+  align-items: center;
+  gap: 1rem;
+  margin-block-end: 1.25rem;
+  padding: 1.1rem 1.25rem;
+  background: var(--sign);
+  color: var(--ink);
+  border-radius: var(--radius);
+  box-shadow:
+    inset 0 0 0 4px var(--sign),
+    inset 0 0 0 6.5px var(--ink);
+}
+.warning svg {
+  width: 3.5rem;
+}
+.warning b {
+  display: block;
+  line-height: 1.25;
+  margin-block-end: 0.25rem;
+  font-size: 1.1rem;
+}
+.warning p {
+  line-height: 1.4;
+  font-size: 1rem;
+}
+.scan b {
+  display: block;
+  font-size: 1.1rem;
+}
+.scan p {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.45;
+  margin-block: 0.25rem 0.5rem;
+}
+.scan code {
+  display: block;
+  font: 400 0.9rem / 1.4 var(--font);
+  font-feature-settings: "tnum";
+  overflow-wrap: anywhere;
+  margin-block-end: 0.5rem;
+}
+.act h2 {
+  font-size: 1.5rem;
+  margin-block-end: 0.5rem;
+}
+.needs li {
+  padding-block: 0.4rem;
+  border-block-start: 2px solid var(--line);
+}
+.needs li:last-child {
+  padding-block-end: 0;
+}
+.scan > :last-child {
+  margin-block-end: 0;
+}
+/* Partes da página do mod: uma por vez. Sem script, quem escolhe é o endereço (#comments). Com script, a aba. */
+.parts:not(.live):has(> :target, > section :target) > section:not(:target, :has(:target)),
+.parts:not(.live):not(:has(> :target, > section :target)) > section:not(.on) {
+  display: none;
+}
+.parts.live > section:not(.on) {
+  display: none;
+}
+.body .tabs {
+  gap: 0.5rem;
+  margin-block: 0 1.5rem;
+  border: 0;
+}
+.body .tabs a {
+  flex: 1 0 auto;
+  padding: 0.9rem 1rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--text);
+  font-size: 1.1rem;
+  text-align: center;
+}
+.body .tabs a:not([aria-current]):hover {
+  background: var(--field);
+}
+.body .tabs [aria-current] {
+  background: var(--cream);
+  color: var(--ink);
+}
+.body .tabs a:focus-visible {
+  outline-offset: -3px;
+}
+.body > section > section {
+  margin-block-start: 2.5rem;
+}
+.preview .body > section + section {
+  margin-block-start: 2.5rem;
+}
+.body section {
+  scroll-margin-block-start: 1rem;
+}
+.body section > h2 {
+  margin-block-end: 0.75rem;
+  font-size: 1.75rem;
+}
+.versions li {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  gap: 0 1rem;
+  padding-block: 0.75rem;
+  border-block-start: 2px solid var(--line);
+}
+.versions h3 {
+  font-size: 1.0625rem;
+}
+.versions time {
+  color: var(--muted);
+}
+.versions p {
+  grid-column: 2;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.tags a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0.05rem 0.8rem;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1.5px var(--line);
+  font-weight: 500;
+  text-decoration: none;
+}
+.tags a:hover {
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+.sticky {
+  display: none;
+}
+.also {
+  margin-block-start: 3.5rem;
+}
+@media (max-width: 60rem) {
+  .title .by {
+    display: block;
+    margin-block-start: 0.4rem;
+  }
+  .act > .author {
+    display: none;
+  }
+  .modpage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .modpage {
+    grid-template-areas: "media" "act" "body";
+  }
+}
+@media (max-width: 44rem) {
+  .title {
+    padding-block-end: 1rem;
+  }
+  .title .by {
+    font-size: 1.05rem;
+  }
+  .title .name {
+    gap: 0.35rem 0.7rem;
+  }
+  .title .name h1 {
+    flex: 0 1 auto;
+    font-size: 2.6rem;
+  }
+  .title .kind {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+  .title .kind svg {
+    width: 1.65rem;
+    height: 1.65rem;
+  }
+  .title .version {
+    padding: 0.15rem 0.5rem;
+    font-size: 1.05rem;
+  }
+  /* Uma coluna só: o aviso sobe para logo depois do botão principal. */
+  .modpage {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+  .modpage > :is(.act, .body) {
+    display: contents;
+  }
+  .modpage :is(.media, .primary, .warning) {
+    order: -1;
+  }
+  .modpage :is(.warning, .tabs) {
+    margin-block: 0;
+  }
+  /* As fotos correm para o lado, com o dedo. */
+  .thumbs {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 6.5rem;
+    margin-inline: -1rem;
+    padding: 5px 1rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .act .big {
+    min-height: 4.25rem;
+    font-size: 1.25rem;
+  }
+  .act .big svg {
+    width: 2rem;
+    height: 2rem;
+  }
+  .sticky {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 5;
+    display: block;
+    padding: 0.6rem 1rem;
+    background: var(--page);
+    border-block-start: 2px solid var(--line);
+    translate: 0 110%;
+    visibility: hidden;
+    transition:
+      translate 0.2s,
+      visibility 0.2s;
+  }
+  .sticky.on {
+    translate: 0 0;
+    visibility: visible;
+  }
+  /* Os números ficam em linhas curtas, para o botão principal aparecer sem rolar. A publicação e os comentários estão nas abas. */
+  .scores {
+    gap: 0.25rem 1.1rem;
+    margin-block-start: 0.5rem;
+  }
+  .scores li {
+    gap: 0.5rem;
+    min-height: 1.5rem;
+    font-size: 0.95rem;
+  }
+  .scores li + li {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .scores li:has(.score) {
+    flex: 1 0 100%;
+  }
+  .scores :is(.calendar, .comment) {
+    display: none;
+  }
+  .scores li > svg {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+  .scores b {
+    display: inline;
+    font-size: inherit;
+  }
+  .scores .score {
+    flex-direction: row;
+    align-items: center;
+    max-width: none;
+    font-size: 1rem;
+  }
+  /* Duas por linha: nenhuma aba fica cortada, em nenhum idioma. */
+  .body .tabs {
+    flex-wrap: wrap;
+  }
+  .body .tabs a {
+    flex-basis: 40%;
+    padding: 0.6rem 0.5rem;
+    font-size: 1rem;
+  }
+  .body .count {
+    padding: 0;
+    background: none;
+    color: inherit;
+  }
+  /* A barra fixa cobriria o texto de quem está escrevendo. */
+  .modpage:has(.write :focus) + .sticky {
+    display: none;
+  }
+}
+/* Pôr em uma coleção, na página do mod. */
+.collect > summary {
+  width: 100%;
+  height: 100%;
+  list-style: none;
+  cursor: pointer;
+}
+.collect > summary::-webkit-details-marker {
+  display: none;
+}
+.collect .count {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline-end: 0.5rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: 4px;
+  background: var(--line);
+}
+#collect {
+  position: absolute;
+  inset: calc(100% + 0.5rem) 0 auto;
+  z-index: 3;
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.6rem 0.6rem 0.8rem;
+  border-radius: var(--radius);
+  background: var(--deep);
+  box-shadow:
+    0 0 0 2px var(--line),
+    0 1rem 2.5rem rgb(0 0 0 / 0.5);
+  scroll-margin-block-start: 8rem;
+}
+#collect > p {
+  padding-inline: 0.6rem;
+}
+.react .collect form,
+.collect ul {
+  display: block;
+}
+/* Quem tem cinquenta coleções rola a lista, não a página. */
+.collect ul {
+  max-height: 17rem;
+  overflow-y: auto;
+}
+.collect li button {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.3rem 0.6rem;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  font-weight: 600;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.collect li button:hover {
+  background: var(--field);
+}
+.collect li button:focus-visible {
+  outline-offset: -3px;
+}
+.collect li svg {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0.15rem;
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 2px var(--muted);
+}
+.collect li [aria-pressed="false"] path {
+  display: none;
+}
+.collect li [aria-pressed="true"] svg {
+  background: var(--lilac);
+  color: var(--ink);
+  box-shadow: none;
+  stroke-width: 3.4;
+}
+.collect .opt {
+  margin-inline-start: auto;
+  color: var(--muted);
+  font-weight: 400;
+}

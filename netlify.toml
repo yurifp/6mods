@@ -34,7 +34,64 @@ for = "/pt-br/*"
 Content-Security-Policy = "default-src 'self'; script-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
 
 [[headers]]
+for = "/fr/*"
+[headers.values]
+Content-Security-Policy = "default-src 'self'; script-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+
+[[headers]]
+for = "/de/*"
+[headers.values]
+Content-Security-Policy = "default-src 'self'; script-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+
+[[headers]]
+for = "/it/*"
+[headers.values]
+Content-Security-Policy = "default-src 'self'; script-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+
+[[headers]]
+for = "/pl/*"
+[headers.values]
+Content-Security-Policy = "default-src 'self'; script-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+
+[[headers]]
+for = "/tr/*"
+[headers.values]
+Content-Security-Policy = "default-src 'self'; script-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+
+[[headers]]
+for = "/ru/*"
+[headers.values]
+Content-Security-Policy = "default-src 'self'; script-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+
+[[headers]]
+for = "/ja/*"
+[headers.values]
+Content-Security-Policy = "default-src 'self'; script-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+
+[[headers]]
+for = "/ko/*"
+[headers.values]
+Content-Security-Policy = "default-src 'self'; script-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+
+[[headers]]
+for = "/zh-hans/*"
+[headers.values]
+Content-Security-Policy = "default-src 'self'; script-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+
+[[headers]]
 for = "/samples/*"
+[headers.values]
+Content-Security-Policy = "default-src 'none'; style-src 'unsafe-inline'; sandbox"
+Cache-Control = "public, max-age=86400"
+
+[[headers]]
+for = "/covers/*"
+[headers.values]
+Content-Security-Policy = "default-src 'none'; style-src 'unsafe-inline'; sandbox"
+Cache-Control = "public, max-age=86400"
+
+[[headers]]
+for = "/flags/*"
 [headers.values]
 Content-Security-Policy = "default-src 'none'; style-src 'unsafe-inline'; sandbox"
 Cache-Control = "public, max-age=86400"

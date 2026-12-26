@@ -1,66 +1,398 @@
-/* Só a página inicial. Cartões, notícias e barra de categorias ficam em global.css. */
-main > section + section {
-  margin-block-start: 4.5rem;
+/* Destaque: o texto fica sobre a foto, e o cartão inteiro leva ao mod */
+.poster {
+  display: grid;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+.poster > :is(.pic, .info) {
+  grid-area: 1 / 1;
+}
+.mod.poster .pic {
+  height: 100%;
+  border-radius: 0;
+}
+.poster .pic :is(img, .blank) {
+  height: 100%;
+}
+/* No destaque, o nome já vem por cima da foto. */
+.poster .blank b {
+  display: none;
+}
+.poster .pic::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #07050ffa, #07050fd9 36%, #07050f00 74%);
+}
+.poster .info {
+  z-index: 1;
+  align-self: end;
+  padding: 1rem;
+}
+.poster h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.poster .by a {
+  position: relative;
+}
+.poster :is(.by, .stats) {
+  color: #e6dcee;
+}
+.poster .stats {
+  margin-block-start: 0.3rem;
+}
+/* Só a página inicial. Cartões, notícias e placas de categoria ficam nos arquivos deles. */
+main > :where(section, nav, .pulse) + :where(section, nav, .pulse) {
+  margin-block-start: 3.5rem;
+}
+/* Luz lilás e rosa atrás do título, no lugar de uma foto: a abertura fica leve */
+main:has(> .opening)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 34rem;
+  background:
+    radial-gradient(48rem 24rem at 12% -4rem, #6b46c980, #0000),
+    radial-gradient(44rem 22rem at 88% -6rem, #e2476a52, #0000);
+  mask-image: linear-gradient(#000 30%, #0000);
+}
+main > .opening {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem 3rem;
+  align-items: end;
+  padding-block-start: 2.5rem;
+}
+main > .opening + .hotbar {
+  margin-block-start: 1.75rem;
+}
+.opening h1 {
+  font-size: clamp(3.4rem, 9vw, 6.5rem);
+  line-height: 0.92;
+}
+/* O Д tem perna: precisa de mais espaço entre as linhas */
+:root:lang(ru) .opening h1 {
+  line-height: 1.04;
+}
+.opening h1 + p {
+  margin-block-start: 0.7rem;
+  color: var(--lilac);
+  font-size: 1.125rem;
+}
+.opening .search {
+  width: 100%;
+  margin: 0;
+  justify-self: end;
 }
 
-/* Abertura: a foto ocupa a largura toda, e a barra de categorias apoia embaixo */
-.hero {
+/* Destaques: um mod grande e, ao lado, a lista que troca o grande */
+main > .hotbar + .spotlight {
+  margin-block-start: 2.25rem;
+}
+.spotlight .head {
+  justify-content: start;
+}
+.hold {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--panel);
+  cursor: pointer;
+}
+.hold:hover {
+  background: var(--field);
+}
+.hold svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  fill: var(--lilac);
+}
+.spotlight:not(.held) .play,
+.spotlight.held .pause {
+  display: none;
+}
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 2.35fr) minmax(0, 1fr);
+  gap: 1rem;
+}
+.slides {
+  display: grid;
+}
+.slides .poster {
+  aspect-ratio: 16 / 9;
+  animation: appear 0.45s ease-out;
+}
+@keyframes appear {
+  from {
+    opacity: 0.25;
+  }
+}
+.slides .info {
+  max-width: 44rem;
+  padding: 1.75rem 2rem;
+}
+.slides h3 {
+  color: var(--cream);
+  font: 800 clamp(2.4rem, 4.4vw, 3.6rem) / 0.95 var(--display);
+  text-transform: uppercase;
+}
+.slides .sum {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  margin-block: 0.6rem 0.35rem;
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+.slides .kind {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+.slides .kind svg {
+  width: 2rem;
+  height: 2rem;
+}
+.picks {
+  display: grid;
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 0.5rem;
+}
+.picks li {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  align-items: center;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--panel);
+}
+.picks .pic {
+  height: 100%;
+  border-radius: 0;
+}
+.picks .pic :is(img, .blank) {
+  height: 100%;
+}
+.pick-link {
+  display: grid;
+  align-content: center;
+  height: 100%;
+  min-height: 3.5rem;
+  padding: 0.5rem 0.9rem;
+  color: var(--muted);
+  line-height: 1.3;
+  text-decoration: none;
+}
+.pick-link b {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--text);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+/* O item inteiro é o link, foto incluída */
+.pick-link::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: 12px;
+}
+.picks li:has(.on) {
+  background: var(--field);
+}
+.picks .on b {
+  color: var(--cream);
+}
+.pick-link:focus-visible {
+  outline: 0;
+}
+.pick-link:focus-visible::before {
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
+}
+/* A faixa de progresso marca o tempo: quando ela termina, o script passa ao próximo */
+.spotlight.playing .on::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--dusk));
+  transform-origin: 0 50%;
+  animation: fill 7s linear both;
+}
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+.spotlight.held .on::after,
+.stage:is(:hover, :focus-within) .on::after {
+  animation-play-state: paused;
+}
+
+/* Duas portas: os cheats e a Garagem */
+.doors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 1rem;
+}
+.door {
   position: relative;
   isolation: isolate;
-  padding-block: 5.5rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  min-height: 15rem;
+  padding: 1.5rem 1.75rem;
+  border-radius: var(--radius);
+  text-decoration: none;
 }
-.hero > img {
+.door img {
   position: absolute;
   z-index: -2;
   inset: 0;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 20%;
+  transition: scale 0.35s cubic-bezier(0.2, 0.7, 0.3, 1);
 }
-/* Só escurece onde tem texto. À direita e em cima, a foto fica com a cor dela. */
-.hero::before {
+.door:hover img {
+  scale: 1.045;
+}
+.door::before {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: 0 0 -1px;
-  background:
-    linear-gradient(0deg, var(--page) 2%, #1e142900 30%),
-    linear-gradient(90deg, #1e1429bf, #1e142980 40%, #1e142900 70%);
+  inset: 0;
+  background: linear-gradient(0deg, #07050ff2, #07050fb3 45%, #07050f33);
 }
-.opening {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 25rem;
-  gap: 2rem 4rem;
-  align-items: end;
-  margin-block-end: 3rem;
+.door h2 {
+  color: var(--cream);
+  font-size: clamp(2.2rem, 4vw, 3rem);
 }
-.hero h1 {
-  max-width: 15ch;
-  font-size: clamp(2.5rem, 4.8vw, 4.25rem);
-}
-.opening h1 + p {
-  margin-block-start: 0.9rem;
-  font-size: 1.2rem;
-}
-.today {
-  padding: 0.75rem;
-  border-radius: 12px;
-  background: #140c1dd9;
-}
-.today h2 {
-  margin: 0.15rem 0.25rem 0.6rem;
-  font-size: 1.15rem;
-  font-weight: 700;
-  letter-spacing: 0;
-}
-.today .poster {
-  aspect-ratio: 16 / 10;
-}
-.today h3 {
-  font-size: 1.5rem;
+.door p {
+  max-width: 34rem;
+  margin-block-start: 0.35rem;
 }
 
-/* Populares: um grande e quatro menores */
+/* O que é o site, em três parágrafos: ajuda quem chega de um buscador */
+.about {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem 2rem;
+}
+.about h2 {
+  grid-column: 1 / -1;
+}
+.about p {
+  color: var(--muted);
+}
+
+/* Movimento do site: conversas, níveis e convite, lado a lado */
+.pulse {
+  display: flex;
+  gap: 1rem;
+}
+.pulse section {
+  flex: 1;
+  min-width: 0;
+  padding: 1.25rem 1.4rem;
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+.pulse .talk {
+  flex-grow: 1.9;
+}
+/* Sem conversa nem níveis ainda, o convite fica em uma linha só */
+.pulse .invite:only-child {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+}
+.pulse .invite:only-child > * {
+  margin: 0;
+}
+.pulse .invite:only-child .btn {
+  margin-inline-start: auto;
+}
+.pulse h2 {
+  margin-block-end: 0.8rem;
+  font-size: 1.6rem;
+}
+.pulse ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 1.5rem;
+}
+.pulse ol {
+  display: grid;
+  gap: 0.5rem;
+}
+.pulse li {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.pulse .avatar {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 8px;
+}
+.pulse li p {
+  min-width: 0;
+  line-height: 1.3;
+}
+.pulse li a {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+  text-decoration: none;
+}
+.talk li a {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: break-word;
+}
+.pulse li a:hover {
+  text-decoration: underline;
+}
+.pulse li p span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: 0.925rem;
+}
+.pulse .level {
+  margin-inline-start: auto;
+}
+.pulse .talk li {
+  align-items: start;
+}
+.pulse .talk .avatar {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+.invite p {
+  margin-block-end: 1rem;
+  color: var(--muted);
+}
+
+/* Populares: a mesma grade, em ordens diferentes */
 .picker {
   display: flex;
   gap: 0.35rem;
@@ -73,38 +405,23 @@ main > section + section {
   display: inline-flex;
   align-items: center;
   min-height: 2.5rem;
-  padding: 0.2rem 1rem 0;
-  border-radius: 6px;
-  color: var(--muted);
-  font-weight: 700;
+  padding: 0.2rem 1.1rem;
+  border-radius: 999px;
+  color: var(--lilac);
+  font-weight: 500;
   text-decoration: none;
   outline-offset: -3px;
 }
 .picker a:hover {
-  color: var(--text);
+  color: var(--cream);
 }
 .picker a.on {
-  background: var(--line);
-  color: var(--text);
+  background: var(--cream);
+  color: var(--ink);
 }
-.mosaic {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
-  gap: 0.75rem;
-}
-.mosaic > :first-child {
-  grid-row: span 2;
-}
-.mosaic > :first-child h3 {
-  font-size: 2rem;
-  font-weight: 900;
-  letter-spacing: -0.02em;
-}
-.mosaic > :first-child .info {
-  padding: 1.4rem;
-}
-.mosaic > :not(:first-child) .pic {
-  aspect-ratio: 16 / 10;
+.popular .rest {
+  margin-block-start: 1rem;
+  text-align: end;
 }
 
 /* A estrada: o asfalto acaba em "hoje". Daí até o PC, só o traçado */
@@ -112,7 +429,7 @@ main > section + section {
   --road: 3.75rem;
   overflow: hidden;
   padding-block: 2.75rem;
-  background: linear-gradient(#1e1429, #5d3389 38%, #c8457f 66%, #ff6a4d 82%, #ffc233);
+  background: linear-gradient(#110d20, #5d3389 38%, #c8457f 66%, #ff9a76 82%, #ffc233);
 }
 .path .head {
   align-items: end;
@@ -139,7 +456,7 @@ main > section + section {
     repeating-linear-gradient(270deg, #efe6f5 0 1.75rem, transparent 1.75rem 3.75rem) 0 50% / 100% 4px no-repeat,
     linear-gradient(#efe6f5 0 0) 0 0.35rem / 100% 2px no-repeat,
     linear-gradient(#efe6f5 0 0) 0 calc(100% - 0.35rem) / 100% 2px no-repeat,
-    #2c2238;
+    #2b2549;
 }
 .road li {
   position: relative;
@@ -150,11 +467,11 @@ main > section + section {
   position: relative;
   width: 100%;
   margin-block-end: 1.1rem;
-  padding: 0.55rem 0.7rem 0.4rem;
+  padding: 0.5rem 0.7rem;
   border-radius: 6px;
-  background: #43246b;
+  background: #4a2b80;
   box-shadow:
-    inset 0 0 0 2px #43246b,
+    inset 0 0 0 2px #4a2b80,
     inset 0 0 0 3.5px #fff;
   color: #fff;
   font-size: 0.925rem;
@@ -214,6 +531,119 @@ main > section + section {
   }
 }
 
+/* Painel do carro, no fim da estrada: quantas contas o site tem, ao vivo */
+.live {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.opening .live {
+  margin-block-start: 0.15rem;
+}
+.live::before {
+  content: "";
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: #5fe08a;
+  animation: pulse 2s ease-out infinite;
+}
+@keyframes pulse {
+  from {
+    box-shadow: 0 0 0 0 #5fe08a99;
+  }
+  70%,
+  to {
+    box-shadow: 0 0 0 0.55rem #5fe08a00;
+  }
+}
+main > .dash {
+  margin-block-start: 0;
+}
+main:has(> .dash) + footer {
+  margin-block-start: 0;
+}
+.dash {
+  padding-block: 2.25rem;
+  background: #0b0918;
+}
+.dash .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 2.5rem;
+}
+.dash .live {
+  margin-block-start: 0.35rem;
+  color: var(--muted);
+}
+.odometer {
+  display: flex;
+  gap: 3px;
+  margin-inline-start: auto;
+  padding: 0.4rem;
+  border-radius: 10px;
+  background: #000;
+  direction: ltr;
+}
+.odometer span {
+  position: relative;
+  overflow: hidden;
+  width: 1.05em;
+  height: 1.35em;
+  border-radius: 5px;
+  background: #2b2549;
+  color: #fff;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  font-weight: 700;
+  text-align: center;
+}
+/* A casa das unidades é de outra cor, como no carro */
+.odometer span:last-child {
+  background: #e2476a;
+}
+.odometer span::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#000000b3, #0000 30% 70%, #000000b3);
+}
+.odometer i {
+  display: block;
+  font-style: normal;
+  line-height: 1.35em;
+  white-space: pre;
+  transition: translate 0.9s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+[data-n="1"] i {
+  translate: 0 -10%;
+}
+[data-n="2"] i {
+  translate: 0 -20%;
+}
+[data-n="3"] i {
+  translate: 0 -30%;
+}
+[data-n="4"] i {
+  translate: 0 -40%;
+}
+[data-n="5"] i {
+  translate: 0 -50%;
+}
+[data-n="6"] i {
+  translate: 0 -60%;
+}
+[data-n="7"] i {
+  translate: 0 -70%;
+}
+[data-n="8"] i {
+  translate: 0 -80%;
+}
+[data-n="9"] i {
+  translate: 0 -90%;
+}
+
 /* Convite para quem faz mod */
 .share {
   position: relative;
@@ -232,10 +662,11 @@ main > section + section {
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: linear-gradient(90deg, #140c1df2, #140c1dbf 45%, #140c1d33);
+  background: linear-gradient(90deg, #0b0918f2, #0b0918bf 45%, #0b091833);
 }
 .share h2 {
-  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--cream);
+  font-size: clamp(2.6rem, 5.5vw, 4.25rem);
 }
 .share p {
   max-width: 34rem;
@@ -254,7 +685,7 @@ main > section + section {
   align-items: center;
 }
 .hub > img {
-  border-radius: 8px;
+  border-radius: var(--radius);
 }
 .badge {
   width: 7.5rem;
@@ -262,7 +693,7 @@ main > section + section {
   margin-block-end: 1rem;
 }
 .hub h2 {
-  font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+  font-size: clamp(2.2rem, 3.6vw, 3rem);
 }
 .hub p {
   margin-block-start: 0.8rem;
@@ -273,29 +704,57 @@ main > section + section {
 }
 
 @media (max-width: 60rem) {
-  main > section + section {
-    margin-block-start: 3rem;
+  main > :where(section, nav, .pulse) + :where(section, nav, .pulse) {
+    margin-block-start: 2.75rem;
   }
-  .hero {
-    padding-block: 1.75rem 1rem;
-  }
-  .hero::before {
-    background: linear-gradient(0deg, var(--page) 2%, #1e142999 40%, #1e1429a6);
-  }
-  .opening {
+  .about {
     grid-template-columns: minmax(0, 1fr);
-    margin-block-end: 1.25rem;
+  }
+  .pulse {
+    flex-wrap: wrap;
+  }
+  .pulse .talk {
+    flex-basis: 100%;
+  }
+  main > .opening {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block-start: 1.5rem;
+  }
+  .opening .search {
+    justify-self: start;
+  }
+  /* A lista vira uma fila de miniaturas: o toque troca o grande, e o nome já está nele */
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.6rem;
+  }
+  .picks {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .picks li {
+    grid-template-columns: minmax(0, 1fr);
+    aspect-ratio: 16 / 10;
+  }
+  .picks li > * {
+    grid-area: 1 / 1;
+  }
+  .pick-link {
+    min-height: 0;
+    padding: 0;
+  }
+  .pick-link > * {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+  .picks li:not(:has(.on)) .pic {
+    opacity: 0.55;
   }
   .hub {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
-  }
-  .mosaic {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .mosaic > :first-child {
-    grid-column: 1 / -1;
-    aspect-ratio: 16 / 10;
   }
   /* Tela estreita: a estrada desce ao lado das placas */
   .path {
@@ -314,7 +773,7 @@ main > section + section {
     border-start-end-radius: 6px;
     background:
       repeating-linear-gradient(0deg, #efe6f5 0 1.25rem, transparent 1.25rem 2.75rem) 50% 0 / 4px 100% no-repeat,
-      #2c2238;
+      #2b2549;
   }
   .road li {
     padding-inline-start: calc(var(--road) + 1.25rem);
@@ -349,15 +808,61 @@ main > section + section {
   }
 }
 @media (max-width: 44rem) {
+  /* A foto do destaque precisa aparecer sem rolar */
+  main > .opening {
+    gap: 0.75rem;
+    padding-block-start: 1.1rem;
+  }
+  main > .opening + .hotbar {
+    margin-block-start: 1.1rem;
+  }
+  main > .hotbar + .spotlight {
+    margin-block-start: 1.5rem;
+  }
   .badge {
     width: 5.5rem;
   }
-  .hero h1 {
-    font-size: 2.05rem;
+  /* A foto em cima e o texto embaixo, como nos cartões: em tela pequena um cobriria o outro */
+  .slides .poster {
+    aspect-ratio: auto;
+    grid-template-rows: auto 1fr;
+    background: var(--panel);
   }
-  .opening h1 + p {
-    margin-block-start: 0.5rem;
-    font-size: 1.0625rem;
+  .slides .info {
+    grid-area: 2 / 1;
+    padding: 0.9rem 1rem 1.1rem;
+  }
+  .slides .pic {
+    aspect-ratio: 16 / 9;
+  }
+  .slides .pic::after {
+    content: none;
+  }
+  /* Seis de cada bastam: "Ver todos" leva ao resto */
+  main .tiles > :nth-child(n + 7) {
+    display: none;
+  }
+  .slides .sum {
+    margin-block: 0.35rem 0.2rem;
+    font-size: 1rem;
+  }
+  .slides .kind {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+  .slides .kind svg {
+    width: 1.65rem;
+    height: 1.65rem;
+  }
+  .door {
+    min-height: 12rem;
+    padding: 1.1rem 1.2rem;
+  }
+  .pulse ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pulse section {
+    flex-basis: 100%;
   }
   .picker {
     gap: 0;
@@ -366,30 +871,15 @@ main > section + section {
     padding-inline: 0.65rem;
     font-size: 0.95rem;
   }
-  .mosaic {
-    gap: 0.5rem;
-  }
-  .mosaic > :first-child h3 {
-    font-size: 1.5rem;
-  }
-  .mosaic > :not(:first-child) :is(h3, .by) {
-    font-size: 1rem;
-  }
-  .mosaic > :not(:first-child) :is(.by, .stats li:not(:nth-child(2))) {
-    display: none;
-  }
-  .mosaic .info,
-  .mosaic > :first-child .info {
-    padding: 0.8rem;
-  }
   .share {
     padding-block: 3rem;
   }
   .share::before {
-    background: #140c1dcc;
+    background: #0b0918cc;
   }
-  /* Cartão baixo: o nome sobe até o meio da foto, e o escurecido sobe junto */
-  .mosaic > :not(:first-child) .pic::after {
-    background: linear-gradient(0deg, #0f0817f2, #0f0817b8 62%, #0f081700);
+}
+@media (max-width: 22rem) {
+  .dash h2 {
+    font-size: 1.4rem;
   }
 }

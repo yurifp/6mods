@@ -1,0 +1,9 @@
+---
+import { FEED_TYPE } from "@6mods/core";
+import { m } from "@6mods/i18n";
+
+interface Props {
+  href: string;
+}
+---
+<p class="feed"><a href={Astro.props.href} type={FEED_TYPE}>{m.open_feed({}, { locale: Astro.locals.locale })}</a></p>

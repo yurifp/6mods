@@ -1,0 +1,384 @@
+{
+  "checked": "2026-12-25",
+  "guides": [
+    "https://www.powerpyx.com/gta-6-all-cheats/",
+    "https://gamerant.com/all-grand-theft-auto-vi-gta-6-cheat-codes-list/",
+    "https://games.gg/grand-theft-auto-vi/guides/gta-6-cheat-list/",
+    "https://www.gtavice.net/cheats",
+    "https://gta.wiki/w/Cheats_in_GTA_VI",
+    "https://www.gtaboom.com/gta-6-cheats-xbox-series-xs-7d12"
+  ],
+  "cheats": [
+    {
+      "id": "money-250000",
+      "group": "player",
+      "name": "$250,000",
+      "code": "URDLULDR",
+      "storyMayBeEnough": true
+    },
+    {
+      "id": "unlimited-focus",
+      "group": "player",
+      "name": "Unlimited Focus",
+      "code": "DUUDUDUDUR",
+      "storyMayBeEnough": true
+    },
+    {
+      "id": "no-fall-damage",
+      "group": "player",
+      "name": "No Fall Damage",
+      "code": "DUUUUUUUD"
+    },
+    {
+      "id": "body-armor",
+      "group": "player",
+      "name": "Body Armor",
+      "code": "DULUUUUUDD"
+    },
+    {
+      "id": "parachute",
+      "group": "player",
+      "name": "Parachute",
+      "code": "RULURULUR"
+    },
+    {
+      "id": "drunk",
+      "group": "player",
+      "name": "Drunk",
+      "code": "ULRUULRULR"
+    },
+    {
+      "id": "repair-vehicle",
+      "group": "player",
+      "name": "Repair Vehicle",
+      "code": "RDDRDRRD"
+    },
+    {
+      "id": "unlimited-nitrous",
+      "group": "player",
+      "name": "Unlimited Nitrous",
+      "code": "RDDRDRRL"
+    },
+    {
+      "id": "raise-heat-level",
+      "group": "wanted",
+      "name": "Raise Heat Level",
+      "code": "LDRDUDU"
+    },
+    {
+      "id": "raise-wanted-level",
+      "group": "wanted",
+      "name": "Raise Wanted Level",
+      "code": "LDRDURU"
+    },
+    {
+      "id": "max-ammo",
+      "group": "weapons",
+      "name": "Max Ammo",
+      "code": "DURDLLUUDL"
+    },
+    {
+      "id": "infinite-ammo",
+      "group": "weapons",
+      "name": "Infinite Ammo",
+      "code": "DURDLLUDDD"
+    },
+    {
+      "id": "no-reload",
+      "group": "weapons",
+      "name": "No Reload",
+      "code": "DURDLLUDDU"
+    },
+    {
+      "id": "all-explosive-weapons",
+      "group": "weapons",
+      "name": "All Explosive Weapons",
+      "code": "RULURULUL"
+    },
+    {
+      "id": "incendiary-ammo",
+      "group": "weapons",
+      "name": "Incendiary Ammo",
+      "code": "DURDLDURDD"
+    },
+    {
+      "id": "exploding-bottles",
+      "group": "weapons",
+      "name": "Exploding Bottles",
+      "code": "DULLRDDUL"
+    },
+    {
+      "id": "explosive-shotgun",
+      "group": "weapons",
+      "name": "Explosive Shotgun",
+      "code": "DURDLDURDL"
+    },
+    {
+      "id": "hauners-h-at",
+      "group": "weapons",
+      "name": "Hauners H-AT",
+      "code": "RULURULUU"
+    },
+    {
+      "id": "attack-force",
+      "group": "weapons",
+      "name": "Attack Force",
+      "code": "DULLRDDUD",
+      "storyMayBeEnough": true
+    },
+    {
+      "id": "exploding-balls",
+      "group": "weapons",
+      "name": "Exploding Balls",
+      "code": "DULLRDDUR"
+    },
+    {
+      "id": "vehicle-force",
+      "group": "weapons",
+      "name": "Vehicle Force",
+      "code": "DULLRDLUD"
+    },
+    {
+      "id": "rhino-tank",
+      "group": "vehicles",
+      "name": "Hauners Rhino Tank",
+      "code": "LURDLRLU",
+      "disputed": "UUU"
+    },
+    {
+      "id": "p996-lazer",
+      "group": "vehicles",
+      "name": "Hauners P-996 Lazer",
+      "code": "LURDLUUD"
+    },
+    {
+      "id": "lapwing-mallard",
+      "group": "vehicles",
+      "name": "Lapwing Mallard",
+      "code": "LURDLUUU"
+    },
+    {
+      "id": "sea-sparrow",
+      "group": "vehicles",
+      "name": "Nagasaki Sea Sparrow",
+      "code": "LURDLUUR"
+    },
+    {
+      "id": "airboat-09",
+      "group": "vehicles",
+      "name": "Airboat 09",
+      "code": "LURDLDUR"
+    },
+    {
+      "id": "speeder-700-gt",
+      "group": "vehicles",
+      "name": "Speeder 700 GT",
+      "code": "LURDLDUU"
+    },
+    {
+      "id": "inflatable-flamingo",
+      "group": "vehicles",
+      "name": "Inflatable Flamingo",
+      "code": "LURDLDUD"
+    },
+    {
+      "id": "progen-emerus",
+      "group": "vehicles",
+      "name": "Progen Emerus",
+      "code": "LURDLRUR"
+    },
+    {
+      "id": "truffade-thrax",
+      "group": "vehicles",
+      "name": "Truffade Thrax",
+      "code": "LURDLRUU"
+    },
+    {
+      "id": "bravado-banshee",
+      "group": "vehicles",
+      "name": "Bravado Banshee",
+      "code": "LURDLRUL"
+    },
+    {
+      "id": "65-vapid-dominator",
+      "group": "vehicles",
+      "name": "’65 Vapid Dominator",
+      "code": "LURDLRLR"
+    },
+    {
+      "id": "stanier-g2-taxi",
+      "group": "vehicles",
+      "name": "Vapid Stanier G2 Taxi",
+      "code": "LURDLRRL"
+    },
+    {
+      "id": "interstate-ambulance",
+      "group": "vehicles",
+      "name": "Interstate Ambulance",
+      "code": "LURDLRRR"
+    },
+    {
+      "id": "mtl-pumper",
+      "group": "vehicles",
+      "name": "MTL Pumper",
+      "code": "LURDLRRU"
+    },
+    {
+      "id": "hvy-bulldozer",
+      "group": "vehicles",
+      "name": "HVY Bulldozer",
+      "code": "LURDLRRD"
+    },
+    {
+      "id": "brimstone-golfer",
+      "group": "vehicles",
+      "name": "Brimstone Golfer",
+      "code": "LURDLRUD"
+    },
+    {
+      "id": "carbon-rs",
+      "group": "vehicles",
+      "name": "Nagasaki Carbon RS",
+      "code": "LURDLLUU"
+    },
+    {
+      "id": "zombie-bobber",
+      "group": "vehicles",
+      "name": "Western Zombie Bobber",
+      "code": "LURDLLUD"
+    },
+    {
+      "id": "sanchez",
+      "group": "vehicles",
+      "name": "Maibatsu Sanchez",
+      "code": "LURDLLRU"
+    },
+    {
+      "id": "tuff-bmx",
+      "group": "vehicles",
+      "name": "Tuff BMX",
+      "code": "LURDLLUR"
+    },
+    {
+      "id": "boomazoom",
+      "group": "vehicles",
+      "name": "Maibatsu Boomazoom",
+      "code": "LURDLLUL"
+    },
+    {
+      "id": "move-time-forward",
+      "group": "world",
+      "name": "Move Time Forward",
+      "code": "DRUDRUU"
+    },
+    {
+      "id": "pause-time-of-day",
+      "group": "world",
+      "name": "Pause Time of Day",
+      "code": "DRUDRUL"
+    },
+    {
+      "id": "cycle-weather",
+      "group": "world",
+      "name": "Cycle Weather",
+      "code": "DRUDRUR",
+      "storyMayBeEnough": true
+    },
+    {
+      "id": "filter-golden-hour",
+      "group": "screen-filters",
+      "name": "Golden Hour",
+      "code": "DDURRULLUU"
+    },
+    {
+      "id": "filter-powdered-sugar",
+      "group": "screen-filters",
+      "name": "Powdered Sugar",
+      "code": "DDURRULLUR"
+    },
+    {
+      "id": "filter-pinhole",
+      "group": "screen-filters",
+      "name": "Pinhole",
+      "code": "DDURRULLUD"
+    },
+    {
+      "id": "filter-neon-jungle",
+      "group": "screen-filters",
+      "name": "Neon Jungle",
+      "code": "DDURRULLUL"
+    },
+    {
+      "id": "filter-yesteryear",
+      "group": "screen-filters",
+      "name": "Yesteryear",
+      "code": "DDURRULLRU"
+    },
+    {
+      "id": "filter-cataclysm",
+      "group": "screen-filters",
+      "name": "Cataclysm",
+      "code": "DDURRULLRR"
+    },
+    {
+      "id": "filter-videotape",
+      "group": "screen-filters",
+      "name": "Videotape",
+      "code": "DDURRULLRD"
+    },
+    {
+      "id": "filter-dark-mirror",
+      "group": "screen-filters",
+      "name": "Dark Mirror",
+      "code": "DDURRULLRL"
+    },
+    {
+      "id": "filter-migraine",
+      "group": "screen-filters",
+      "name": "Migraine",
+      "code": "DDURRULLDU"
+    },
+    {
+      "id": "filter-dollhouse",
+      "group": "screen-filters",
+      "name": "Dollhouse",
+      "code": "DDURRULLDR"
+    },
+    {
+      "id": "filter-bubblegum",
+      "group": "screen-filters",
+      "name": "Bubblegum",
+      "code": "DDURRULLDD"
+    },
+    {
+      "id": "filter-fast-forward",
+      "group": "screen-filters",
+      "name": "Fast Forward",
+      "code": "DDURRULLDL"
+    },
+    {
+      "id": "filter-fisheye",
+      "group": "screen-filters",
+      "name": "Fisheye",
+      "code": "DDURRULLLU"
+    },
+    {
+      "id": "filter-faded-glory",
+      "group": "screen-filters",
+      "name": "Faded Glory",
+      "code": "DDURRULLLR"
+    },
+    {
+      "id": "filter-pixel-art",
+      "group": "screen-filters",
+      "name": "Pixel Art",
+      "code": "DDURRULLLD"
+    },
+    {
+      "id": "filter-hellscape",
+      "group": "screen-filters",
+      "name": "Hellscape",
+      "code": "DDURRULLLL"
+    }
+  ]
+}

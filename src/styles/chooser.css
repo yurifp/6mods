@@ -1,0 +1,31 @@
+.chooser main {
+  position: relative;
+  display: grid;
+  gap: 2rem;
+  align-content: center;
+  padding-block: 4rem;
+}
+.chooser .logo svg {
+  width: min(100%, 25rem);
+  height: auto;
+}
+.chooser ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 0.75rem;
+}
+.chooser li a {
+  display: block;
+  height: 100%;
+  padding: 0.9rem 1.25rem;
+  border-radius: 12px;
+  background: var(--panel);
+  text-decoration: none;
+}
+.chooser li a:hover {
+  background: var(--field);
+}
+.chooser li b {
+  display: block;
+  font-size: 1.35rem;
+}

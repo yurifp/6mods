@@ -1,0 +1,246 @@
+{
+  "money-250000": {
+    "effect": "돈 25만 달러가 추가됩니다.",
+    "unlock": "장물을 팔아 25만 달러 벌기."
+  },
+  "unlimited-focus": {
+    "effect": "집중력 게이지가 줄지 않습니다.",
+    "unlock": "헤드샷으로 100명 처치하기."
+  },
+  "no-fall-damage": {
+    "effect": "떨어져도 다치지 않습니다.",
+    "unlock": "12미터(40피트) 자유 낙하에서 20번 살아남기."
+  },
+  "body-armor": {
+    "effect": "방탄복을 받습니다.",
+    "unlock": "운동 100번 완료하기."
+  },
+  "parachute": {
+    "effect": "낙하산을 받습니다.",
+    "unlock": "91미터(300피트) 이상에서 스카이다이빙이나 베이스 점프 50번 하기."
+  },
+  "drunk": {
+    "effect": "나와 파트너가 술에 취합니다.",
+    "unlock": "술에 2,500달러 쓰기."
+  },
+  "repair-vehicle": {
+    "effect": "타고 있는 차량을 완전히 고칩니다.",
+    "unlock": "Gellhorn Raceway, Thrillbilly Mud Club, Boone Speedway 경주에서 10번 1등 하기."
+  },
+  "unlimited-nitrous": {
+    "effect": "니트로와 연료가 줄지 않습니다.",
+    "unlock": "스턴트 점프 50번 성공하기."
+  },
+  "raise-heat-level": {
+    "effect": "지도 전체에서 경찰의 경계가 높아집니다.",
+    "unlock": "별 3개 수배에서 25번 벗어나기."
+  },
+  "raise-wanted-level": {
+    "effect": "수배 레벨이 올라갑니다.",
+    "unlock": "별 3개 수배에서 50번 벗어나기."
+  },
+  "max-ammo": {
+    "effect": "가진 모든 무기의 탄약을 채웁니다.",
+    "unlock": "사격장에서 동메달 이상 25개 따기."
+  },
+  "infinite-ammo": {
+    "effect": "탄약이 떨어지지 않습니다.",
+    "unlock": "사격장에서 은메달 이상 25개 따기."
+  },
+  "no-reload": {
+    "effect": "재장전도 탄약 소모도 없이 쏩니다.",
+    "unlock": "사격장에서 금메달 25개 따기."
+  },
+  "all-explosive-weapons": {
+    "effect": "폭발 무기를 모두 탄약이 가득한 상태로 받습니다.",
+    "unlock": "수류탄 100개 던지기."
+  },
+  "incendiary-ammo": {
+    "effect": "쏜 대상에 불이 붙습니다.",
+    "unlock": "적 100명 불태우기."
+  },
+  "exploding-bottles": {
+    "effect": "병이 피해를 입으면 폭발합니다.",
+    "unlock": "화염병 100개 던지기."
+  },
+  "explosive-shotgun": {
+    "effect": "폭발탄이 든 Shortstraw 산탄총을 받습니다.",
+    "unlock": "적 100명에게 폭발 피해 주기."
+  },
+  "hauners-h-at": {
+    "effect": "Hauners H-AT 로켓 발사기를 받습니다.",
+    "unlock": "차량 100대 파괴하기."
+  },
+  "attack-force": {
+    "effect": "총알과 근접 공격에 맞은 대상이 날아갑니다.",
+    "unlock": "근접 공격으로 적 100명 쓰러뜨리기."
+  },
+  "exploding-balls": {
+    "effect": "스포츠 공이 부딪히면 폭발합니다.",
+    "unlock": "적 20명에게 폭발 피해 주기."
+  },
+  "vehicle-force": {
+    "effect": "차량에 부딪힌 대상이 날아갑니다.",
+    "unlock": "차량으로 적 25명 처치하기."
+  },
+  "rhino-tank": {
+    "effect": "전차를 불러옵니다.",
+    "unlock": "생존 도전 과제 모두 완료하기."
+  },
+  "p996-lazer": {
+    "effect": "P-996 Lazer를 불러옵니다.",
+    "unlock": "모든 분야의 도전 과제 전부 완료하기."
+  },
+  "lapwing-mallard": {
+    "effect": "Lapwing Mallard를 불러옵니다.",
+    "unlock": "차량 도전 과제 5개 완료하기."
+  },
+  "sea-sparrow": {
+    "effect": "가장 가까운 물 위에 Sea Sparrow를 불러옵니다.",
+    "unlock": "탐험 도전 과제 5개 완료하기."
+  },
+  "airboat-09": {
+    "effect": "가장 가까운 물 위에 에어보트를 불러옵니다.",
+    "unlock": "생존 도전 과제 5개 완료하기."
+  },
+  "speeder-700-gt": {
+    "effect": "가장 가까운 물 위에 Speeder 700 GT를 불러옵니다.",
+    "unlock": "전투 도전 과제 5개 완료하기."
+  },
+  "inflatable-flamingo": {
+    "effect": "가장 가까운 물 위에 플라밍고 튜브를 불러옵니다.",
+    "unlock": "코카인 플라밍고 50개 부수기."
+  },
+  "progen-emerus": {
+    "effect": "Progen Emerus를 불러옵니다.",
+    "unlock": "차량 도전 과제 모두 완료하기."
+  },
+  "truffade-thrax": {
+    "effect": "Truffade Thrax를 불러옵니다.",
+    "unlock": "쇼핑 도전 과제 모두 완료하기."
+  },
+  "bravado-banshee": {
+    "effect": "Bravado Banshee를 불러옵니다.",
+    "unlock": "전투 도전 과제 모두 완료하기."
+  },
+  "65-vapid-dominator": {
+    "effect": "’65 Vapid Dominator를 불러옵니다.",
+    "unlock": "피트니스 도전 과제 모두 완료하기."
+  },
+  "stanier-g2-taxi": {
+    "effect": "택시를 불러옵니다.",
+    "unlock": "스포츠 도전 과제 5개 완료하기."
+  },
+  "interstate-ambulance": {
+    "effect": "구급차를 불러옵니다.",
+    "unlock": "게임에서 발견해 진행 상황 메뉴에 올리기."
+  },
+  "mtl-pumper": {
+    "effect": "소방차를 불러옵니다.",
+    "unlock": "게임에서 발견해 진행 상황 메뉴에 올리기."
+  },
+  "hvy-bulldozer": {
+    "effect": "불도저를 불러옵니다.",
+    "unlock": "게임에서 발견해 진행 상황 메뉴에 올리기."
+  },
+  "brimstone-golfer": {
+    "effect": "골프 카트를 불러옵니다.",
+    "unlock": "스포츠 도전 과제 모두 완료하기."
+  },
+  "carbon-rs": {
+    "effect": "Nagasaki Carbon RS를 불러옵니다.",
+    "unlock": "탐험 도전 과제 모두 완료하기."
+  },
+  "zombie-bobber": {
+    "effect": "Western Zombie Bobber를 불러옵니다.",
+    "unlock": "범죄 도전 과제 모두 완료하기."
+  },
+  "sanchez": {
+    "effect": "Maibatsu Sanchez를 불러옵니다.",
+    "unlock": "범죄 도전 과제 5개 완료하기."
+  },
+  "tuff-bmx": {
+    "effect": "BMX 자전거를 불러옵니다.",
+    "unlock": "피트니스 도전 과제 5개 완료하기."
+  },
+  "boomazoom": {
+    "effect": "전동 쇼핑 카트를 불러옵니다.",
+    "unlock": "쇼핑 도전 과제 5개 완료하기."
+  },
+  "move-time-forward": {
+    "effect": "시간을 앞으로 돌립니다.",
+    "unlock": "수집용 손목시계 10개 찾기."
+  },
+  "pause-time-of-day": {
+    "effect": "시간대를 멈춥니다.",
+    "unlock": "수집용 손목시계 20개 찾기."
+  },
+  "cycle-weather": {
+    "effect": "다음 날씨로 바꿉니다.",
+    "unlock": "지도 전체 밝히기."
+  },
+  "filter-golden-hour": {
+    "effect": "와이드 화면에 황금빛이 감돕니다.",
+    "unlock": "파트너와 모두 합쳐 4시간 동안 손잡기."
+  },
+  "filter-powdered-sugar": {
+    "effect": "세상이 하얗게 반짝입니다.",
+    "unlock": "WAiNK로 우주 쓰레기 모두 스캔하기."
+  },
+  "filter-pinhole": {
+    "effect": "핀홀 카메라로 본 듯한 화면이 됩니다.",
+    "unlock": "파트너와 함께 갱단 작전 25개 처리하기."
+  },
+  "filter-neon-jungle": {
+    "effect": "세상 곳곳에 네온 빛이 더해집니다.",
+    "unlock": "Girlypop 차량 16대 모두 발견하기."
+  },
+  "filter-yesteryear": {
+    "effect": "오래된 흑백 TV 같은 화면이 됩니다.",
+    "unlock": "Ridgway 발견하기."
+  },
+  "filter-cataclysm": {
+    "effect": "세상이 탁한 연기로 가득 찹니다.",
+    "unlock": "Martha의 Vamos를 발견해 진행 상황 메뉴에 올리기."
+  },
+  "filter-videotape": {
+    "effect": "오래된 비디오테이프 같은 화면이 됩니다.",
+    "unlock": "파트너와 함께 활동 50번 하기."
+  },
+  "filter-dark-mirror": {
+    "effect": "화면이 위아래로 뒤집히고 어두워집니다.",
+    "unlock": "차량을 팔아 50만 달러 벌기."
+  },
+  "filter-migraine": {
+    "effect": "화면이 흐려지고 일그러집니다.",
+    "unlock": "별 6개 수배 상태로 6분 버티기."
+  },
+  "filter-dollhouse": {
+    "effect": "좁은 틀 안에 선명한 색이 펼쳐집니다.",
+    "unlock": "파트너와 함께 8시간 보내기."
+  },
+  "filter-bubblegum": {
+    "effect": "보라색과 노란색에 반짝임이 더해집니다.",
+    "unlock": "Vice City Flamingos 카드 24장 모두 찾기."
+  },
+  "filter-fast-forward": {
+    "effect": "모션 블러가 걸리고 구름이 빠르게 흐릅니다.",
+    "unlock": "명상 50번 완료하기."
+  },
+  "filter-fisheye": {
+    "effect": "어안 렌즈로 본 화면이 됩니다.",
+    "unlock": "물고기 100마리 잡기."
+  },
+  "filter-faded-glory": {
+    "effect": "오래된 컬러 TV 같은 화면이 됩니다.",
+    "unlock": "파트너와 함께 가게 50곳 털기."
+  },
+  "filter-pixel-art": {
+    "effect": "화면이 큼직한 픽셀로 바뀝니다.",
+    "unlock": "수집품을 팔아 25만 달러 벌기."
+  },
+  "filter-hellscape": {
+    "effect": "화면이 붉은색과 주황색으로 물들고 열기로 일렁입니다.",
+    "unlock": "경찰차 100대 훔치기."
+  }
+}

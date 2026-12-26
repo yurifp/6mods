@@ -1,7 +1,7 @@
 ---
-import { LOCALES, urls } from "@6mods/core";
+import { LOCALES, safeExternalUrl, urls } from "@6mods/core";
 import { m } from "@6mods/i18n";
-import { menu } from "../lib/menu.ts";
+import { hasCollections, hasForum, menu } from "../lib/menu.ts";
 import type { Alternates } from "../lib/request.ts";
 import { SITE } from "../site.ts";
 
@@ -10,7 +10,11 @@ interface Props {
 }
 const { paths } = Astro.props;
 const { locale } = Astro.locals;
+const isReviewed = LOCALES.find(({ code }) => code === locale)?.reviewed;
+const issues = SITE.repositoryUrl ? safeExternalUrl(`${SITE.repositoryUrl}/issues`) : null;
 const pages = [
+  ...(hasCollections ? [{ path: "collections", name: m.collection_all({}, { locale }) }] : []),
+  ...(hasForum ? [{ path: "forum", name: m.forum_title({}, { locale }) }] : []),
   { path: "about", name: m.about({}, { locale }) },
   { path: "news", name: m.news({}, { locale }) },
   { path: "content-policy", name: m.content_policy({}, { locale }) },
@@ -18,6 +22,7 @@ const pages = [
   { path: "privacy", name: m.privacy({}, { locale }) },
   { path: "takedown", name: m.takedown_title({}, { locale }) },
   { path: "transparency", name: m.transparency_title({}, { locale }) },
+  { path: "developers", name: m.open_developers({}, { locale }) },
 ];
 ---
 <footer>
@@ -26,6 +31,7 @@ const pages = [
       <p>{m.footer_about({}, { locale })}</p>
       <p><a href={SITE.channel.url} rel="noopener">{m.hub_footer({}, { locale })}</a></p>
       {SITE.repositoryUrl && <p><a href={SITE.repositoryUrl}>{m.source_code({}, { locale })}</a></p>}
+      {!isReviewed && <p class="auto">{m.translation_auto({}, { locale })}{issues && <Fragment> <a href={issues} rel="noopener">{m.translation_fix({}, { locale })}</a></Fragment>}</p>}
     </div>
     <nav aria-labelledby="footer-games">
       <h2 id="footer-games">{m.footer_games({}, { locale })}</h2>
@@ -37,7 +43,7 @@ const pages = [
     </nav>
     <nav aria-labelledby="footer-languages">
       <h2 id="footer-languages">{m.footer_languages({}, { locale })}</h2>
-      <ul>{LOCALES.map((item) => <li><a href={paths[item.code]} hreflang={item.code} lang={item.code} data-locale={item.code}>{item.name}</a></li>)}</ul>
+      <ul class="languages">{LOCALES.map((item) => <li><a href={paths[item.code]} hreflang={item.code} lang={item.code} data-locale={item.code}>{item.name}</a></li>)}</ul>
     </nav>
   </div>
 </footer>

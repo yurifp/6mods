@@ -1,10 +1,10 @@
-# 6MODS
+# GTA6MODS
 
 **English** · [Español](README.es.md) · [Português](README.pt-BR.md)
 
-The interface of 6MODS, a community site to find mods, focused on GTA 6. It also covers GTA 5, in English, Spanish and Brazilian Portuguese.
+The interface of GTA6MODS, a community site to find mods, focused on GTA 6. It also covers GTA 5, in twelve languages.
 
-**See it live: [gt6mods.netlify.app](https://gt6mods.netlify.app)**
+**The site: [gta6mods.cloud](https://gta6mods.cloud)** · Interface preview: [gt6mods.netlify.app](https://gt6mods.netlify.app)
 
 > **Preview.** Every mod, creator and number here is made up. This repository holds only the interface: accounts, submissions and moderation run on a server that is not part of it.
 
@@ -34,7 +34,7 @@ Open http://127.0.0.1:4321.
 | `src/` | Pages, components and styles, in [Astro](https://astro.build) |
 | `content/` | News and policies, one file per language |
 | `packages/i18n/` | Interface texts |
-| `packages/catalog/`, `data/` | Sample catalog, search and filters |
+| `packages/catalog/`, `data/` | Catalog of community mods, linked and credited, search and filters |
 | `packages/core/` | Languages, addresses and SEO |
 
 ## What we don't accept
@@ -45,4 +45,4 @@ Game files, leaked builds or links to them.
 
 Code: [AGPL-3.0-or-later](LICENSE). Mods belong to their creators. The images are not covered by these licenses: see the [credits](public/photos/CREDITS.md).
 
-6MODS is an independent fan project. It is not affiliated with or endorsed by any game publisher. Game names are trademarks of their owners.
+GTA6MODS is an independent fan project. It is not affiliated with or endorsed by any game publisher. Game names are trademarks of their owners.

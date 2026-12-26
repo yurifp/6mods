@@ -3,10 +3,12 @@ import type { CommentView } from "@6mods/catalog";
 import { MAX_LEVEL, urls } from "@6mods/core";
 import { bugText, format, m, reasonText } from "@6mods/i18n";
 import "../styles/community.css";
+import Avatar from "./Avatar.astro";
+import Level from "./Level.astro";
 
 interface Props {
   comment: CommentView;
-  /** Lista a que o comentário pertence. */
+  /** Página em que a lista está. */
   path: string;
   canModerate?: boolean;
   canResolve?: boolean;
@@ -36,7 +38,9 @@ const states =
   {body ? (
     <Fragment>
       <p class="who">
+        {author && <Avatar handle={author.handle} />}
         {author ? (author.hasProfile ? <a href={urls.user(locale, author.handle)}>{author.handle}</a> : <b>{author.handle}</b>) : <b>{m.comment_no_account({}, options)}</b>}
+        {author && <Level level={author.level} />}
         {badge && <span class="badge">{badge}</span>}
         <a class="when" href={`${path}?thread=${comment.rootId}#c${id}`} rel="nofollow"><time datetime={new Date(comment.createdAt).toISOString()}>{format.date(locale, comment.createdAt)}</time></a>
         {comment.editedAt && <span class="muted">{m.comment_edited({}, options)}</span>}
@@ -57,14 +61,15 @@ const states =
             <a href={`${path}?edit=${id}#form`} rel="nofollow">{m.comment_edit({}, options)}</a>
             <details>
               <summary>{m.comment_delete({}, options)}</summary>
-              <form method="post" action={path}><input type="hidden" name="id" value={id}><button class="btn quiet" name="action" value="delete">{m.comment_delete_sure({}, options)}</button></form>
+              <form method="post" action={`${path}#comments`}><input type="hidden" name="id" value={id}><button class="btn quiet" name="action" value="delete">{m.comment_delete_sure({}, options)}</button></form>
             </details>
           </Fragment>
         )}
+        {isOwn && status === "removed" && <a href={`${urls.page(locale, "account", "appeal")}?comment=${id}`} rel="nofollow">{m.appeal_link({}, options)}</a>}
         {isLive && !isOwn && <a href={`${urls.page(locale, "report")}?comment=${id}`} rel="nofollow">{m.comment_report({}, options)}</a>}
         {canModerate && !isOwn && <a href={`${urls.page(locale, "moderation", "comments")}?id=${id}`}>{m.comment_moderate({}, options)}</a>}
         {bugState && isLive && canResolve && (
-          <form method="post" action={path}>
+          <form method="post" action={`${path}#comments`}>
             <input type="hidden" name="id" value={id}><input type="hidden" name="action" value="state">
             {states.map(([value, label]) => <button class="link" name="state" value={value}>{label}</button>)}
           </form>

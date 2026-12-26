@@ -1,0 +1,127 @@
+---
+import { jsonLd, urls } from "@6mods/core";
+import { around, format, m } from "@6mods/i18n";
+import CheatCard from "../../../components/CheatCard.astro";
+import CheatHold from "../../../components/CheatHold.astro";
+import Crumbs from "../../../components/Crumbs.astro";
+import Layout from "../../../layouts/Layout.astro";
+import { CHEAT_GROUPS, CHEATS, CHEATS_CHECKED, type CheatGroup, cheatText } from "../../../lib/cheats.ts";
+import { localeParams } from "../../../lib/content.ts";
+import { menu } from "../../../lib/menu.ts";
+import { alternates } from "../../../lib/request.ts";
+import { GAME_PHOTOS, SITE } from "../../../site.ts";
+import "../../../styles/cheats.css";
+
+export const prerender = true;
+export const getStaticPaths = localeParams;
+
+const { locale, origin } = Astro.locals;
+const options = { locale };
+const KEY = "gta-6";
+const game = menu(locale).find(({ key }) => key === KEY) ?? { name: "GTA 6", slug: KEY };
+const n = format.number(locale, CHEATS.length);
+const path = urls.cheats(locale);
+const title = m.cheats_title({}, options);
+const pageTitle = m.cheats_page_title({ n }, options);
+const description = m.cheats_description({}, options);
+const [before, after] = around((date) => m.cheats_checked({ date }, options));
+const groups = (Object.keys(CHEAT_GROUPS) as CheatGroup[]).map((key) => ({
+  key,
+  name: CHEAT_GROUPS[key]({}, options),
+  cheats: CHEATS.filter(({ group }) => group === key),
+}));
+const steps = [m.cheats_step_story, m.cheats_step_unlock, m.cheats_step_phone, m.cheats_step_code];
+const warnings = [m.cheats_warning_save, m.cheats_warning_trophies, m.cheats_warning_story, m.cheats_warning_back];
+const questions = [
+  [m.cheats_faq_fail, m.cheats_faq_fail_a],
+  [m.cheats_faq_off, m.cheats_faq_off_a],
+  [m.cheats_faq_trophies, m.cheats_faq_trophies_a],
+  [m.cheats_faq_save, m.cheats_faq_save_a],
+  [m.cheats_faq_money, m.cheats_faq_money_a],
+  [m.cheats_faq_god, m.cheats_faq_god_a],
+  [m.cheats_faq_wanted, m.cheats_faq_wanted_a],
+  [m.cheats_faq_where, m.cheats_faq_where_a],
+] as const;
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: pageTitle,
+  description,
+  url: origin + path,
+  inLanguage: locale,
+  dateModified: CHEATS_CHECKED.toISOString().slice(0, 10),
+  mainEntity: {
+    "@type": "ItemList",
+    name: title,
+    numberOfItems: CHEATS.length,
+    itemListElement: CHEATS.map((cheat, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: cheat.name,
+      description: cheatText(cheat, locale).effect,
+      url: `${origin + path}#${cheat.id}`,
+    })),
+  },
+};
+---
+<Layout title={pageTitle} description={description} game={KEY} photo={GAME_PHOTOS[KEY]} paths={alternates(urls.cheats)}>
+  <script slot="head" is:inline type="application/ld+json" set:html={jsonLd(schema)} />
+  <div class="wrap cheats">
+    <Crumbs items={[{ name: SITE.name, href: urls.home(locale) }, { name: game.name, href: urls.game(locale, game.slug) }]} current={title} path={path} />
+    <header class="cheats-head">
+      <h1>{title}</h1>
+      <p><CheatHold text={(slots) => m.cheats_intro({ n, ...slots }, options)} /></p>
+      <p class="checked">{before}<time datetime={schema.dateModified}>{format.date(locale, CHEATS_CHECKED.getTime())}</time>{after}</p>
+      <p><a class="btn" href="#codes">{m.cheats_find({}, options)}</a></p>
+    </header>
+    <div class="cheats-start">
+      <section aria-labelledby="how">
+        <h2 id="how">{m.cheats_how({}, options)}</h2>
+        <ol class="steps">{steps.map((step) => <li><CheatHold text={(slots) => step(slots, options)} /></li>)}</ol>
+      </section>
+      <section class="care" aria-labelledby="care">
+        <h2 id="care">{m.cheats_warning({}, options)}</h2>
+        <ul>{warnings.map((text) => <li>{text({}, options)}</li>)}</ul>
+      </section>
+    </div>
+    <svg class="sr" width="0" height="0" aria-hidden="true"><symbol id="arrow" viewBox="0 0 24 24"><path d="M12 2.6L20 11.4H15.6V20.6H8.4V11.4H4Z"/></symbol></svg>
+    <div class="codes" id="codes">
+      <div class="cheat-bar">
+        <form id="cheat-find" hidden data-found={m.cheats_found({ n: "{n}" }, options)} data-none={m.cheats_none({}, options)}>
+          <label for="cheat-query">{m.cheats_find({}, options)}</label>
+          <input type="search" id="cheat-query" maxlength="40" autocomplete="off" spellcheck="false" enterkeyhint="search">
+        </form>
+        <nav aria-label={m.cheats_groups({}, options)}>
+          <ul>{groups.map(({ key, name, cheats }) => <li><a href={`#${key}`} data-hue={key}>{name} <span>{format.number(locale, cheats.length)}</span></a></li>)}</ul>
+        </nav>
+      </div>
+      <p id="cheat-found" role="status"></p>
+      {groups.map(({ key, name, cheats }) => (
+        <section class="cheat-group" id={key} data-hue={key} aria-labelledby={`${key}-title`}>
+          <h2 id={`${key}-title`}>{name}</h2>
+          <ul class="cheat-cards">{cheats.map((cheat) => <CheatCard cheat={cheat} />)}</ul>
+        </section>
+      ))}
+    </div>
+    <section class="cheat-faq" aria-labelledby="faq">
+      <h2 id="faq">{m.cheats_faq({}, options)}</h2>
+      <div>
+        {questions.map(([ask, answer]) => (
+          <div>
+            <h3>{ask({}, options)}</h3>
+            <p>{answer({}, options)}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+    <section class="cheat-mods" aria-labelledby="more-title">
+      <h2 id="more-title">{m.cheats_more({}, options)}</h2>
+      <p>{m.cheats_more_body({}, options)}</p>
+      <p class="actions">
+        <a class="btn" href={urls.game(locale, game.slug)}>{m.game_title({ game: game.name }, options)}</a>
+        <a class="btn quiet" href={urls.page(locale, "external")}>{m.external_title({}, options)}</a>
+      </p>
+    </section>
+  </div>
+  <script>import "../../../scripts/cheats.ts";</script>
+</Layout>

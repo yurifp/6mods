@@ -203,7 +203,16 @@ importers:
       '@astrojs/netlify':
         specifier: 8.2.15
         version: 8.2.15(@types/node@24.19.5)(astro@7.5.2(@netlify/blobs@11.1.13(supports-color@7.2.0))(@types/node@24.19.5)(@typescript-eslint/types@8.76.0)(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.1))(bare-buffer@3.7.4)(esbuild@0.28.1)(jiti@2.7.0)(supports-color@7.2.0)(unstorage@1.17.6(@netlify/blobs@11.1.13(supports-color@7.2.0)))(yaml@2.9.1)
+      '@fontsource-variable/outfit':
+        specifier: 5.3.1
+        version: 5.3.1
       '@fontsource-variable/overpass':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource/big-shoulders':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource/sofia-sans-extra-condensed':
         specifier: 5.3.1
         version: 5.3.1
       astro:
@@ -824,8 +833,17 @@ packages:
   '@fastify/busboy@3.2.7':
     resolution: {integrity: sha512-IVR+ecpSAJX1VOn0VsDccT8dIqgekrpzxgDrZxdZoz+DCYh3OyYyaBS52zsz+qu6ruPeMrFo2fjZoMvp8SLYnQ==}
 
+  '@fontsource-variable/outfit@5.3.1':
+    resolution: {integrity: sha512-o4c2iq5H9aqz5Rwq+JIG+HWDWms24n1FBPsAFp8r5a02iez7e6OYfv5bjpopzeDEhm+UC2k4azdkyMyFlLNfxg==}
+
   '@fontsource-variable/overpass@5.3.1':
     resolution: {integrity: sha512-U3b+g98S8J5mNzrl/NhHfZSQTUiExVGJX1Qb8RGjVGWwbEHk0/YwOLioZiXCmBP1qGRqtY4l09lUye4LHPv6nw==}
+
+  '@fontsource/big-shoulders@5.3.1':
+    resolution: {integrity: sha512-95TIfiLDfl050Ww2xmA7tzzs0UszfLTE6USP9IgfQ+fwU8fGFRd/vFCJk+A6YBwJnJ0udfxVkPimR/nX/1KduA==}
+
+  '@fontsource/sofia-sans-extra-condensed@5.3.1':
+    resolution: {integrity: sha512-qWvJPxdYLx4mo86DGDHqZjgHWt92alW3v200vuEs86sbgNqJy/F4LzjEc3HKvwyY/Wn8FgK/jIl5JQfWgRKmBA==}
 
   '@humanwhocodes/momoa@2.0.4':
     resolution: {integrity: sha512-RE815I4arJFtt+FVeU1Tgp9/Xvecacji8w/V6XtXsWWH/wz/eNkNbhb+ny/+PlVZjV0rxQpRSQKNKE3lcktHEA==}
@@ -4933,7 +4951,13 @@ snapshots:
 
   '@fastify/busboy@3.2.7': {}
 
+  '@fontsource-variable/outfit@5.3.1': {}
+
   '@fontsource-variable/overpass@5.3.1': {}
+
+  '@fontsource/big-shoulders@5.3.1': {}
+
+  '@fontsource/sofia-sans-extra-condensed@5.3.1': {}
 
   '@humanwhocodes/momoa@2.0.4': {}
 

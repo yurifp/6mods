@@ -3,11 +3,8 @@
   color: var(--muted);
 }
 .react {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.6rem 1.5rem;
+  display: grid;
+  gap: 1rem;
 }
 .react form {
   display: flex;
@@ -15,58 +12,177 @@
   align-items: center;
   gap: 0.25rem 0.75rem;
 }
-.react svg {
-  width: 1.5rem;
-  height: 1.5rem;
+:is(.react button, .marks .btn) svg {
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
   stroke-linejoin: round;
 }
-.like[aria-pressed="true"] svg {
-  fill: var(--red);
+.react .hint {
+  flex: 1 0 100%;
+  color: var(--muted);
+  font-size: 0.975rem;
+  line-height: 1.4;
+}
+/* O que dá para fazer com o mod: seis botões iguais, com o desenho em cima para caber em qualquer idioma. */
+.react .marks {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.react .marks.own {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.react .marks > form {
+  display: contents;
+}
+.react .marks .btn {
+  position: relative;
+  flex-direction: column;
+  gap: 0.35rem;
+  height: 100%;
+  min-height: 5.25rem;
+  padding: 0.6rem 0.25rem;
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: none;
+  font-size: 0.975rem;
+  line-height: 1.25;
+}
+.react .marks .btn > svg {
+  width: 1.9rem;
+  height: 1.9rem;
+  color: var(--mark, var(--lilac));
+}
+@media (hover: hover) {
+  .react .marks .btn:hover {
+    background: var(--field);
+  }
+}
+.react .marks [aria-pressed="true"].btn {
+  background: color-mix(in srgb, var(--mark) 16%, transparent);
+  box-shadow: inset 0 0 0 2px var(--mark);
+}
+.react .marks [aria-pressed="true"].btn svg {
+  fill: var(--mark);
+  stroke: var(--mark);
+}
+.marks [name="like"] {
+  --mark: #ff8fb1;
+}
+.marks [name="save"] {
+  --mark: var(--lilac);
+}
+.marks [name="follow"] {
+  --mark: var(--sign);
+}
+/* Dar nota: um quadro próprio, com estrelas do tamanho do dedo. */
+.rate {
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius);
+  background: var(--panel);
+  scroll-margin-block-start: 1rem;
+}
+.rate form {
+  display: grid;
+  gap: 0.35rem;
 }
 .stars {
   display: flex;
-  align-items: center;
   min-width: 0;
-  margin: 0;
+  /* A folga em volta do desenho não pode empurrar a primeira estrela para dentro. */
+  margin: 0 -0.5rem;
   padding: 0;
   border: 0;
-}
-.stars legend {
-  float: inline-start;
-  padding: 0.15rem 0.5rem 0 0;
-  font-weight: 700;
 }
 .stars button {
   display: grid;
   place-items: center;
-  width: 2.25rem;
-  height: 2.75rem;
+  width: 3.1rem;
+  height: 3rem;
   padding: 0;
   border: 0;
   background: none;
+  color: var(--muted);
   cursor: pointer;
+}
+.stars button svg {
+  width: 2.3rem;
+  height: 2.3rem;
+  stroke-width: 1.6;
 }
 .stars .on svg {
   fill: var(--sign);
+  stroke: var(--sign);
 }
-/* Ao passar o mouse, acende até a estrela apontada. */
+/* Com o foco do teclado ou o mouse, acende até a estrela apontada. No toque, só a nota dada. */
+.stars:has(:focus-visible) svg {
+  fill: none;
+}
+.stars button:is(:focus-visible, :has(~ :focus-visible)) svg {
+  fill: var(--sign);
+  stroke: var(--sign);
+}
 @media (hover: hover) {
   .stars:has(button:hover) svg {
     fill: none;
   }
   .stars button:is(:hover, :has(~ button:hover)) svg {
     fill: var(--sign);
+    stroke: var(--sign);
   }
+}
+.score {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.6rem;
+}
+.score > svg {
+  flex: none;
+  width: 7.5rem;
+  height: 1.5rem;
+  margin-block-start: -0.2rem;
+  fill: none;
+  stroke: var(--sign);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.score .full {
+  fill: var(--sign);
+}
+.tabs .count {
+  padding: 0.05rem 0.4rem;
+  border-radius: 4px;
+  background: var(--line);
+  color: var(--text);
+  font-size: 0.9em;
 }
 
 .board .tabs {
   margin-block-end: 0.25rem;
 }
-.write h2 {
-  font-size: 1.4rem;
+.write :is(h2, h3) {
+  font-size: 1.7rem;
+}
+/* Na página do mod, escrever fica em um quadro, logo acima da lista. */
+.talks .write,
+.invite {
+  padding: 1.1rem 1.25rem 1.25rem;
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+.talks .write {
+  gap: 1rem;
+  scroll-margin-block-start: 1rem;
+}
+.invite {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
 }
 .write blockquote {
   max-height: 12rem;
@@ -80,11 +196,15 @@
   display: grid;
   gap: 1.1rem;
 }
-.talks .start {
+.bugs {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1.5rem;
+  gap: 0.25rem 1rem;
+  color: var(--muted);
+}
+.bugs a {
+  color: var(--text);
+  font-weight: 600;
 }
 .talk {
   display: grid;
@@ -109,8 +229,14 @@
   align-items: baseline;
   gap: 0 0.75rem;
 }
-.who > :is(a:first-child, b) {
+.who > :is(.avatar + a, b) {
   font-weight: 700;
+}
+.who .avatar {
+  align-self: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 12px;
 }
 .who a {
   display: inline-block;
@@ -124,7 +250,7 @@
   text-decoration: underline;
 }
 .badge {
-  padding: 0.12rem 0.5rem 0;
+  padding: 0.05rem 0.5rem;
   border-radius: 4px;
   background: var(--deep);
   color: #fff;
@@ -179,6 +305,33 @@
   margin-block-start: 1rem;
   padding-inline-start: 1rem;
   border-inline-start: 2px solid var(--line);
+}
+/* Listas da conta: a linha das abas já separa o primeiro mod. */
+.marked .tabs {
+  margin-block-end: 0;
+}
+.marked .rows > li:first-child,
+.marked .tabs + :is(.empty, .adult-note) {
+  border-block-start: 0;
+}
+.marked .error {
+  padding-block: 1rem 0;
+}
+.marked .rows form {
+  margin-block-start: 0.6rem;
+}
+.marked .rows .link {
+  min-height: 1.5rem;
+  color: var(--muted);
+}
+.marked .rows .link:hover {
+  color: var(--text);
+}
+@media (max-width: 44rem) {
+  .marked .tabs {
+    gap: 0.9rem;
+    font-size: 0.95rem;
+  }
 }
 .link {
   padding: 0;

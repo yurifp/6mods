@@ -1,0 +1,30 @@
+---
+import type { ModPage } from "@6mods/catalog";
+import { STAR_SIZE, STARS, starsWidth } from "@6mods/core";
+import { around, format, m } from "@6mods/i18n";
+import { statIcon } from "../lib/icons.ts";
+import "../styles/community.css";
+
+interface Props {
+  mod: Pick<ModPage["mod"], "ratingAvg" | "ratingCount">;
+  /** Com endereço, a média leva até ele. */
+  href?: string;
+  /** Sem nota nenhuma, convida quem pode dar a primeira. */
+  invites?: boolean;
+}
+const { mod, href, invites = false } = Astro.props;
+const { locale } = Astro.locals;
+const options = { locale };
+const { ratingAvg, ratingCount: count } = mod;
+const average = format.rating(locale, ratingAvg);
+const [before, after] = around((slot) =>
+  m.rating_long({ count, n: format.number(locale, count), average: slot }, options),
+);
+const row = STARS.map((n) => `<g transform="translate(${(n - 1) * STAR_SIZE})">${statIcon.star}</g>`).join("");
+const Tag = href ? "a" : "p";
+// A fila cheia fica por cima da vazia, cortada na média. Medida em atributo: a política de segurança recusa `style`.
+---
+<Tag class="score" href={href}>
+  <svg viewBox={`0 0 ${STARS.length * STAR_SIZE} ${STAR_SIZE}`} aria-hidden="true"><g set:html={row} /><svg class="full" width={starsWidth(ratingAvg)} height={STAR_SIZE} set:html={row} /></svg>
+  <span>{count ? <Fragment>{before}<b>{average}</b>{after}</Fragment> : invites ? m.rating_first({}, options) : m.rating_none({}, options)}</span>
+</Tag>

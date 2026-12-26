@@ -1,0 +1,47 @@
+/* Placa de nível. Com data-tier, a regra vence o `svg` de onde ela entra, como o menu da conta. */
+.level[data-tier] {
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin: 0;
+  color: #fff;
+  fill: var(--deep);
+  stroke: var(--lilac);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.level.large {
+  width: 6.5rem;
+  height: 6.5rem;
+  stroke-width: 2;
+}
+.level text {
+  fill: currentColor;
+  stroke: none;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-anchor: middle;
+}
+/* Do nível 10 em diante a placa é cheia, com número escuro. Do 40 em diante, leva o degradê do logo, que está no topo. */
+.level:not([data-tier="0"]) {
+  color: var(--ink);
+  stroke: none;
+}
+.level[data-tier="1"] {
+  fill: var(--lilac);
+}
+.level[data-tier="2"] {
+  fill: #ff8fb1;
+}
+.level[data-tier="3"] {
+  fill: #ff9a76;
+}
+.level[data-tier="4"] {
+  fill: url("#dusk");
+}
+.who .level {
+  align-self: center;
+}
+.drop .level {
+  margin-inline-start: auto;
+}

@@ -3,13 +3,16 @@ import type { Game, ModPage } from "@6mods/catalog";
 import { STARS, urls } from "@6mods/core";
 import { format, m } from "@6mods/i18n";
 import type { Reaction } from "../lib/community.ts";
+import { statIcon } from "../lib/icons.ts";
+import CollectionPicker from "./CollectionPicker.astro";
+import Score from "./Score.astro";
 import "../styles/community.css";
 
 interface Props {
   mod: ModPage["mod"];
   game: Game;
   reaction: Reaction;
-  /** Por que a curtida ou a nota não foi aceita. */
+  /** Por que a marca ou a nota não foi aceita. */
   error?: string | undefined;
 }
 // Sem conta, os botões são os mesmos: a entrada só é pedida no clique.
@@ -17,31 +20,66 @@ const { mod, game, reaction, error } = Astro.props;
 const { locale } = Astro.locals;
 const options = { locale };
 const action = urls.mod(locale, game.labels[locale].slug, mod.slug);
-const { stars, liked, isOwn } = reaction;
-const likes = m.likes_count({ count: mod.likesCount, n: format.number(locale, mod.likesCount) }, options);
+const { stars, liked, saved, following, isOwn } = reaction;
+const like = { name: "like", icon: "heart", isOn: liked, text: m.like({}, options), title: undefined };
+const save = { name: "save", icon: "bookmark", isOn: saved, text: m.save({}, options), title: undefined };
+const follow = {
+  name: "follow",
+  icon: "bell",
+  isOn: following,
+  text: m.follow({}, options),
+  title: m.follow_hint({}, options),
+};
+const marks = isOwn ? [save] : [like, save, follow];
+const votes = {
+  count: mod.ratingCount,
+  n: format.number(locale, mod.ratingCount),
+  average: format.rating(locale, mod.ratingAvg),
+};
+const average = mod.ratingCount
+  ? m.rating_average({ rating: m.rating_long(votes, options) }, options)
+  : m.rating_none({}, options);
 ---
 <div id="react" class="react">
-  {isOwn ? <p>{likes}</p> : (
-    <Fragment>
-      <form method="post" action={action}>
-        <button class="btn quiet like" name="like" value={liked ? "0" : "1"} aria-pressed={liked ? "true" : "false"}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.4 4.2 12.8a4.9 4.9 0 0 1 0-7 4.9 4.9 0 0 1 7 0l.8.8.8-.8a4.9 4.9 0 0 1 7 7z" /></svg>
-          {m.like({}, options)}
+  <div class:list={["marks", { own: isOwn }]}>
+    <form method="post" action={action}>
+      {marks.map(({ name, icon, isOn, text, title }) => (
+        <button class="btn quiet" name={name} value={isOn ? "0" : "1"} aria-pressed={isOn ? "true" : "false"} title={title}>
+          <svg viewBox="0 0 24 24" aria-hidden="true" set:html={statIcon[icon]} />
+          {text}
         </button>
-        <span class="muted">{likes}</span>
-      </form>
+      ))}
+    </form>
+    <CollectionPicker modId={mod.id} path={action} />
+    <button class="btn quiet" type="button" data-share={m.share_copied({}, options)} data-title={mod.title}>
+      <svg viewBox="0 0 24 24" aria-hidden="true" set:html={statIcon.share} />
+      <span aria-live="polite">{m.share({}, options)}</span>
+    </button>
+    <a class="btn quiet" href="#comments">
+      <svg viewBox="0 0 24 24" aria-hidden="true" set:html={statIcon.comment} />
+      {m.comment_short({}, options)}
+    </a>
+  </div>
+  <section id="rate" class="rate">
+    <h2 id="rate-title">{isOwn ? m.fact_rating({}, options) : m.rate({}, options)}</h2>
+    {isOwn ? (
+      <Fragment>
+        <Score mod={mod} />
+        <p class="hint">{m.rate_own({}, options)}</p>
+      </Fragment>
+    ) : (
       <form method="post" action={action}>
-        <fieldset class="stars">
-          <legend>{m.rate({}, options)}</legend>
+        <fieldset class="stars" aria-labelledby="rate-title">
           {STARS.map((n) => (
             <button name="stars" value={n} class:list={{ on: stars !== null && n <= stars }} aria-pressed={stars === n ? "true" : "false"} aria-label={m.rate_star({ n: String(n) }, options)}>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.2 1.2-6.5L2.5 9.5l6.6-.9z" /></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true" set:html={statIcon.star} />
             </button>
           ))}
         </fieldset>
-        {stars !== null && <button class="link" name="stars" value="0">{m.rate_remove({}, options)}</button>}
+        {stars !== null && <p>{m.rate_yours({ n: String(stars) }, options)} <button class="link" name="stars" value="0">{m.rate_remove({}, options)}</button></p>}
+        <p class="hint">{average}</p>
       </form>
-    </Fragment>
-  )}
+    )}
+  </section>
   {error && <p class="error" role="alert">{error}</p>}
 </div>

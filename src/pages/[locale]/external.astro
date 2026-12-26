@@ -1,0 +1,33 @@
+---
+import { localeFromPath, urls } from "@6mods/core";
+import { m } from "@6mods/i18n";
+import Crumbs from "../../components/Crumbs.astro";
+import Hotbar from "../../components/Hotbar.astro";
+import Listing from "../../components/Listing.astro";
+import Layout from "../../layouts/Layout.astro";
+import { countOutside, getGames } from "../../lib/catalog.ts";
+import { loadListing } from "../../lib/listing.ts";
+import { alternates, notFound } from "../../lib/request.ts";
+import { SITE } from "../../site.ts";
+
+/** Mods que o criador não cadastrou aqui: só link e crédito (ADR 0024). */
+if (!localeFromPath(Astro.params.locale)) return notFound();
+const { locale, mature, db } = Astro.locals;
+const options = { locale };
+const games = await getGames(db);
+const game = games.find((item) => item.key === SITE.featuredGame);
+if (!game) return notFound();
+const data = await loadListing(Astro.locals, Astro.url, { gameId: game.id, external: true });
+const total = await countOutside(db);
+const title = m.external_title({}, options);
+const metaTitle = m.external_meta_title({ game: game.labels[locale].name }, options);
+const intro = m.external_intro({}, options);
+---
+<Layout title={metaTitle} description={intro} paths={alternates((l) => urls.page(l, "external"))} noindex={data.noindex} query={data.query}>
+  <div class="wrap">
+    <Crumbs items={[{ name: SITE.name, href: urls.home(locale) }]} current={title} />
+    <Listing title={title} intro={intro} count={total.all - (mature ? 0 : total.mature)} hidden={total.mature} games={games} data={data} path={urls.page(locale, "external")} best="stars">
+      <Hotbar slot="tabs" game={game} slim />
+    </Listing>
+  </div>
+</Layout>

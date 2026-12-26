@@ -1,10 +1,13 @@
 ---
 import type { Game } from "@6mods/catalog";
-import { COMPAT_LABELS, SORTS } from "@6mods/core";
+import { COMPAT_LABELS, SORTS, type Sort, urls } from "@6mods/core";
 import { compatText, format, m, sortText } from "@6mods/i18n";
+import { statIcon } from "../lib/icons.ts";
 import type { ListingData } from "../lib/listing.ts";
+import FeedLink from "./FeedLink.astro";
 import MatureAsk from "./MatureAsk.astro";
 import ModRow from "./ModRow.astro";
+import "../styles/listing.css";
 
 interface Props {
   title: string;
@@ -17,13 +20,30 @@ interface Props {
   /** Página de tag já filtra pela tag. */
   tagFilter?: boolean;
   showGame?: boolean;
+  /** Ordem que ganha um botão, além do menu: dentro dele, ninguém descobria que ela existe. */
+  best?: Sort;
+  /** Endereço do feed com os mods novos desta lista. */
+  feed?: string;
 }
-const { title, intro, count, hidden = 0, games, data, path, tagFilter = true, showGame = false } = Astro.props;
+const {
+  title,
+  intro,
+  count,
+  hidden = 0,
+  games,
+  data,
+  path,
+  tagFilter = true,
+  showGame = false,
+  best = "rating",
+  feed,
+} = Astro.props;
 const { locale, mature } = Astro.locals;
 const { filters, items, next, active, tag, tags } = data;
 const options = { locale };
 // Com filtro ligado a contagem total não vale para o que está na tela.
 const total = active === 0 ? (count ?? 0) : 0;
+const showBest = filters.sort !== best && items.length > 1;
 const gameOf = (id: number) => games.find((game) => game.id === id);
 ---
 <div class="list-head">
@@ -40,8 +60,12 @@ const gameOf = (id: number) => games.find((game) => game.id === id);
       {SORTS.map((sort) => <option value={sort} selected={sort === filters.sort}>{sortText[sort]({}, options)}</option>)}
     </select>
     <noscript><button class="btn quiet" form="filters">{m.apply({}, options)}</button></noscript>
+    {showBest && (
+      <a class="btn quiet best" href={path + data.link({ sort: best, cursor: null })} rel="nofollow"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={statIcon[best === "stars" ? "repo" : "star"]} />{sortText[best]({}, options)}</a>
+    )}
   </div>
 </div>
+<slot name="tabs" />
 <div class="listing">
   <details class="filters">
     <summary>{m.filter({}, options)}{active > 0 && ` (${active})`}</summary>
@@ -67,6 +91,7 @@ const gameOf = (id: number) => games.find((game) => game.id === id);
       <fieldset>
         <legend>{m.filter_source({}, options)}</legend>
         <label><input type="checkbox" name="source" value="open" checked={filters.openSource}> {m.filter_open_source({}, options)}</label>
+        <label><input type="checkbox" name="source" value="github" checked={filters.github}> {m.filter_github({}, options)}</label>
       </fieldset>
       <button class="btn quiet">{m.apply({}, options)}</button>
       {active > 0 && <p><a href={path}>{m.filter_clear({}, options)}</a></p>}
@@ -83,7 +108,11 @@ const gameOf = (id: number) => games.find((game) => game.id === id);
     ) : (
       <div class="empty">
         <p>{active > 0 ? m.list_empty_filtered({}, options) : m.list_empty({}, options)}</p>
-        {active > 0 && <p><a class="btn quiet" href={path}>{m.filter_clear({}, options)}</a></p>}
+        <p>
+          {active > 0
+            ? <a class="btn quiet" href={path}>{m.filter_clear({}, options)}</a>
+            : <a class="btn" href={urls.page(locale, "submit")}>{m.submit_mod({}, options)}</a>}
+        </p>
       </div>
     )}
     {!mature && hidden > 0 && active === 0 && (
@@ -95,5 +124,6 @@ const gameOf = (id: number) => games.find((game) => game.id === id);
         {next && <a class="btn quiet" rel="next" href={path + data.link({ cursor: next })}>{m.next_page({}, options)}</a>}
       </nav>
     )}
+    {feed && <FeedLink href={feed} />}
   </div>
 </div>

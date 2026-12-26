@@ -1,10 +1,13 @@
 ---
 import type { Game, ModCard } from "@6mods/catalog";
 import { urls } from "@6mods/core";
+import { localized } from "../lib/external.ts";
 import Compat from "./Compat.astro";
 import Cover from "./Cover.astro";
 import Creator from "./Creator.astro";
+import Kind from "./Kind.astro";
 import Stats from "./Stats.astro";
+import "../styles/rows.css";
 
 interface Props {
   mod: ModCard;
@@ -13,18 +16,21 @@ interface Props {
   showGame?: boolean;
   eager?: boolean;
 }
-const { mod, game, showGame = false, eager = false } = Astro.props;
+const { game, showGame = false, eager = false } = Astro.props;
 const { locale } = Astro.locals;
+const mod = localized(Astro.props.mod, locale);
 const labels = game.labels[locale];
 const href = urls.mod(locale, labels.slug, mod.slug);
 ---
 <li>
   <Cover mod={mod} href={href} eager={eager} sizes="(max-width: 44rem) 8rem, 17rem" />
+  <Kind mod={mod} game={game} />
   <div class="mod">
     <h2><a href={href} lang={mod.originalLocale}>{mod.title}</a></h2>
     <Creator slug={mod.creatorSlug} name={mod.creatorName} original={mod.originalLocale} />
     <p class="sum" lang={mod.originalLocale}>{mod.summary}</p>
     <Compat label={mod.compatLabel} />
     <div class="numbers">{showGame && <b>{labels.name}</b>}<Stats mod={mod} game={game} /></div>
+    <slot />
   </div>
 </li>

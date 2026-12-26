@@ -1,0 +1,61 @@
+---
+import type { Game, ModCard } from "@6mods/catalog";
+import { urls } from "@6mods/core";
+import { m } from "@6mods/i18n";
+import { localized } from "../lib/external.ts";
+import Cover from "./Cover.astro";
+import Creator from "./Creator.astro";
+import Kind from "./Kind.astro";
+import Stats from "./Stats.astro";
+
+interface Props {
+  mods: ModCard[];
+  game: Game;
+}
+/**
+ * Destaques: um mod grande e a lista ao lado, que troca o grande (scripts/ui.ts). Sem script, cada item da lista é um
+ * link para o mod. Quem marca o tempo é a animação da faixa de progresso: parou a faixa, parou a troca.
+ */
+const { game } = Astro.props;
+const { locale } = Astro.locals;
+const options = { locale };
+const mods = Astro.props.mods.map((mod) => localized(mod, locale));
+const pathOf = (mod: ModCard) => urls.mod(locale, game.labels[locale].slug, mod.slug);
+---
+<section class="wrap spotlight" aria-labelledby="featured">
+  <div class="head">
+    <h2 id="featured">{m.featured_title({}, options)}</h2>
+    {mods.length > 1 && (
+      <button class="hold" type="button" hidden data-play={m.featured_play({}, options)}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="play" d="M7.5 4.5v15l12-7.5z"/></svg>
+        <span class="sr">{m.featured_pause({}, options)}</span>
+      </button>
+    )}
+  </div>
+  <div class="stage">
+    <ul class="slides">
+      {mods.map((mod, index) => (
+        <li class="mod poster" hidden={index > 0}>
+          <Cover mod={mod} href={pathOf(mod)} sizes="(max-width: 44rem) 85vw, (max-width: 60rem) 100vw, 54rem" eager={index === 0} />
+          <Kind mod={mod} game={game} />
+          <div class="info">
+            <h3><a href={pathOf(mod)} lang={mod.originalLocale}>{mod.title}</a></h3>
+            <p class="sum" lang={mod.originalLocale}>{mod.summary}</p>
+            <Creator slug={mod.creatorSlug} name={mod.creatorName} />
+            <Stats mod={mod} game={game} />
+          </div>
+        </li>
+      ))}
+    </ul>
+    {mods.length > 1 && (
+      <ol class="picks">
+        {mods.map((mod, index) => (
+          <li class="mod">
+            <Cover mod={mod} href={pathOf(mod)} sizes="7rem" />
+            <a class:list={["pick-link", { on: index === 0 }]} href={pathOf(mod)}><b lang={mod.originalLocale}>{mod.title}</b><span>{mod.creatorName}</span></a>
+          </li>
+        ))}
+      </ol>
+    )}
+  </div>
+</section>

@@ -1,0 +1,22 @@
+---
+import { format, m } from "@6mods/i18n";
+import "../styles/level.css";
+
+interface Props {
+  level: number;
+  /** Placa grande, do perfil, com a palavra "nível" escrita nela. */
+  large?: boolean;
+}
+const { level, large = false } = Astro.props;
+const { locale } = Astro.locals;
+const n = format.number(locale, level);
+/** A placa muda a cada 10 níveis, até o 40. Quem diz o nível é o número: a cor só acompanha. */
+const tier = Math.min(Math.floor(level / 10), 4);
+const size = (large ? [27, 23, 17] : [25, 23, 17])[n.length - 1] ?? 13;
+---
+<svg class:list={["level", { large }]} data-tier={tier} viewBox="0 0 48 48" role="img">
+  <title>{m.level({ n }, { locale })}</title>
+  <path d="M7.5 5C13 8.2 18.6 7.8 24 4c5.4 3.8 11 4.2 16.5 1 .4 3.6 1.6 6.3 3.7 8.8-1.9 5.4-1.5 9.4.2 13.8C46.3 33.4 38.8 39.6 24 45 9.2 39.6 1.7 33.4 3.6 27.6c1.7-4.4 2.1-8.4.2-13.8C5.9 11.3 7.1 8.6 7.5 5z" />
+  {large && <text x="24" y="15.5" font-size="6.5">{m.level_word({}, { locale })}</text>}
+  <text x="24" y={large ? 37.5 : 25 + size * 0.36} font-size={size}>{n}</text>
+</svg>

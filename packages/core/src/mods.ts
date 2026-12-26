@@ -13,7 +13,8 @@ export type ModStatus = (typeof MOD_STATUSES)[number];
 export const PERMISSIONS = ["credit", "ask", "none"] as const;
 export type Permission = (typeof PERMISSIONS)[number];
 
-export const SORTS = ["new", "week", "top", "rating", "featured"] as const;
+/** `stars`: estrelas do repositório, para os mods que ainda não têm nota nem visita aqui. */
+export const SORTS = ["new", "week", "top", "rating", "stars", "featured"] as const;
 export type Sort = (typeof SORTS)[number];
 export const DEFAULT_SORT: Sort = "new";
 
@@ -25,15 +26,19 @@ export interface ListFilters {
   sort: Sort;
   compat: CompatLabel[];
   openSource: boolean;
+  /** Só os mods com página ou código no GitHub. */
+  github: boolean;
   cursor: string | null;
 }
 
 export function parseFilters(params: URLSearchParams): ListFilters {
+  const source = params.getAll("source");
   const compat = params.getAll("compat").flatMap((value) => pick(COMPAT_LABELS, value) ?? []);
   return {
     sort: pick(SORTS, params.get("sort")) ?? DEFAULT_SORT,
     compat: [...new Set(compat)],
-    openSource: params.get("source") === "open",
+    openSource: source.includes("open"),
+    github: source.includes("github"),
     cursor: params.get("after"),
   };
 }
@@ -43,7 +48,8 @@ export function filterParams(filters: Partial<ListFilters>): URLSearchParams {
   const params = new URLSearchParams();
   if (filters.sort && filters.sort !== DEFAULT_SORT) params.set("sort", filters.sort);
   for (const label of COMPAT_LABELS) if (filters.compat?.includes(label)) params.append("compat", label);
-  if (filters.openSource) params.set("source", "open");
+  if (filters.openSource) params.append("source", "open");
+  if (filters.github) params.append("source", "github");
   if (filters.cursor) params.set("after", filters.cursor);
   return params;
 }

@@ -1,14 +1,16 @@
 ---
-import { localeFromPath, urls } from "@6mods/core";
+import { FEED_TYPE, localeFromPath, urls } from "@6mods/core";
 import { m } from "@6mods/i18n";
 import Crumbs from "../../../components/Crumbs.astro";
+import GarageGate from "../../../components/GarageGate.astro";
 import Hotbar from "../../../components/Hotbar.astro";
 import Listing from "../../../components/Listing.astro";
 import Layout from "../../../layouts/Layout.astro";
 import { countMature, countMods, findBySlug, getGames } from "../../../lib/catalog.ts";
 import { loadListing } from "../../../lib/listing.ts";
+import { hasGarage } from "../../../lib/menu.ts";
 import { alternates, notFound } from "../../../lib/request.ts";
-import { GAME_PHOTOS } from "../../../site.ts";
+import { GAME_PHOTOS, SITE } from "../../../site.ts";
 
 if (!localeFromPath(Astro.params.locale)) return notFound();
 const { locale, mature, db } = Astro.locals;
@@ -22,12 +24,16 @@ if (found.moved) return Astro.redirect(path + Astro.url.search, 301);
 
 const data = await loadListing(Astro.locals, Astro.url, { gameId: game.id });
 const title = m.game_title({ game: name }, { locale });
+const feed = urls.gameFeed(locale, slug);
 ---
 <Layout title={title} description={m.game_description({ game: name }, { locale })} game={game.key} photo={GAME_PHOTOS[game.key]}
   paths={alternates((l) => urls.game(l, game.labels[l].slug))} noindex={data.noindex} query={data.query}>
+  <link slot="head" rel="alternate" type={FEED_TYPE} title={title} href={feed}>
   <div class="wrap">
-    <Hotbar game={game} slim />
-    <Crumbs items={[{ name: "6MODS", href: urls.home(locale) }]} current={title} />
-    <Listing title={title} count={countMods(game.categories, mature)} hidden={countMature(game.categories)} games={games} data={data} path={path} />
+    <Crumbs items={[{ name: SITE.name, href: urls.home(locale) }]} current={title} />
+    {hasGarage && game.key === "gta-5" && !data.query && <GarageGate />}
+    <Listing title={title} count={countMods(game.categories, mature)} hidden={countMature(game.categories)} games={games} data={data} path={path} feed={feed}>
+      <Hotbar slot="tabs" game={game} slim />
+    </Listing>
   </div>
 </Layout>

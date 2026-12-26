@@ -1,6 +1,6 @@
 import { defineMiddleware } from "astro:middleware";
 import { catalog } from "@6mods/catalog";
-import { DEFAULT_LOCALE, localeFromPath, negotiateLocale, pathFromLocale } from "@6mods/core";
+import { DEFAULT_LOCALE, localeFromAlias, localeFromPath, negotiateLocale, pathFromLocale } from "@6mods/core";
 import { indexedOrigin, publicOrigin } from "./lib/env.ts";
 import { cookieNames, localeFromCookie } from "./lib/request.ts";
 
@@ -17,13 +17,10 @@ const CSP = [
 /** Endereço limpo para onde mandar a pessoa, ou `null` se o atual já serve. */
 function cleanUrl(url: URL): URL | null {
   const parts = url.pathname.split("/");
-  const first = parts[1] ?? "";
   const target = new URL(url);
-  // /pt, /PT-BR e /es-MX viram o prefixo que usamos.
-  if (!localeFromPath(first) && /^[a-z]{2}(-[a-z]{2})?$/i.test(first)) {
-    const locale = negotiateLocale(first);
-    if (locale) parts[1] = pathFromLocale(locale);
-  }
+  // /pt, /PT-BR, /es-MX e /zh-CN viram o prefixo que usamos.
+  const alias = localeFromAlias(parts[1] ?? "");
+  if (alias) parts[1] = pathFromLocale(alias);
   target.pathname = parts.join("/").replace(/(?<=.)\/+$/, "");
   return target.href === url.href ? null : target;
 }

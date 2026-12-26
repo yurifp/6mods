@@ -7,7 +7,7 @@ export async function loadListing(locals: App.Locals, url: URL, scope: ListScope
   const filters = parseFilters(url.searchParams);
   const tags = await getTags(locals.db);
   const tag = scope.tagId ? undefined : tags.find((item) => item.key === url.searchParams.get("tag"));
-  const active = filters.compat.length + Number(filters.openSource) + Number(Boolean(tag));
+  const active = filters.compat.length + Number(filters.openSource) + Number(filters.github) + Number(Boolean(tag));
   const page = await listMods(locals.db, {
     scope: tag ? { ...scope, tagId: tag.id } : scope,
     filters,

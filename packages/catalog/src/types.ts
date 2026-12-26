@@ -54,6 +54,11 @@ export interface Mod {
   gameVersion: string | null;
   usesAi: boolean;
   openSource: boolean;
+  onGithub: boolean;
+  /** O criador não cadastrou o mod aqui: só link e crédito. */
+  external: boolean;
+  /** Estrelas no repositório do mod. */
+  repoStars: number;
   downloadsTotal: number;
   downloadsWeek: number;
   ratingAvg: number;
@@ -116,13 +121,14 @@ export interface CommentRow {
   body: string;
   handle: string;
   role: "user" | "moderator" | "admin";
+  xp: number;
   isModAuthor: boolean;
   createdAt: number;
   editedAt: number | null;
 }
 /** Um comentário como a página mostra, com as respostas dentro. */
-export interface CommentView extends Omit<CommentRow, "handle" | "role" | "isModAuthor"> {
-  author: { handle: string; role: CommentRow["role"]; hasProfile: boolean; isModAuthor: boolean } | null;
+export interface CommentView extends Omit<CommentRow, "handle" | "role" | "xp" | "isModAuthor"> {
+  author: { handle: string; role: CommentRow["role"]; level: number; hasProfile: boolean; isModAuthor: boolean } | null;
   reason: Reason | null;
   isOwn: boolean;
   replies: CommentView[];

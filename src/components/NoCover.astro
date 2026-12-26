@@ -1,8 +1,27 @@
 ---
 import { categoryIcon } from "../lib/icons.ts";
+import { imageSource } from "../lib/outlets.ts";
 
 interface Props {
   category?: string | undefined;
+  /** Nome escrito na capa. Quem usa leitor de tela já o ouve no título ao lado. */
+  title?: string | undefined;
+  lang?: string | undefined;
+  /** Foto do tema, atrás do nome. Sem ela, vai o desenho do tipo. */
+  photo?: Parameters<typeof imageSource>[0] | null | undefined;
+  sizes?: string | undefined;
+  eager?: boolean | undefined;
 }
+/** Capa de mod sem imagem: o nome dele e a cor do tipo, com o desenho do tipo ou uma foto do site. */
+const { category = "misc", title, lang, photo, sizes, eager = false } = Astro.props;
+const back = photo && imageSource(photo);
+/** Nome emendado, como "NativeQuit", pode quebrar entre as partes. */
+const parts = title?.split(/(?<=[a-z])(?=[A-Z])/) ?? [];
+const longest = Math.max(0, ...parts.flatMap((part) => part.split(/[\s-]/)).map((word) => word.length));
 ---
-<span class="blank" aria-hidden="true"><svg viewBox="0 0 48 48" set:html={categoryIcon(Astro.props.category ?? "misc")} /></span>
+<span class:list={["blank", { themed: back }]} data-kind={category} aria-hidden="true">
+  {back ? (
+    <img src={back.src} srcset={back.srcset} sizes={back.srcset && sizes} alt="" width="1600" height="900" loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : undefined} decoding="async">
+  ) : <svg viewBox="0 0 48 48" set:html={categoryIcon(category)} />}
+  {title && <b lang={lang} class:list={{ long: longest > 6, longer: longest > 9 }}>{parts.map((part, index) => <Fragment>{index > 0 && <wbr>}{part}</Fragment>)}</b>}
+</span>

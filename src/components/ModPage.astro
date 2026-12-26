@@ -3,38 +3,49 @@ import { type Game, listMods, type ModPage } from "@6mods/catalog";
 import { filterParams, jsonLd, type Locale, parseFilters, urls } from "@6mods/core";
 import { format, m } from "@6mods/i18n";
 import Layout from "../layouts/Layout.astro";
-import { getCommunity } from "../lib/community.ts";
-import { imageSource } from "../lib/outlets.ts";
+import type { Community } from "../lib/community.ts";
+import { authorCover, indexedLanguages, localized } from "../lib/external.ts";
+import { downloadPath, imageSource } from "../lib/outlets.ts";
 import { alternates } from "../lib/request.ts";
-import Comment from "./Comment.astro";
+import CommentForm from "./CommentForm.astro";
 import Crumbs from "./Crumbs.astro";
+import InCollections from "./InCollections.astro";
 import MatureAsk from "./MatureAsk.astro";
 import ModTile from "./ModTile.astro";
 import ModView from "./ModView.astro";
 import Reactions from "./Reactions.astro";
+import Score from "./Score.astro";
+import TalkList from "./TalkList.astro";
 
 interface Props {
   page: ModPage;
   game: Game;
-  /** Por que a curtida ou a nota não foi aceita. */
-  error?: string | undefined;
+  /** Nulo com o filtro adulto desligado: nada do mod sai do servidor (ADR 0008). */
+  community: Community | null;
 }
-const { page, game, error } = Astro.props;
+const { game, community } = Astro.props;
 const { locale, mature, origin, db } = Astro.locals;
+const page = { ...Astro.props.page, mod: localized(Astro.props.page.mod, locale) };
 const options = { locale };
 const { mod, creator, images, versions } = page;
 const path = (l: Locale) => urls.mod(l, game.labels[l].slug, mod.slug);
 
 const isMature = mod.contentRating === "mature";
-// Com o filtro desligado, nada do mod sai do servidor (ADR 0008).
-const gated = isMature && !mature;
-const community = gated ? null : await getCommunity(Astro, page);
+const gated = community === null;
+const { threads = [], before = null, isSingle = false } = community?.talk ?? {};
+/** Endereço que pede uma conversa: a página abre nos comentários. */
+const isTalking = ["thread", "reply", "edit"].some((name) => Astro.url.searchParams.has(name));
+/** Ficou alguma conversa ou resposta de fora desta página. */
+const hasMore = before !== null || isSingle || threads.some(({ more }) => more > 0);
+const comments = { count: mod.commentsCount, n: format.number(locale, mod.commentsCount) };
 const board = (kind: "comment" | "bug") => urls.board(locale, game.labels[locale].slug, mod.slug, kind);
 const category = game.categories.find((item) => item.id === mod.categoryId);
 const gameLabels = game.labels[locale];
 const lang = mod.originalLocale;
 const latest = versions[0];
-const cover = !gated && images[0] ? imageSource(images[0]) : null;
+const borrowed = images[0] ? null : authorCover(mod);
+const pictures = (borrowed ? [borrowed] : images).map(imageSource);
+const cover = gated ? null : pictures[0];
 const others = gated
   ? []
   : (
@@ -52,6 +63,8 @@ const title = gated
   ? m.mature_gate_title({}, options)
   : m.mod_meta_title({ title: mod.title, game: gameLabels.name, creator: creator.name }, options);
 const description = gated ? m.mature_gate_body({}, options) : mod.summary;
+/** O arquivo sai daqui, sem cobrar. Quando o mod só tem link, o preço é assunto da página do criador, e aqui não se diz nada. */
+const isFree = versions.some(({ file }) => file?.isReady && downloadPath(file));
 const schema = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
@@ -64,8 +77,8 @@ const schema = {
   datePublished: mod.publishedAt && new Date(mod.publishedAt).toISOString(),
   dateModified: new Date(mod.updatedAt).toISOString(),
   author: { "@type": "Person", name: creator.name, url: origin + urls.creator(locale, creator.slug) },
-  image: images.map((image) => new URL(imageSource(image).src, origin).href),
-  isAccessibleForFree: true,
+  image: pictures.map(({ src }) => new URL(src, origin).href),
+  ...(isFree && { isAccessibleForFree: true, offers: { "@type": "Offer", price: 0, priceCurrency: "USD" } }),
   ...(mod.ratingCount && {
     aggregateRating: {
       "@type": "AggregateRating",
@@ -76,7 +89,8 @@ const schema = {
   }),
 };
 ---
-<Layout title={title} description={description} game={game.key} paths={alternates(path)} noindex={isMature}>
+<Layout title={title} description={description} game={game.key} paths={alternates(path)} noindex={isMature}
+  languages={indexedLanguages(Astro.props.page.mod)} image={isMature ? undefined : cover?.src}>
   {cover && <div class="backdrop soft"><img src={cover.src} srcset={cover.srcset} sizes={cover.srcset && "240px"} width="1600" height="900" alt=""></div>}
   {gated ? (
     <div class="wrap message">
@@ -90,24 +104,21 @@ const schema = {
         { name: gameLabels.name, href: urls.game(locale, gameLabels.slug) },
         ...(category ? [{ name: category.labels[locale].name, href: urls.category(locale, gameLabels.slug, category.labels[locale].slug) }] : []),
       ]} />
-      <ModView page={page} game={game}>
-        {community && <Reactions slot="reactions" mod={mod} game={game} reaction={community.reaction} error={error} />}
-        {community && (
-          <section id="comments" class="talks" slot="comments">
-            <h2>{m.comments({}, options)}</h2>
-            <p class="start">
-              <a class="btn" href={`${board("comment")}#form`} rel="nofollow">{m.comment_write({}, options)}</a>
-              <a href={board("bug")} rel="nofollow">{mod.bugsOpen ? m.bugs_open_count({ count: mod.bugsOpen, n: format.number(locale, mod.bugsOpen) }, options) : m.bug_write({}, options)}</a>
-            </p>
-            {community.threads.length === 0 ? <p>{m.comments_none({}, options)}</p> : (
-              <Fragment>
-                <ol class="talk">{community.threads.map(({ comment }) => <Comment comment={comment} path={board("comment")} />)}</ol>
-                <p><a href={board("comment")} rel="nofollow">{m.comments_count({ count: mod.commentsCount, n: format.number(locale, mod.commentsCount) }, options)}</a></p>
-              </Fragment>
-            )}
-          </section>
-        )}
+      <ModView page={page} game={game} isTalking={isTalking}>
+        <Score slot="score" mod={mod} href="#rate" invites={!community.reaction.isOwn} />
+        <Reactions slot="reactions" mod={mod} game={game} reaction={community.reaction} error={community.error} />
+        <section id="comments" class:list={["talks", { on: isTalking }]} slot="comments">
+          <h2 class="sr">{m.comments({}, options)}</h2>
+          <CommentForm {...community.talk} />
+          <p class="bugs">
+            {m.bug_ask({}, options)} <a href={`${board("bug")}#form`} rel="nofollow">{m.bug_write({}, options)}</a>
+            {mod.bugsOpen > 0 && <a href={board("bug")} rel="nofollow">{m.bugs_open_count({ count: mod.bugsOpen, n: format.number(locale, mod.bugsOpen) }, options)}</a>}
+          </p>
+          {threads.length === 0 ? <p>{m.comments_none({}, options)}</p> : <TalkList {...community.talk} />}
+          {hasMore && <p><a class="btn quiet" href={board("comment")} rel="nofollow">{m.comments_count(comments, options)}</a></p>}
+        </section>
       </ModView>
+      <InCollections modId={mod.id} />
       {category && others.length > 0 && (
         <section class="also">
           <div class="head">

@@ -1,12 +1,12 @@
 ---
 import { LOCALES, urls } from "@6mods/core";
 import { m } from "@6mods/i18n";
-import { hasSampleData } from "../lib/env.ts";
-import { signInPath } from "../lib/gate.ts";
-import { shield } from "../lib/icons.ts";
-import { menu } from "../lib/menu.ts";
+import { isTestSite } from "../lib/env.ts";
+import { logo } from "../lib/icons.ts";
+import { hasForum, hasGarage, menu } from "../lib/menu.ts";
 import type { Alternates } from "../lib/request.ts";
 import AccountMenu from "./AccountMenu.astro";
+import AccountTools from "./AccountTools.astro";
 
 interface Props {
   paths: Alternates;
@@ -14,26 +14,32 @@ interface Props {
   showSearch: boolean;
 }
 const { paths, game, showSearch } = Astro.props;
-const { locale, mature, user } = Astro.locals;
+const { locale, mature } = Astro.locals;
 // Página estática é igual para todo mundo: não sabe quem entrou nem se o filtro adulto está ligado.
 const isStatic = Astro.isPrerendered;
 const back = isStatic ? paths[locale] : Astro.url.pathname + Astro.url.search;
+/** Os cheats e a Garagem têm aba própria: a do jogo deles não acende junto. */
+const inside = [urls.cheats(locale), urls.garage(locale)].some((path) => back.startsWith(path));
 const language = LOCALES.find((item) => item.code === locale);
 ---
 <header class="top">
   <div class="wrap">
-    <a class="logo" href={urls.home(locale)}><Fragment set:html={shield} /><span aria-hidden="true">MODS</span><span class="sr">{m.home_link({}, { locale })}</span></a>
+    <a class="logo" href={urls.home(locale)}><Fragment set:html={logo} /><span class="sr">{m.home_link({}, { locale })}</span></a>
     <nav aria-label={m.nav_main({}, { locale })}>
       {menu(locale).map(({ key, slug, name }) => (
-        <a href={urls.game(locale, slug)} aria-current={key === game ? "true" : undefined}>{name}</a>
+        <a href={urls.game(locale, slug)} aria-current={key === game && !inside ? "true" : undefined}>{name}</a>
       ))}
+      <a href={urls.cheats(locale)} aria-current={back.startsWith(urls.cheats(locale)) ? "true" : undefined}>{m.cheats_nav({}, { locale })}</a>
+      {hasGarage && <a href={urls.garage(locale)} aria-current={back.startsWith(urls.garage(locale)) ? "true" : undefined}>{m.garage_nav({}, { locale })}</a>}
+      <a href={urls.page(locale, "external")} aria-current={back.startsWith(urls.page(locale, "external")) ? "true" : undefined}>{m.external_nav({}, { locale })}</a>
       <a href={urls.page(locale, "news")} aria-current={back.startsWith(urls.page(locale, "news")) ? "true" : undefined}>{m.news({}, { locale })}</a>
+      {hasForum && <a href={urls.page(locale, "forum")} aria-current={back.startsWith(urls.page(locale, "forum")) ? "true" : undefined}>{m.forum_title({}, { locale })}</a>}
     </nav>
     <div class="tools">
       {showSearch && (
         <a class="find" href={urls.search(locale)}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
-          <span>{m.search({}, { locale })}</span>
+          <span class="sr">{m.search({}, { locale })}</span>
         </a>
       )}
       <div class="more" id="more">
@@ -46,26 +52,22 @@ const language = LOCALES.find((item) => item.code === locale);
         {!mature && (
           <button class="switch" type="button" role="switch" aria-checked="false" command="show-modal" commandfor="mature-dialog" data-mature>{m.mature_switch({}, { locale })}</button>
         )}
-        <details class="lang">
+        <details class="lang pick">
           <summary><span class="sr">{m.language({}, { locale })}: </span>{language?.name}</summary>
           <ul>
-            {LOCALES.filter((item) => item.code !== locale).map((item) => (
-              <li><a href={paths[item.code]} hreflang={item.code} lang={item.code} data-locale={item.code}>{item.name}</a></li>
+            {LOCALES.map(({ code, path, name }) => (
+              <li><a href={paths[code]} hreflang={code} lang={code} data-locale={code} aria-current={code === locale ? "true" : undefined}><img src={`/flags/${path}.svg`} alt="" loading="lazy">{name}</a></li>
             ))}
           </ul>
         </details>
-        <AccountMenu />
+        <AccountMenu part="link" back={back} />
       </div>
-      {user || isStatic ? (
-        <a class="btn join" href={urls.page(locale, "submit")}>{m.submit_mod({}, { locale })}</a>
-      ) : (
-        <a class="btn join" href={signInPath(locale, back)}>{m.sign_up({}, { locale })}</a>
-      )}
+      <AccountTools back={back} />
       <button class="burger" type="button" aria-expanded="false" aria-controls="more">
         <span class="sr">{m.menu({}, { locale })}</span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17"/></svg>
       </button>
     </div>
   </div>
-  {hasSampleData && <p class="notice">{m.sample_notice({}, { locale })}</p>}
+  {isTestSite && <p class="notice">{m.test_notice({}, { locale })}</p>}
 </header>
